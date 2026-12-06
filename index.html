@@ -55,7 +55,13 @@ img{display:block;width:100%;object-fit:cover}
 }
 .brand{display:block;width:190px;flex:0 0 190px}
 .brand img{width:100%;height:auto;object-fit:contain}
-.navlinks{display:flex;gap:32px;align-items:center;font-size:13px;letter-spacing:.07em}
+.navlinks{
+  display:flex;
+  gap:34px;
+  align-items:center;
+  font-size:15px;
+  letter-spacing:.045em;
+}
 .navlinks a{
   color:white;
   text-decoration:none;
@@ -134,7 +140,7 @@ section{padding:88px 0}
 /* Tablet */
 @media(min-width:761px) and (max-width:1000px){
   .brand{width:165px;flex-basis:165px}
-  .navlinks{gap:22px;font-size:12px}
+  .navlinks{gap:25px;font-size:14px}
 }
 
 /* Mobile */
@@ -150,12 +156,12 @@ section{padding:88px 0}
  .navlinks{
    width:auto;
    justify-content:flex-end;
-   gap:17px;
-   font-size:10px;
-   letter-spacing:.01em;
+   gap:15px;
+   font-size:12px;
+   letter-spacing:0;
    white-space:nowrap;
  }
- .navlinks a{font-size:10px}
+ .navlinks a{font-size:12px}
  .hero{min-height:560px}
  .hero-content{padding:145px 0 48px}
  .hero p{font-size:14px}
@@ -182,8 +188,8 @@ section{padding:88px 0}
 @media(max-width:380px){
  .wrap{width:calc(100% - 26px)}
  .brand{width:98px;flex-basis:98px}
- .navlinks{gap:12px}
- .navlinks a{font-size:9px}
+ .navlinks{gap:10px}
+ .navlinks a{font-size:11px}
  .nav{min-height:74px}
  .site-header.scrolled .nav{min-height:66px}
 }
