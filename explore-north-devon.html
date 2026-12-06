@@ -36,11 +36,8 @@ a{color:inherit}
 img{display:block;width:100%;object-fit:cover}
 .wrap{width:min(1120px,calc(100% - 48px));margin:auto}
 
-/* Editorial guide header */
-.guide-header{
-  background:var(--ivory);
-  border-bottom:1px solid var(--line)
-}
+/* Header */
+.guide-header{background:var(--ivory);border-bottom:1px solid var(--line)}
 .header-inner{
   min-height:78px;
   display:flex;
@@ -48,12 +45,7 @@ img{display:block;width:100%;object-fit:cover}
   justify-content:space-between;
   gap:25px
 }
-.brand{
-  display:flex;
-  align-items:center;
-  gap:16px;
-  text-decoration:none
-}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
 .brand img{width:94px;height:auto;object-fit:contain}
 .brand-label{
   border-left:1px solid var(--line);
@@ -92,7 +84,7 @@ img{display:block;width:100%;object-fit:cover}
 }
 .btn:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
 
-/* Destination hero */
+/* Hero */
 .hero{
   position:relative;
   min-height:510px;
@@ -115,13 +107,7 @@ img{display:block;width:100%;object-fit:cover}
   background:linear-gradient(90deg,rgba(20,43,45,.72),rgba(20,43,45,.25) 62%,rgba(20,43,45,.05)),
   linear-gradient(0deg,rgba(20,43,45,.25),transparent 55%)
 }
-.hero-content{
-  position:relative;
-  z-index:1;
-  color:white;
-  padding:80px 0;
-  max-width:700px
-}
+.hero-content{position:relative;z-index:1;color:white;padding:80px 0;max-width:700px}
 .eyebrow{
   font-size:10px;
   letter-spacing:.23em;
@@ -137,13 +123,7 @@ img{display:block;width:100%;object-fit:cover}
   letter-spacing:-.04em;
   margin:20px 0
 }
-.hero p{
-  font-size:16px;
-  max-width:540px;
-  color:#f4f4ef;
-  margin:0;
-  line-height:1.8
-}
+.hero p{font-size:16px;max-width:540px;color:#f4f4ef;margin:0;line-height:1.8}
 .hero-caption{
   margin-top:32px;
   font-size:9px;
@@ -154,13 +134,7 @@ img{display:block;width:100%;object-fit:cover}
 
 /* Category navigation */
 .category-nav{background:var(--paper);border-bottom:1px solid var(--line)}
-.category-inner{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:0;
-  flex-wrap:wrap
-}
+.category-inner{display:flex;justify-content:center;align-items:center;gap:0;flex-wrap:wrap}
 .category-inner a{
   display:block;
   padding:17px;
@@ -174,21 +148,112 @@ img{display:block;width:100%;object-fit:cover}
 }
 .category-inner a:hover{border-bottom-color:var(--sand);color:var(--ink)}
 
-/* Intro */
+/* Shared sections */
 section{padding:82px 0}
-.intro-section{background:var(--ivory)}
-.intro-layout{
-  display:grid;
-  grid-template-columns:.75fr 1.25fr;
-  gap:75px;
-  align-items:start
-}
 .kicker{
   font-size:10px;
   font-weight:700;
   letter-spacing:.2em;
   text-transform:uppercase;
   color:var(--teal-deep)
+}
+.section-heading{max-width:680px;margin:0 auto 42px;text-align:center}
+.section-heading h2{
+  font-family:Georgia,serif;
+  font-size:clamp(34px,4vw,47px);
+  line-height:1.12;
+  font-weight:400;
+  margin:13px 0 15px;
+  color:var(--ink)
+}
+.section-heading p{color:var(--muted);font-size:14px;margin:0}
+
+/* Westward Ho! editorial feature */
+.westward-section{
+  background:var(--paper);
+  padding:76px 0 84px
+}
+.westward-heading{
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:70px;
+  align-items:end;
+  margin-bottom:38px
+}
+.westward-heading h2{
+  font-family:Georgia,serif;
+  font-size:clamp(39px,5vw,58px);
+  line-height:1.04;
+  font-weight:400;
+  letter-spacing:-.025em;
+  color:var(--teal-deep);
+  margin:13px 0 0
+}
+.westward-intro p{
+  color:#59686a;
+  font-size:15px;
+  margin:0 0 13px
+}
+.westward-intro p:last-child{margin-bottom:0}
+.westward-gallery{
+  display:grid;
+  grid-template-columns:1.18fr .82fr .82fr;
+  grid-template-rows:220px 190px;
+  gap:13px
+}
+.westward-photo{
+  position:relative;
+  overflow:hidden;
+  background:#d9e1de
+}
+.westward-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .5s
+}
+.westward-photo:hover img{transform:scale(1.035)}
+.westward-aerial{grid-row:1 / 3;grid-column:1}
+.westward-promenade{grid-column:2 / 4;grid-row:1}
+.westward-green{grid-column:2;grid-row:2}
+.westward-shops{grid-column:3;grid-row:2}
+.photo-caption{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  padding:35px 17px 13px;
+  color:white;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  background:linear-gradient(transparent,rgba(20,43,45,.65))
+}
+.westward-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  margin-top:25px;
+  padding-top:21px;
+  border-top:1px solid var(--line)
+}
+.westward-bottom p{
+  max-width:680px;
+  margin:0;
+  color:var(--muted);
+  font-size:13px
+}
+.westward-bottom strong{color:var(--teal-deep);font-weight:700}
+
+/* Intro */
+.intro-section{background:var(--ivory)}
+.intro-layout{
+  display:grid;
+  grid-template-columns:.75fr 1.25fr;
+  gap:75px;
+  align-items:start
 }
 .intro-heading h2{
   font-family:Georgia,serif;
@@ -208,18 +273,6 @@ section{padding:82px 0}
   color:var(--teal-deep)
 }
 
-/* Section headings */
-.section-heading{max-width:680px;margin:0 auto 42px;text-align:center}
-.section-heading h2{
-  font-family:Georgia,serif;
-  font-size:clamp(34px,4vw,47px);
-  line-height:1.12;
-  font-weight:400;
-  margin:13px 0 15px;
-  color:var(--ink)
-}
-.section-heading p{color:var(--muted);font-size:14px;margin:0}
-
 /* Distance labels */
 .distance{
   display:block;
@@ -231,13 +284,9 @@ section{padding:82px 0}
   color:#a88a5d
 }
 
-/* The coast on your doorstep */
+/* Coast */
 .coast-section{background:var(--teal-pale)}
-.coast-intro{
-  max-width:700px;
-  margin:0 auto 45px;
-  text-align:center
-}
+.coast-intro{max-width:700px;margin:0 auto 45px;text-align:center}
 .coast-intro h2{
   font-family:Georgia,serif;
   font-size:clamp(36px,4vw,49px);
@@ -252,10 +301,7 @@ section{padding:82px 0}
   gap:24px;
   margin-bottom:25px
 }
-.coast-card{
-  background:var(--paper);
-  border:1px solid rgba(38,52,56,.08)
-}
+.coast-card{background:var(--paper);border:1px solid rgba(38,52,56,.08)}
 .coast-card img{height:250px}
 .coast-card-copy{padding:24px 27px 27px}
 .coast-card .card-kicker{
@@ -274,77 +320,42 @@ section{padding:82px 0}
 }
 .coast-card p{font-size:14px;color:#59686a;margin:0}
 
-/* Abbotsham feature */
+/* Reduced Abbotsham feature */
 .cliffs-feature{
   display:grid;
-  grid-template-columns:1.2fr .8fr;
+  grid-template-columns:.85fr 1.15fr;
+  max-width:950px;
+  margin:28px auto 0;
   background:var(--paper);
   border:1px solid rgba(38,52,56,.08);
   align-items:stretch
 }
-.cliffs-image{min-height:300px}
-.cliffs-image img{height:100%;min-height:300px}
+.cliffs-image{height:235px;min-height:0;overflow:hidden}
+.cliffs-image img{height:100%;min-height:0}
 .cliffs-copy{
-  padding:42px 40px;
+  padding:28px 34px;
   display:flex;
   flex-direction:column;
   justify-content:center
 }
 .cliffs-copy h3{
   font-family:Georgia,serif;
-  font-size:36px;
+  font-size:32px;
   line-height:1.12;
   font-weight:400;
   color:var(--teal-deep);
-  margin:13px 0 17px
+  margin:9px 0 12px
 }
-.cliffs-copy p{font-size:14px;color:#59686a;margin:0 0 15px}
+.cliffs-copy p{font-size:13px;line-height:1.65;color:#59686a;margin:0 0 11px}
 .cliffs-caption{
-  margin-top:15px;
+  margin-top:12px;
   font-size:9px;
   letter-spacing:.13em;
   text-transform:uppercase;
   color:var(--muted)
 }
 
-/* Westward Ho! village */
-.village-life-section{background:var(--paper)}
-.village-life-layout{
-  display:grid;
-  grid-template-columns:.8fr 1.2fr;
-  gap:65px;
-  align-items:center
-}
-.village-life-heading h2{
-  font-family:Georgia,serif;
-  font-size:clamp(36px,4vw,49px);
-  line-height:1.12;
-  font-weight:400;
-  color:var(--teal-deep);
-  margin:13px 0 18px
-}
-.village-life-heading p{
-  color:var(--muted);
-  font-size:14px;
-  margin:0
-}
-.village-life-copy p{
-  color:#59686a;
-  font-size:14px;
-  margin:0 0 16px
-}
-.village-life-note{
-  background:var(--teal-pale);
-  border-left:2px solid var(--sand);
-  padding:17px 20px;
-  margin-top:22px;
-  color:var(--teal-deep);
-  font-family:Georgia,serif;
-  font-size:17px;
-  line-height:1.5
-}
-
-/* Village image cards */
+/* Local villages */
 .villages-section{background:var(--ivory)}
 .village-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
 .village-card{
@@ -427,12 +438,15 @@ section{padding:82px 0}
 .footer-sub{color:#c1d2d0}
 .mobile-booking{display:none}
 
-/* Responsive */
+/* Tablet */
 @media(max-width:950px){
   .village-grid{grid-template-columns:repeat(2,1fr)}
   .village-card img{height:220px}
-  .cliffs-copy{padding:30px}
+  .westward-heading{gap:35px}
+  .cliffs-copy{padding:25px}
 }
+
+/* Mobile */
 @media(max-width:760px){
   .wrap{width:min(100% - 34px,600px)}
   .header-inner{min-height:70px;gap:10px}
@@ -449,16 +463,34 @@ section{padding:82px 0}
   .category-inner{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
   .category-inner a{white-space:nowrap;padding:15px 13px;font-size:9px}
   section{padding:60px 0}
+
+  .westward-section{padding:55px 0 60px}
+  .westward-heading{grid-template-columns:1fr;gap:17px;margin-bottom:25px}
+  .westward-heading h2{font-size:43px}
+  .westward-intro p{font-size:14px}
+  .westward-gallery{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:230px 145px 145px;
+    gap:9px
+  }
+  .westward-aerial{grid-column:1 / 3;grid-row:1}
+  .westward-promenade{grid-column:1 / 3;grid-row:2}
+  .westward-green{grid-column:1;grid-row:3}
+  .westward-shops{grid-column:2;grid-row:3}
+  .photo-caption{font-size:8px;padding:27px 11px 9px}
+  .westward-bottom{display:block;margin-top:19px}
+  .westward-bottom p{font-size:12px}
+
   .intro-layout{grid-template-columns:1fr;gap:20px}
   .intro-heading h2{font-size:37px}
   .coast-grid{grid-template-columns:1fr;gap:17px}
   .coast-card img{height:230px}
   .coast-card-copy{padding:21px}
-  .cliffs-feature{grid-template-columns:1fr}
-  .cliffs-image,.cliffs-image img{min-height:260px;height:260px}
-  .cliffs-copy{padding:27px 24px 30px}
-  .cliffs-copy h3{font-size:31px}
-  .village-life-layout{grid-template-columns:1fr;gap:22px}
+  .cliffs-feature{grid-template-columns:1fr;max-width:100%}
+  .cliffs-image{height:190px}
+  .cliffs-image img{height:190px}
+  .cliffs-copy{padding:23px 24px 25px}
+  .cliffs-copy h3{font-size:29px}
   .village-grid{grid-template-columns:1fr 1fr;gap:11px}
   .village-card img{height:150px}
   .village-copy{padding:16px 14px 19px}
@@ -488,6 +520,7 @@ section{padding:82px 0}
   .hero h1{font-size:46px}
   .village-grid{grid-template-columns:1fr}
   .village-card img{height:200px}
+  .westward-gallery{grid-template-rows:205px 135px 135px}
 }
 </style>
 </head>
@@ -521,14 +554,58 @@ section{padding:82px 0}
 
 <nav class="category-nav" aria-label="Explore the guide">
   <div class="wrap category-inner">
-    <a href="#coast">The coast</a>
     <a href="#westward-ho">Westward Ho!</a>
+    <a href="#coast">The coast</a>
     <a href="#villages">Villages</a>
     <a href="#days-out">Days out</a>
     <a href="#dogs">With dogs</a>
     <a href="#food">Food & drink</a>
   </div>
 </nav>
+
+<section class="westward-section" id="westward-ho">
+  <div class="wrap">
+
+    <div class="westward-heading">
+      <div>
+        <div class="kicker">Your local seaside village</div>
+        <h2>Get to know<br>Westward Ho!</h2>
+      </div>
+      <div class="westward-intro">
+        <p>Westward Ho! is much more than its beautiful beach. Just a short stroll from Jeffs Bay, the village has a friendly seaside atmosphere, with independent shops, cafés, traditional pubs, restaurants and takeaways.</p>
+        <p>Pick up a few essentials, enjoy fish and chips, stop for a coffee or an ice cream, or browse the local shops. You'll also find surf schools and places to hire equipment if you fancy getting out on the water.</p>
+        <p>The promenade is perfect for a leisurely walk, with wonderful views across the beach and Bideford Bay. Westward Ho! has a long history as a Victorian seaside resort, but its appeal is just as much about the surrounding coastline and relaxed pace of life.</p>
+      </div>
+    </div>
+
+    <div class="westward-gallery">
+      <div class="westward-photo westward-aerial">
+        <img src="jeffs-bay-aerial.jpg" alt="Aerial view showing Jeffs Bay beside the beach and village at Westward Ho!">
+        <div class="photo-caption">Jeffs Bay · Seafront living</div>
+      </div>
+
+      <div class="westward-photo westward-promenade">
+        <img src="westward-ho-promenade.jpg" alt="The promenade and seafront at Westward Ho!">
+        <div class="photo-caption">The promenade</div>
+      </div>
+
+      <div class="westward-photo westward-green">
+        <img src="westward-ho-village-green.jpg" alt="The village green at Westward Ho!">
+        <div class="photo-caption">Village life</div>
+      </div>
+
+      <div class="westward-photo westward-shops">
+        <img src="westward-ho-shops.jpg" alt="Shops and cafés in Westward Ho! village">
+        <div class="photo-caption">Independent shops & cafés</div>
+      </div>
+    </div>
+
+    <div class="westward-bottom">
+      <p><strong>One of the best things about staying at Jeffs Bay?</strong> You can leave the car behind and enjoy the village, beach and seafront on foot.</p>
+    </div>
+
+  </div>
+</section>
 
 <section class="intro-section">
   <div class="wrap intro-layout">
@@ -588,30 +665,6 @@ section{padding:82px 0}
         <div class="cliffs-caption">The South West Coast Path · North Devon</div>
       </div>
     </article>
-
-  </div>
-</section>
-
-<section class="village-life-section" id="westward-ho">
-  <div class="wrap village-life-layout">
-
-    <div class="village-life-heading">
-      <div class="kicker">Your local seaside village</div>
-      <h2>Get to know Westward Ho!</h2>
-      <p>A traditional seaside village with everything you need for an easy-going coastal break.</p>
-    </div>
-
-    <div class="village-life-copy">
-      <p>Westward Ho! is much more than its beautiful beach. Just a short stroll from Jeffs Bay, the village has a friendly seaside atmosphere, with independent shops, cafés, traditional pubs, restaurants and takeaways.</p>
-
-      <p>Pick up a few essentials, enjoy fish and chips, stop for a coffee or an ice cream, or browse the local shops. You'll also find surf schools and places to hire equipment if you fancy getting out on the water.</p>
-
-      <p>The promenade is perfect for a leisurely walk, with wonderful views across the beach and Bideford Bay. Westward Ho! has a long history as a Victorian seaside resort, but its appeal is just as much about the surrounding coastline and relaxed pace of life.</p>
-
-      <div class="village-life-note">
-        One of the best things about staying at Jeffs Bay? You can leave the car behind and enjoy the village, beach and seafront on foot.
-      </div>
-    </div>
 
   </div>
 </section>
