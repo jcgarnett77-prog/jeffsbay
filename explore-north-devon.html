@@ -15,6 +15,7 @@
   --teal-deep:#286d73;
   --sand:#c9a978;
   --sand-pale:#f1e8d9;
+  --teal-pale:#eaf1ef;
   --ivory:#f8f7f2;
   --paper:#fffefa;
   --ink:#263438;
@@ -35,13 +36,13 @@ a{color:inherit}
 img{display:block;width:100%;object-fit:cover}
 .wrap{width:min(1120px,calc(100% - 48px));margin:auto}
 
-/* Guide header */
+/* Editorial guide header */
 .guide-header{
   background:var(--paper);
   border-bottom:1px solid var(--line)
 }
 .header-inner{
-  min-height:82px;
+  min-height:78px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -50,32 +51,24 @@ img{display:block;width:100%;object-fit:cover}
 .brand{
   display:flex;
   align-items:center;
-  gap:15px;
+  gap:16px;
   text-decoration:none
 }
-.brand img{
-  width:105px;
-  height:auto;
-  object-fit:contain
-}
+.brand img{width:94px;height:auto;object-fit:contain}
 .brand-label{
   border-left:1px solid var(--line);
-  padding-left:15px;
-  font-size:10px;
-  line-height:1.5;
-  letter-spacing:.15em;
+  padding-left:16px;
+  font-size:9px;
+  line-height:1.6;
+  letter-spacing:.17em;
   text-transform:uppercase;
   color:var(--muted)
 }
-.header-actions{
-  display:flex;
-  align-items:center;
-  gap:25px
-}
+.header-actions{display:flex;align-items:center;gap:26px}
 .back-link{
-  font-size:11px;
+  font-size:10px;
   font-weight:700;
-  letter-spacing:.08em;
+  letter-spacing:.1em;
   text-transform:uppercase;
   text-decoration:none;
   color:var(--teal-deep)
@@ -99,12 +92,12 @@ img{display:block;width:100%;object-fit:cover}
 }
 .btn:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
 
-/* Hero */
+/* New destination hero */
 .hero{
   position:relative;
-  min-height:480px;
+  min-height:510px;
   display:flex;
-  align-items:flex-end;
+  align-items:center;
   overflow:hidden;
   background:#526c6c
 }
@@ -113,57 +106,54 @@ img{display:block;width:100%;object-fit:cover}
   inset:0;
   width:100%;
   height:100%;
-  object-position:center 54%
+  object-position:center 52%
 }
 .hero:after{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg,rgba(20,43,45,.65),rgba(20,43,45,.08) 90%),
-  linear-gradient(0deg,rgba(20,43,45,.4),transparent 70%)
+  background:linear-gradient(90deg,rgba(20,43,45,.72),rgba(20,43,45,.25) 62%,rgba(20,43,45,.05)),
+  linear-gradient(0deg,rgba(20,43,45,.25),transparent 55%)
 }
 .hero-content{
   position:relative;
   z-index:1;
   color:white;
-  padding:75px 0 68px;
-  max-width:720px
+  padding:80px 0;
+  max-width:700px
 }
 .eyebrow{
   font-size:10px;
-  letter-spacing:.22em;
+  letter-spacing:.23em;
   text-transform:uppercase;
   font-weight:700;
   color:#ead5b2
 }
 .hero h1{
   font-family:Georgia,"Times New Roman",serif;
-  font-size:clamp(48px,7vw,78px);
+  font-size:clamp(52px,7vw,84px);
   font-weight:400;
-  line-height:1.02;
-  letter-spacing:-.035em;
-  margin:18px 0
+  line-height:.98;
+  letter-spacing:-.04em;
+  margin:20px 0
 }
 .hero p{
   font-size:16px;
-  max-width:570px;
+  max-width:540px;
   color:#f4f4ef;
   margin:0;
   line-height:1.8
 }
 .hero-caption{
-  margin-top:28px;
-  font-size:10px;
-  letter-spacing:.15em;
+  margin-top:32px;
+  font-size:9px;
+  letter-spacing:.17em;
   text-transform:uppercase;
   color:#f1e8d9
 }
 
 /* Category navigation */
-.category-nav{
-  background:var(--paper);
-  border-bottom:1px solid var(--line)
-}
+.category-nav{background:var(--paper);border-bottom:1px solid var(--line)}
 .category-inner{
   display:flex;
   justify-content:center;
@@ -173,26 +163,23 @@ img{display:block;width:100%;object-fit:cover}
 }
 .category-inner a{
   display:block;
-  padding:19px 17px;
-  font-size:10px;
+  padding:17px 17px;
+  font-size:9px;
   font-weight:700;
-  letter-spacing:.1em;
+  letter-spacing:.11em;
   text-transform:uppercase;
   text-decoration:none;
   color:var(--teal-deep);
   border-bottom:2px solid transparent
 }
-.category-inner a:hover{
-  border-bottom-color:var(--sand);
-  color:var(--ink)
-}
+.category-inner a:hover{border-bottom-color:var(--sand);color:var(--ink)}
 
 /* Intro */
 section{padding:82px 0}
 .intro-section{background:var(--ivory)}
 .intro-layout{
   display:grid;
-  grid-template-columns:.7fr 1.3fr;
+  grid-template-columns:.75fr 1.25fr;
   gap:75px;
   align-items:start
 }
@@ -206,15 +193,11 @@ section{padding:82px 0}
 .intro-heading h2{
   font-family:Georgia,serif;
   font-weight:400;
-  font-size:clamp(34px,4vw,48px);
-  line-height:1.12;
+  font-size:clamp(35px,4vw,49px);
+  line-height:1.1;
   margin:15px 0 0
 }
-.intro-copy p{
-  margin:0 0 15px;
-  color:#59686a;
-  font-size:15px
-}
+.intro-copy p{margin:0 0 15px;color:#59686a;font-size:15px}
 .intro-note{
   border-left:2px solid var(--sand);
   padding:4px 0 4px 18px;
@@ -226,11 +209,7 @@ section{padding:82px 0}
 }
 
 /* Section headings */
-.section-heading{
-  max-width:680px;
-  margin:0 auto 42px;
-  text-align:center
-}
+.section-heading{max-width:680px;margin:0 auto 42px;text-align:center}
 .section-heading h2{
   font-family:Georgia,serif;
   font-size:clamp(34px,4vw,47px);
@@ -239,29 +218,16 @@ section{padding:82px 0}
   margin:13px 0 15px;
   color:var(--ink)
 }
-.section-heading p{
-  color:var(--muted);
-  font-size:14px;
-  margin:0
-}
+.section-heading p{color:var(--muted);font-size:14px;margin:0}
 
 /* Beach feature cards */
 .beaches-section{background:var(--paper)}
-.feature-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px
-}
-.feature-card{
-  background:var(--ivory);
-  border:1px solid var(--line)
-}
-.feature-card img{
-  height:275px
-}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.feature-card{background:var(--ivory);border:1px solid var(--line)}
+.feature-card img{height:275px}
 .feature-copy{padding:25px 28px 29px}
 .card-kicker{
-  color:var(--sand);
+  color:#a88a5d;
   font-size:10px;
   font-weight:700;
   letter-spacing:.16em;
@@ -274,11 +240,7 @@ section{padding:82px 0}
   color:var(--teal-deep);
   margin:7px 0 10px
 }
-.feature-copy p{
-  font-size:14px;
-  color:#59686a;
-  margin:0 0 13px
-}
+.feature-copy p{font-size:14px;color:#59686a;margin:0 0 13px}
 .text-link{
   display:inline-block;
   margin-top:8px;
@@ -293,17 +255,37 @@ section{padding:82px 0}
 }
 .text-link:hover{color:var(--ink);border-color:var(--teal)}
 
-/* Walks */
+/* Coastal walks with feature image */
 .walks-section{background:var(--teal-pale)}
-.editorial-grid{
+.walk-feature{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:55px
+  grid-template-columns:1.05fr .95fr;
+  gap:42px;
+  align-items:center;
+  margin-bottom:48px
 }
-.editorial-item{
-  padding:5px 0 5px 22px;
-  border-left:2px solid var(--sand)
+.walk-feature img{
+  height:370px;
+  border:8px solid rgba(255,255,255,.65)
 }
+.walk-feature-copy h3{
+  font-family:Georgia,serif;
+  font-size:34px;
+  line-height:1.15;
+  font-weight:400;
+  color:var(--teal-deep);
+  margin:12px 0 15px
+}
+.walk-feature-copy p{font-size:14px;color:#59686a;margin:0 0 14px}
+.walk-caption{
+  margin-top:10px;
+  font-size:9px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted)
+}
+.editorial-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px}
+.editorial-item{padding:5px 0 5px 22px;border-left:2px solid var(--sand)}
 .editorial-item h3{
   font-family:Georgia,serif;
   font-size:26px;
@@ -311,64 +293,51 @@ section{padding:82px 0}
   color:var(--teal-deep);
   margin:0 0 10px
 }
-.editorial-item p{
-  font-size:14px;
-  color:#59686a;
-  margin:0 0 13px
-}
+.editorial-item p{font-size:14px;color:#59686a;margin:0 0 13px}
 
-/* Villages */
+/* Village image cards */
 .villages-section{background:var(--ivory)}
-.village-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px
-}
+.village-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
 .village-card{
   background:var(--paper);
   border:1px solid var(--line);
-  padding:25px 21px 24px;
-  min-height:245px
+  overflow:hidden;
+  transition:transform .2s,box-shadow .2s
 }
+.village-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(38,52,56,.08)}
+.village-card img{height:190px}
+.village-copy{padding:20px 19px 23px}
 .village-number{
-  font-family:Georgia,serif;
-  font-size:17px;
-  color:var(--sand)
+  font-size:9px;
+  color:#a88a5d;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase
 }
 .village-card h3{
   font-family:Georgia,serif;
   font-weight:400;
   font-size:25px;
   color:var(--teal-deep);
-  margin:13px 0 9px
+  margin:7px 0 8px
 }
-.village-card p{
-  color:#59686a;
-  font-size:13px;
-  line-height:1.7;
-  margin:0 0 10px
-}
+.village-card p{color:#59686a;font-size:12px;line-height:1.7;margin:0 0 13px}
 .village-card a{
-  font-size:10px;
+  font-size:9px;
   color:var(--teal-deep);
   font-weight:700;
   text-transform:uppercase;
   letter-spacing:.09em;
-  text-decoration:none
+  text-decoration:none;
+  border-bottom:1px solid var(--sand);
+  padding-bottom:4px
 }
-.village-card a:hover{text-decoration:underline;text-underline-offset:4px}
+.village-card a:hover{color:var(--ink)}
 
 /* Days out */
 .days-section{background:var(--sand-pale)}
-.days-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:0 45px
-}
-.day-item{
-  padding:23px 0;
-  border-bottom:1px solid #ded3c1
-}
+.days-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 45px}
+.day-item{padding:23px 0;border-bottom:1px solid #ded3c1}
 .day-item h3{
   font-family:Georgia,serif;
   font-size:25px;
@@ -376,31 +345,14 @@ section{padding:82px 0}
   color:var(--teal-deep);
   margin:0 0 8px
 }
-.day-item p{
-  font-size:14px;
-  color:#59686a;
-  margin:0 0 10px
-}
-.day-item a{
-  color:var(--teal-deep);
-  font-size:11px;
-  font-weight:700;
-  text-decoration:none
-}
+.day-item p{font-size:14px;color:#59686a;margin:0 0 10px}
+.day-item a{color:var(--teal-deep);font-size:11px;font-weight:700;text-decoration:none}
 .day-item a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* Dogs and food */
 .practical-section{background:var(--paper)}
-.practical-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px
-}
-.practical-card{
-  background:var(--ivory);
-  padding:32px;
-  border:1px solid var(--line)
-}
+.practical-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.practical-card{background:var(--ivory);padding:32px;border:1px solid var(--line)}
 .practical-card h3{
   font-family:Georgia,serif;
   font-size:27px;
@@ -408,25 +360,12 @@ section{padding:82px 0}
   color:var(--teal-deep);
   margin:10px 0
 }
-.practical-card p{
-  color:#59686a;
-  font-size:14px;
-  margin:0 0 13px
-}
-.practical-card a{
-  color:var(--teal-deep);
-  font-size:11px;
-  font-weight:700;
-  text-decoration:none
-}
+.practical-card p{color:#59686a;font-size:14px;margin:0 0 13px}
+.practical-card a{color:var(--teal-deep);font-size:11px;font-weight:700;text-decoration:none}
 .practical-card a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* Local advice */
-.local-tip{
-  background:var(--ivory);
-  padding:55px 25px;
-  text-align:center
-}
+.local-tip{background:var(--ivory);padding:55px 25px;text-align:center}
 .tip-inner{max-width:720px;margin:auto}
 .local-tip h2{
   font-family:Georgia,serif;
@@ -434,19 +373,10 @@ section{padding:82px 0}
   font-weight:400;
   margin:12px 0
 }
-.local-tip p{
-  color:var(--muted);
-  font-size:14px;
-  margin:0
-}
+.local-tip p{color:var(--muted);font-size:14px;margin:0}
 
 /* Booking panel */
-.cta{
-  background:var(--teal-deep);
-  color:white;
-  text-align:center;
-  padding:75px 20px
-}
+.cta{background:var(--teal-deep);color:white;text-align:center;padding:75px 20px}
 .cta .kicker{color:#e5c99b}
 .cta h2{
   font-family:Georgia,serif;
@@ -455,26 +385,12 @@ section{padding:82px 0}
   color:white;
   margin:13px 0
 }
-.cta p{
-  max-width:580px;
-  margin:0 auto 25px;
-  color:#e4eeee;
-  font-size:14px
-}
-.cta .btn{
-  background:var(--sand);
-  color:var(--ink);
-  border-color:var(--sand)
-}
+.cta p{max-width:580px;margin:0 auto 25px;color:#e4eeee;font-size:14px}
+.cta .btn{background:var(--sand);color:var(--ink);border-color:var(--sand)}
 .cta .btn:hover{background:#dfc69f}
 
 /* Footer */
-.footer{
-  background:#234f53;
-  color:#e0eae8;
-  padding:27px 0;
-  font-size:11px
-}
+.footer{background:#234f53;color:#e0eae8;padding:27px 0;font-size:11px}
 .footer-inner{
   display:flex;
   justify-content:space-between;
@@ -484,31 +400,28 @@ section{padding:82px 0}
 }
 .footer a{color:white;text-decoration:none}
 .footer a:hover{text-decoration:underline;text-underline-offset:4px}
-.footer-brand{
-  font-weight:700;
-  letter-spacing:.15em;
-  color:white
-}
+.footer-brand{font-weight:700;letter-spacing:.15em;color:white}
 .footer-sub{color:#c1d2d0}
 .mobile-booking{display:none}
 
 /* Responsive */
-@media(max-width:850px){
+@media(max-width:950px){
   .village-grid{grid-template-columns:repeat(2,1fr)}
+  .village-card img{height:220px}
   .intro-layout{gap:40px}
 }
 @media(max-width:760px){
   .wrap{width:min(100% - 34px,600px)}
-  .header-inner{min-height:74px;gap:10px}
+  .header-inner{min-height:70px;gap:10px}
   .brand{gap:9px}
-  .brand img{width:82px}
+  .brand img{width:78px}
   .brand-label{font-size:8px;padding-left:9px}
   .header-actions{gap:12px}
   .back-link{font-size:9px}
   .header-actions .btn{padding:10px 11px;font-size:8px}
   .hero{min-height:440px}
-  .hero-content{padding:55px 0 45px}
-  .hero h1{font-size:49px}
+  .hero-content{padding:55px 0 48px}
+  .hero h1{font-size:53px}
   .hero p{font-size:14px}
   .category-inner{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
   .category-inner a{white-space:nowrap;padding:15px 13px;font-size:9px}
@@ -516,10 +429,14 @@ section{padding:82px 0}
   .intro-layout{grid-template-columns:1fr;gap:20px}
   .intro-heading h2{font-size:37px}
   .feature-grid,.editorial-grid,.days-grid,.practical-grid{grid-template-columns:1fr;gap:18px}
-  .feature-card img{height:220px}
+  .feature-card img{height:230px}
   .feature-copy{padding:21px}
+  .walk-feature{grid-template-columns:1fr;gap:22px;margin-bottom:38px}
+  .walk-feature img{height:260px}
+  .walk-feature-copy h3{font-size:30px}
   .village-grid{grid-template-columns:1fr 1fr;gap:11px}
-  .village-card{padding:19px 15px;min-height:unset}
+  .village-card img{height:150px}
+  .village-copy{padding:16px 14px 19px}
   .village-card h3{font-size:22px}
   .village-card p{font-size:12px}
   .editorial-item{padding-left:17px}
@@ -545,8 +462,9 @@ section{padding:82px 0}
 }
 @media(max-width:390px){
   .brand-label{display:none}
-  .hero h1{font-size:43px}
+  .hero h1{font-size:46px}
   .village-grid{grid-template-columns:1fr}
+  .village-card img{height:200px}
 }
 </style>
 </head>
@@ -569,12 +487,12 @@ section{padding:82px 0}
 <main>
 
 <section class="hero" style="padding:0">
-  <img class="hero-photo" src="coastal-hero.jpg" alt="Coastal sunset over the beach at Westward Ho!, North Devon">
+  <img class="hero-photo" src="appledore-harbour.jpg" alt="The colourful waterfront and harbour at Appledore, North Devon">
   <div class="wrap hero-content">
     <div class="eyebrow">The Jeffs Bay local guide</div>
-    <h1>Explore<br>North Devon.</h1>
-    <p>Big skies, golden beaches, coastal paths and characterful harbour villages. Discover the places and experiences that make this corner of Devon so special.</p>
-    <div class="hero-caption">A little local inspiration · Westward Ho! and beyond</div>
+    <h1>North Devon.<br>Yours to explore.</h1>
+    <p>Follow the coastline, discover characterful harbour villages and find your own favourite corners of this beautiful part of Devon.</p>
+    <div class="hero-caption">A local guide · Westward Ho! and beyond</div>
   </div>
 </section>
 
@@ -643,18 +561,31 @@ section{padding:82px 0}
       <p>Pack your walking boots and follow the coastline. There are wonderful views in every direction.</p>
     </div>
 
-    <div class="editorial-grid">
-      <article class="editorial-item">
+    <div class="walk-feature">
+      <div>
+        <img src="abbotsham-cliffs-path.jpg" alt="The dramatic cliffs and coastal path near Abbotsham, North Devon">
+        <div class="walk-caption">The South West Coast Path · Abbotsham cliffs</div>
+      </div>
+      <div class="walk-feature-copy">
+        <div class="kicker">A walk with a view</div>
         <h3>The South West Coast Path</h3>
         <p>Westward Ho! is a great base for exploring the South West Coast Path. Walk towards the cliffs around Abbotsham for wide views over Bideford Bay, or explore the open landscape around Northam Burrows and the estuary.</p>
         <p>Choose a route to suit your day, check the terrain before setting out and remember that coastal paths can include uneven ground and steep sections.</p>
-      </article>
+      </div>
+    </div>
 
+    <div class="editorial-grid">
       <article class="editorial-item">
         <h3>The Pebble Ridge</h3>
         <p>One of the area's best-known natural features, the Pebble Ridge separates the beach from the open landscape of Northam Burrows. It's a distinctive part of the local coastline and a lovely feature of a walk in the area.</p>
         <p>Explore the open grassland, dunes and wildlife habitats nearby. The landscape changes with the seasons, making it rewarding to revisit.</p>
         <a class="text-link" href="https://www.torridge.gov.uk/northamburrows" target="_blank" rel="noopener">Local access information ↗</a>
+      </article>
+
+      <article class="editorial-item">
+        <h3>Explore at your own pace</h3>
+        <p>Whether you fancy a short stroll or a longer coastal adventure, there are plenty of ways to enjoy the landscape around Westward Ho! and the wider North Devon coast.</p>
+        <p>Check local conditions and route information before setting out, particularly after wet or windy weather.</p>
       </article>
     </div>
   </div>
@@ -670,31 +601,43 @@ section{padding:82px 0}
 
     <div class="village-grid">
       <article class="village-card">
-        <div class="village-number">01 / Estuary life</div>
-        <h3>Appledore</h3>
-        <p>A charming fishing village known for its colourful cottages, narrow streets, maritime heritage and views across the water. A lovely place to wander and stop for something to eat.</p>
-        <a href="https://www.appledore.org/" target="_blank" rel="noopener">Discover Appledore ↗</a>
+        <img src="appledore.jpg" alt="Colourful cottages overlooking the harbour at Appledore">
+        <div class="village-copy">
+          <div class="village-number">01 / Estuary life</div>
+          <h3>Appledore</h3>
+          <p>A charming fishing village known for its colourful cottages, narrow streets, maritime heritage and views across the water. A lovely place to wander and stop for something to eat.</p>
+          <a href="https://www.appledore.org/" target="_blank" rel="noopener">Discover Appledore ↗</a>
+        </div>
       </article>
 
       <article class="village-card">
-        <div class="village-number">02 / Waterside</div>
-        <h3>Instow</h3>
-        <p>A relaxed waterside village where the River Torridge meets the Taw. Enjoy the sandy estuary beach, views across to Appledore and a slower pace of life.</p>
-        <a href="https://www.visitdevon.co.uk/" target="_blank" rel="noopener">Explore Visit Devon ↗</a>
+        <img src="instow.jpg" alt="The sandy estuary beach and waterside village of Instow">
+        <div class="village-copy">
+          <div class="village-number">02 / Waterside</div>
+          <h3>Instow</h3>
+          <p>A relaxed waterside village where the River Torridge meets the Taw. Enjoy the sandy estuary beach, views across to Appledore and a slower pace of life.</p>
+          <a href="https://www.visitdevon.co.uk/" target="_blank" rel="noopener">Explore Visit Devon ↗</a>
+        </div>
       </article>
 
       <article class="village-card">
-        <div class="village-number">03 / Historic coast</div>
-        <h3>Clovelly</h3>
-        <p>One of Devon's most distinctive villages, with steep cobbled streets winding down towards a picturesque harbour. Allow time to explore its historic atmosphere and coastal views.</p>
-        <a href="https://www.clovelly.co.uk/" target="_blank" rel="noopener">Visit Clovelly ↗</a>
+        <img src="clovelly.jpg" alt="The steep cobbled street and historic cottages of Clovelly">
+        <div class="village-copy">
+          <div class="village-number">03 / Historic coast</div>
+          <h3>Clovelly</h3>
+          <p>One of Devon's most distinctive villages, with steep cobbled streets winding down towards a picturesque harbour. Allow time to explore its historic atmosphere and coastal views.</p>
+          <a href="https://www.clovelly.co.uk/" target="_blank" rel="noopener">Visit Clovelly ↗</a>
+        </div>
       </article>
 
       <article class="village-card">
-        <div class="village-number">04 / Market town</div>
-        <h3>Bideford</h3>
-        <p>A historic port town on the River Torridge, with an old bridge, independent shops, places to eat and access to the wider area. A useful stop for browsing.</p>
-        <a href="https://www.visitdevon.co.uk/" target="_blank" rel="noopener">Explore Visit Devon ↗</a>
+        <img src="bideford.jpg" alt="The historic quay and River Torridge at Bideford">
+        <div class="village-copy">
+          <div class="village-number">04 / Market town</div>
+          <h3>Bideford</h3>
+          <p>A historic port town on the River Torridge, with an old bridge, independent shops, places to eat and access to the wider area. A useful stop for browsing.</p>
+          <a href="https://www.visitdevon.co.uk/" target="_blank" rel="noopener">Explore Visit Devon ↗</a>
+        </div>
       </article>
     </div>
   </div>
