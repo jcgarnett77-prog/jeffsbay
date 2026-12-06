@@ -28,25 +28,63 @@
   --line:#e8e4db;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;background:var(--ivory);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.75;font-size:16px}
 a{color:inherit}
 img{display:block;width:100%;object-fit:cover}
 .wrap{width:min(1160px,calc(100% - 48px));margin:auto}
-.topbar{background:var(--teal);color:white;text-align:center;padding:8px 15px;font-size:10px;letter-spacing:.19em;text-transform:uppercase}
-.nav{min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+
+/* Header */
+.site-header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:20;
+  background:transparent;
+  border-bottom:1px solid transparent;
+  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.nav{
+  min-height:112px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  transition:min-height .35s ease;
+}
 .brand{display:block;width:190px;flex:0 0 190px}
 .brand img{width:100%;height:auto;object-fit:contain}
-.navlinks{display:flex;gap:27px;align-items:center;font-size:13px;letter-spacing:.04em}
-.navlinks a{text-decoration:none}
-.navlinks a:not(.btn):hover{color:var(--teal-deep)}
+.navlinks{display:flex;gap:32px;align-items:center;font-size:13px;letter-spacing:.07em}
+.navlinks a{
+  color:white;
+  text-decoration:none;
+  transition:color .25s ease,opacity .25s ease;
+  text-shadow:0 1px 7px rgba(0,0,0,.35);
+}
+.navlinks a:hover{opacity:.75}
+.site-header.scrolled{
+  background:rgba(248,247,242,.97);
+  border-bottom-color:var(--line);
+  box-shadow:0 3px 18px rgba(30,50,50,.07);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.site-header.scrolled .nav{min-height:84px}
+.site-header.scrolled .navlinks a{
+  color:var(--ink);
+  text-shadow:none;
+}
+.site-header.scrolled .navlinks a:hover{color:var(--teal-deep)}
+
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:white;padding:13px 23px;text-decoration:none;border:1px solid var(--teal);border-radius:2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,border-color .2s}
 .btn:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
 .btn.light{background:transparent;color:var(--teal-deep);border-color:var(--sand)}
+
 .hero{position:relative;min-height:620px;display:flex;align-items:flex-end;background:#cbd9d5;overflow:hidden}
 .hero-photo{position:absolute;inset:0;height:100%;object-position:center 55%}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,49,51,.62),rgba(23,49,51,.12) 78%),linear-gradient(0deg,rgba(23,49,51,.2),transparent 58%)}
-.hero-content{position:relative;z-index:1;color:white;padding:90px 0 76px;max-width:690px}
+.hero-content{position:relative;z-index:1;color:white;padding:155px 0 76px;max-width:690px}
 .eyebrow,.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
 .hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(44px,6vw,72px);line-height:1.04;letter-spacing:-.025em;margin:20px 0}
 .hero p{font-size:16px;max-width:540px;color:#f8f7f2;margin:0 0 27px;line-height:1.8}
@@ -93,15 +131,33 @@ section{padding:88px 0}
 .disclaimer{font-size:10px;color:#b9cecb;margin-top:12px}
 .mobile-cta{display:none}
 
+/* Tablet */
+@media(min-width:761px) and (max-width:1000px){
+  .brand{width:165px;flex-basis:165px}
+  .navlinks{gap:22px;font-size:12px}
+}
+
+/* Mobile */
 @media(max-width:760px){
  .wrap{width:min(100% - 34px,600px)}
- .nav{min-height:0;padding:14px 0 12px;gap:12px;flex-wrap:wrap}
- .brand{width:135px;flex-basis:135px;margin:0 auto}
- .navlinks{width:100%;justify-content:space-between;gap:7px;font-size:10px;letter-spacing:0}
- .navlinks a:not(.btn){display:inline-block}
- .navlinks .btn{padding:9px 10px;font-size:8px;letter-spacing:.06em}
+ .nav{
+   min-height:82px;
+   gap:12px;
+   flex-wrap:nowrap;
+ }
+ .site-header.scrolled .nav{min-height:70px}
+ .brand{width:112px;flex:0 0 112px;margin:0}
+ .navlinks{
+   width:auto;
+   justify-content:flex-end;
+   gap:17px;
+   font-size:10px;
+   letter-spacing:.01em;
+   white-space:nowrap;
+ }
+ .navlinks a{font-size:10px}
  .hero{min-height:560px}
- .hero-content{padding:65px 0 48px}
+ .hero-content{padding:145px 0 48px}
  .hero p{font-size:14px}
  .facts-inner{grid-template-columns:repeat(2,1fr);gap:16px 0}
  .fact:nth-child(2){border-right:0}
@@ -117,25 +173,40 @@ section{padding:88px 0}
  .cta{padding:60px 18px}
  .footer-inner{display:block}
  .footer-inner>*{margin-bottom:10px}
- .mobile-cta{display:block;position:fixed;bottom:0;left:0;right:0;background:rgba(248,247,242,.97);padding:10px 16px;z-index:10;border-top:1px solid var(--line)}
+ .mobile-cta{display:block;position:fixed;bottom:0;left:0;right:0;background:rgba(248,247,242,.97);padding:10px 16px;z-index:30;border-top:1px solid var(--line)}
  .mobile-cta .btn{width:100%}
  body{padding-bottom:66px}
+}
+
+/* Small phones */
+@media(max-width:380px){
+ .wrap{width:calc(100% - 26px)}
+ .brand{width:98px;flex-basis:98px}
+ .navlinks{gap:12px}
+ .navlinks a{font-size:9px}
+ .nav{min-height:74px}
+ .site-header.scrolled .nav{min-height:66px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .site-header,.nav,.navlinks a{transition:none}
 }
 </style>
 </head>
 
 <body>
-<div class="topbar">A North Devon coastal escape · Westward Ho!</div>
 
-<header class="wrap nav">
-  <a class="brand" href="#top" aria-label="Jeff's Bay home">
-    <img src="jeffs-bay-logo.jpg" alt="Jeff's Bay · Coastal Retreat · Westward Ho!">
-  </a>
-  <nav class="navlinks" aria-label="Main navigation">
-    <a href="#gallery">The Property</a>
-    <a href="/explore-north-devon.html">The Location</a>
-    <a class="btn" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">Check availability</a>
-  </nav>
+<header class="site-header" id="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Jeff's Bay home">
+      <img src="jeffs-bay-logo.jpg" alt="Jeff's Bay · Coastal Retreat · Westward Ho!">
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#gallery">The Property</a>
+      <a href="/explore-north-devon.html">The Location</a>
+    </nav>
+  </div>
 </header>
 
 <main id="top">
@@ -248,5 +319,19 @@ section{padding:88px 0}
 <div class="mobile-cta">
   <a class="btn" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">Check availability & book ↗</a>
 </div>
+
+<script>
+(function(){
+  const header = document.getElementById('site-header');
+
+  function updateHeader(){
+    header.classList.toggle('scrolled', window.scrollY > 35);
+  }
+
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, {passive:true});
+})();
+</script>
+
 </body>
 </html>
