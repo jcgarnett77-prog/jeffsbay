@@ -1,1 +1,346 @@
 
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#408d93">
+<meta name="description" content="Discover the best of North Devon from Jeffs Bay in Westward Ho! Explore beaches, coastal walks, villages, dog-friendly days out and local attractions.">
+<link rel="canonical" href="https://www.jeffsbay.com/explore-north-devon.html">
+<title>Explore North Devon | Beaches, Walks & Days Out | Jeffs Bay</title>
+<style>
+:root{
+  --teal:#408d93;--teal-deep:#286d73;--teal-pale:#e8f1ef;
+  --sand:#c9a978;--sand-pale:#f1e8d9;--ivory:#f8f7f2;
+  --paper:#fffefa;--ink:#263438;--muted:#697477;--line:#e8e4db;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.75;font-size:16px}
+a{color:inherit}
+img{display:block;width:100%;object-fit:cover}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.topbar{background:var(--teal);color:white;text-align:center;padding:8px 15px;font-size:10px;letter-spacing:.19em;text-transform:uppercase}
+.nav{min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:block;width:190px;flex:0 0 190px}
+.brand img{width:100%;height:auto;object-fit:contain}
+.navlinks{display:flex;gap:25px;align-items:center;font-size:13px;letter-spacing:.04em}
+.navlinks a{text-decoration:none}
+.navlinks a:hover{color:var(--teal-deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:white;padding:13px 23px;text-decoration:none;border:1px solid var(--teal);border-radius:2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.btn:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
+.hero{position:relative;min-height:500px;display:flex;align-items:flex-end;background:#cbd9d5;overflow:hidden}
+.hero-photo{position:absolute;inset:0;height:100%;object-position:center 55%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,49,51,.65),rgba(23,49,51,.12) 85%),linear-gradient(0deg,rgba(23,49,51,.25),transparent 65%)}
+.hero-content{position:relative;z-index:1;color:white;padding:75px 0;max-width:700px}
+.eyebrow,.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(44px,6vw,70px);line-height:1.05;margin:18px 0}
+.hero p{font-size:16px;max-width:580px;color:#f8f7f2;margin:0 0 25px}
+.hero .btn{background:var(--sand);border-color:var(--sand);color:var(--ink)}
+section{padding:78px 0}
+.kicker{color:var(--teal-deep)}
+h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,4vw,46px);line-height:1.15;margin:13px 0 20px}
+.intro{max-width:790px;margin:auto;text-align:center}
+.intro p{color:#59686a;font-size:15px}
+.quick-links{background:var(--sand-pale);padding:23px 0}
+.quick-inner{display:flex;justify-content:center;gap:14px 30px;flex-wrap:wrap}
+.quick-inner a{font-size:11px;text-decoration:none;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--teal-deep)}
+.guide-section{background:var(--paper)}
+.section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+.section-head p{color:var(--muted);font-size:15px}
+.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.guide-card{background:var(--ivory);border:1px solid var(--line);scroll-margin-top:20px}
+.guide-card img{height:250px}
+.guide-copy{padding:25px 27px 28px}
+.guide-copy h3{font-family:Georgia,serif;font-size:26px;font-weight:400;color:var(--teal-deep);margin:0 0 9px}
+.guide-copy p{font-size:14px;color:#59686a;margin:0 0 13px}
+.guide-copy ul{padding-left:19px;color:#59686a;font-size:13px}
+.text-link{display:inline-block;margin-top:10px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;text-decoration:none;border-bottom:1px solid var(--sand);padding-bottom:5px;color:var(--teal-deep)}
+.text-section{background:var(--teal-pale)}
+.text-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px}
+.text-grid h3{font-family:Georgia,serif;font-size:25px;font-weight:400;color:var(--teal-deep);margin:0 0 9px}
+.text-grid p{font-size:14px;color:#59686a}
+.text-grid a{color:var(--teal-deep)}
+.tip{background:var(--sand-pale);padding:35px;text-align:center}
+.tip p{max-width:700px;margin:10px auto 0;color:#59686a;font-size:14px}
+.cta{background:var(--teal-deep);color:white;text-align:center;padding:75px 20px}
+.cta .kicker{color:#e5c99b}
+.cta h2{color:white;margin-bottom:15px}
+.cta p{max-width:600px;margin:0 auto 26px;color:#e4eeee;font-size:14px}
+.cta .btn{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.footer{background:#234f53;color:#e0eae8;padding:29px 0;font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.footer a{color:white}
+.social-links a{text-decoration:none}
+.social-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.mobile-cta{display:none}
+@media(max-width:760px){
+ .wrap{width:min(100% - 34px,600px)}
+ .nav{min-height:86px;gap:12px}
+ .brand{width:142px;flex-basis:142px}
+ .navlinks{gap:10px}
+ .navlinks a:not(.btn){display:none}
+ .navlinks .btn{padding:11px 13px;font-size:9px}
+ .hero{min-height:470px}
+ .hero-content{padding:60px 0 45px}
+ .hero p{font-size:14px}
+ section{padding:58px 0}
+ .guide-grid,.text-grid{grid-template-columns:1fr;gap:17px}
+ .guide-card img{height:210px}
+ .guide-copy{padding:20px}
+ .quick-inner{gap:12px 19px}
+ .tip{padding:26px 20px}
+ .cta{padding:58px 18px}
+ .footer-inner{display:block}
+ .footer-inner>*{margin-bottom:10px}
+ .mobile-cta{display:block;position:fixed;bottom:0;left:0;right:0;background:rgba(248,247,242,.97);padding:10px 16px;z-index:10;border-top:1px solid var(--line)}
+ .mobile-cta .btn{width:100%}
+ body{padding-bottom:66px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">A North Devon coastal escape · Westward Ho!</div>
+
+<header class="wrap nav">
+  <a class="brand" href="index.html" aria-label="Jeffs Bay home">
+    <img src="jeffs-bay-logo.jpg" alt="Jeffs Bay · Westward Ho!">
+  </a>
+  <nav class="navlinks" aria-label="Main navigation">
+    <a href="index.html#stay">The stay</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="explore-north-devon.html">Explore</a>
+    <a class="btn" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">Check availability</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <img class="hero-photo" src="coastal-hero.jpg" alt="Sunset over the beach and sea at Westward Ho!, North Devon">
+  <div class="wrap hero-content">
+    <div class="eyebrow">A little further to explore</div>
+    <h1>Discover North Devon.</h1>
+    <p>Golden beaches, dramatic coastal paths, pretty harbour villages and memorable days out. There's so much to discover, all within easy reach of Jeffs Bay.</p>
+    <a class="btn" href="#beaches">Explore the area ↓</a>
+  </div>
+</section>
+
+<div class="quick-links">
+  <div class="wrap quick-inner">
+    <a href="#beaches">Beaches & coast</a>
+    <a href="#walks">Walks & outdoors</a>
+    <a href="#villages">Villages & towns</a>
+    <a href="#days-out">Days out</a>
+    <a href="#dogs">Dog-friendly</a>
+    <a href="#food">Food & drink</a>
+  </div>
+</div>
+
+<section>
+  <div class="wrap intro">
+    <div class="kicker">Your local guide</div>
+    <h2>Make the most of your time by the sea.</h2>
+    <p>Jeffs Bay sits in a wonderful spot on the seafront at Westward Ho!, putting the beach, promenade and open coastal scenery right on your doorstep. Whether you fancy a slow morning by the sea, a long walk with the dog or a day exploring North Devon, there's plenty to fill your stay.</p>
+    <p>Here are some of our favourite places and ideas to help you plan your time in this beautiful corner of Devon.</p>
+  </div>
+</section>
+
+<section class="guide-section" id="beaches">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Salt air & open skies</div>
+      <h2>Beaches and the coast.</h2>
+      <p>From the wide sands on your doorstep to quieter coves and sweeping Atlantic views, North Devon is made for days beside the water.</p>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-card">
+        <img src="beach.jpg" alt="The wide sandy beach at Westward Ho!, North Devon">
+        <div class="guide-copy">
+          <h3>Westward Ho! Beach</h3>
+          <p>Just moments from Jeffs Bay, Westward Ho! is known for its long stretch of golden sand, rolling surf and distinctive Pebble Ridge. Enjoy a beach day, take a stroll along the promenade or simply watch the changing light across Bideford Bay.</p>
+          <a class="text-link" href="https://www.visitdevon.co.uk/explore/cities-towns-and-villages/westward-ho/" target="_blank" rel="noopener">Discover Westward Ho! ↗</a>
+        </div>
+      </article>
+      <article class="guide-card">
+        <img src="abbotsham-cliffs.jpg" alt="Coastal scenery around the Abbotsham cliffs">
+        <div class="guide-copy">
+          <h3>Northam Burrows</h3>
+          <p>A beautiful expanse of coastal grassland, dunes, saltmarsh and open skies just beyond the Pebble Ridge. It's a lovely place for a peaceful walk, wildlife spotting and taking in the views across the estuary.</p>
+          <a class="text-link" href="https://www.torridge.gov.uk/northamburrows" target="_blank" rel="noopener">Northam Burrows visitor information ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="walks">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Take the scenic route</div>
+      <h2>Coastal walks and outdoor days.</h2>
+      <p>Pack your walking boots and follow the coastline. There are wonderful views in every direction.</p>
+    </div>
+    <div class="text-grid">
+      <div>
+        <h3>The South West Coast Path</h3>
+        <p>Westward Ho! is a great base for exploring the South West Coast Path. Walk towards the cliffs around Abbotsham for wide views over Bideford Bay, or explore the open landscape around Northam Burrows and the estuary.</p>
+        <p>Choose a route to suit your day, check the terrain before setting out and remember that coastal paths can include uneven ground and steep sections.</p>
+      </div>
+      <div>
+        <h3>Northam Burrows and the Pebble Ridge</h3>
+        <p>Explore the open grassland, dunes and wildlife habitats of Northam Burrows. The landscape changes with the seasons, making it a rewarding place to revisit. The Pebble Ridge is one of the area's best-known natural features.</p>
+        <p>For local access information and park guidance, visit <a href="https://www.torridge.gov.uk/northamburrows" target="_blank" rel="noopener">Torridge District Council's visitor pages</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-section" id="villages">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Harbours & hidden corners</div>
+      <h2>Explore the local villages.</h2>
+      <p>Take a gentle drive or make a day of discovering the characterful towns and villages around the coast and estuary.</p>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-card">
+        <div class="guide-copy">
+          <h3>Appledore</h3>
+          <p>A charming fishing village on the estuary, known for its colourful cottages, narrow streets, maritime heritage and views across the water. A lovely place to wander, browse and stop for something to eat.</p>
+          <a class="text-link" href="https://www.visitdevon.co.uk/" target="_blank" rel="noopener">Explore Visit Devon ↗</a>
+        </div>
+      </article>
+      <article class="guide-card">
+        <div class="guide-copy">
+          <h3>Instow</h3>
+          <p>A relaxed waterside village where the River Torridge meets the Taw. Enjoy the sandy estuary beach, views across to Appledore and a slower pace of life. It's especially lovely for a stroll on a sunny afternoon.</p>
+          <a class="text-link" href="https://www.visitdevon.co.uk/" target="_blank" rel="noopener">Explore Visit Devon ↗</a>
+        </div>
+      </article>
+      <article class="guide-card">
+        <div class="guide-copy">
+          <h3>Clovelly</h3>
+          <p>One of Devon's most distinctive villages, with steep cobbled streets winding down towards a picturesque harbour. Allow time to explore the village and enjoy its historic atmosphere and coastal views.</p>
+          <a class="text-link" href="https://www.clovelly.co.uk/" target="_blank" rel="noopener">Visit Clovelly ↗</a>
+        </div>
+      </article>
+      <article class="guide-card">
+        <div class="guide-copy">
+          <h3>Bideford</h3>
+          <p>A historic port town on the River Torridge, with an old bridge, independent shops, places to eat and access to the wider area. A useful stop for browsing and picking up holiday essentials.</p>
+          <a class="text-link" href="https://www.visitdevon.co.uk/" target="_blank" rel="noopener">Explore Visit Devon ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="text-section" id="days-out">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Make a day of it</div>
+      <h2>Family days out and local attractions.</h2>
+      <p>There's plenty to explore beyond the beach, whether you're after animals, gardens, adventure or a change of scenery.</p>
+    </div>
+    <div class="text-grid">
+      <div>
+        <h3>The Big Sheep</h3>
+        <p>A popular North Devon family attraction with animal encounters, rides and indoor and outdoor activities. A fun option for a family day out.</p>
+        <p><a href="https://www.thebigsheep.co.uk/" target="_blank" rel="noopener">Visit The Big Sheep ↗</a></p>
+      </div>
+      <div>
+        <h3>RHS Garden Rosemoor</h3>
+        <p>Beautiful gardens near Great Torrington, with seasonal colour, woodland walks and plenty of inspiration for garden lovers. A lovely change of pace from the coast.</p>
+        <p><a href="https://www.rhs.org.uk/gardens/rosemoor" target="_blank" rel="noopener">Visit RHS Garden Rosemoor ↗</a></p>
+      </div>
+      <div>
+        <h3>Lundy Island</h3>
+        <p>For a memorable adventure, consider a boat trip to Lundy Island from the local area. The island is known for its dramatic scenery, wildlife and walking. Sailings are seasonal and weather dependent, so check arrangements before travelling.</p>
+        <p><a href="https://www.landmarktrust.org.uk/lundyisland/" target="_blank" rel="noopener">Plan a visit to Lundy ↗</a></p>
+      </div>
+      <div>
+        <h3>Appledore Maritime Museum</h3>
+        <p>Discover more about the area's seafaring and shipbuilding history in this small village museum. Check visitor information before making a special trip.</p>
+        <p><a href="https://www.appledore.org/" target="_blank" rel="noopener">Explore Appledore ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dogs">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Four-legged adventures</div>
+      <h2>North Devon with your dog.</h2>
+      <p>North Devon is a wonderful place to explore with your four-legged companion, with open countryside, coastal paths and plenty of fresh air.</p>
+    </div>
+    <div class="text-grid">
+      <div>
+        <h3>Walks from the doorstep</h3>
+        <p>Enjoy a stroll along the promenade, explore the open spaces around Northam Burrows or head out along the coastal paths. There are plenty of opportunities to enjoy the landscape together.</p>
+      </div>
+      <div>
+        <h3>Check beach restrictions</h3>
+        <p>Dog access rules can vary by beach and time of year. Westward Ho! has seasonal restrictions on parts of the main beach, so check the latest local guidance before visiting.</p>
+        <p><a href="https://www.torridge.gov.uk/article/20503/Beaches" target="_blank" rel="noopener">Check local beach information ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="text-section" id="food">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">A taste of Devon</div>
+      <h2>Places to eat and drink.</h2>
+      <p>From relaxed beach cafés to traditional pubs and waterside stops, there are plenty of ways to enjoy the local food scene.</p>
+    </div>
+    <div class="text-grid">
+      <div>
+        <h3>Westward Ho!</h3>
+        <p>Stay close to home and enjoy the cafés, pubs, takeaways and seafront spots around the village. Perfect for a coffee after a beach walk, fish and chips or a relaxed evening out.</p>
+      </div>
+      <div>
+        <h3>Appledore and Instow</h3>
+        <p>Head to the estuary villages for a change of scene. Enjoy the waterfront atmosphere, explore the village streets and find somewhere to pause for lunch or a drink overlooking the water.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap tip">
+    <div class="kicker">A little local advice</div>
+    <h2>Make the most of every day.</h2>
+    <p>Coastal conditions, tides, seasonal dog restrictions and attraction opening times can change. Check the relevant local or attraction website before setting out, especially if you're planning a longer journey.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="kicker">Your North Devon escape</div>
+    <h2>Make Jeffs Bay your base.</h2>
+    <p>With the beach just moments away and so much of North Devon within easy reach, Jeffs Bay is a lovely place to return to after a day exploring.</p>
+    <a class="btn" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">Check availability & book ↗</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div><strong style="letter-spacing:.14em;color:#fff">JEFFS BAY</strong><div>Westward Ho! · North Devon</div></div>
+    <div class="social-links">
+      <a href="https://www.facebook.com/jeffsbay" target="_blank" rel="noopener">Facebook</a> ·
+      <a href="https://www.instagram.com/jeffs.bay/" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="mailto:stay@jeffsbay.com">Email us</a> ·
+      <a href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">Booking details ↗</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">Check availability & book ↗</a>
+</div>
+</body>
+</html>
+
