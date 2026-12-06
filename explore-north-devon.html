@@ -181,11 +181,9 @@ section{padding:82px 0}
   padding:76px 0 84px
 }
 .westward-heading{
-  display:grid;
-  grid-template-columns:.85fr 1.15fr;
-  gap:70px;
-  align-items:end;
-  margin-bottom:38px
+  max-width:850px;
+  margin:0 auto 38px;
+  text-align:center
 }
 .westward-heading h2{
   font-family:Georgia,serif;
@@ -194,11 +192,17 @@ section{padding:82px 0}
   font-weight:400;
   letter-spacing:-.025em;
   color:var(--teal-deep);
-  margin:13px 0 0
+  margin:13px 0 25px
+}
+.westward-intro{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  text-align:left
 }
 .westward-intro p{
   color:#59686a;
-  font-size:15px;
+  font-size:14px;
   margin:0 0 13px
 }
 .westward-intro p:last-child{margin-bottom:0}
@@ -237,22 +241,6 @@ section{padding:82px 0}
   text-transform:uppercase;
   background:linear-gradient(transparent,rgba(20,43,45,.65))
 }
-.westward-bottom{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:25px;
-  margin-top:25px;
-  padding-top:21px;
-  border-top:1px solid var(--line)
-}
-.westward-bottom p{
-  max-width:680px;
-  margin:0;
-  color:var(--muted);
-  font-size:13px
-}
-.westward-bottom strong{color:var(--teal-deep);font-weight:700}
 
 /* Distance labels */
 .distance{
@@ -435,7 +423,6 @@ section{padding:82px 0}
 @media(max-width:950px){
   .village-grid{grid-template-columns:repeat(2,1fr)}
   .village-card img{height:220px}
-  .westward-heading{gap:35px}
   .cliffs-copy{padding:20px}
 }
 
@@ -458,8 +445,9 @@ section{padding:82px 0}
   section{padding:60px 0}
 
   .westward-section{padding:55px 0 60px}
-  .westward-heading{grid-template-columns:1fr;gap:17px;margin-bottom:25px}
-  .westward-heading h2{font-size:43px}
+  .westward-heading{margin-bottom:25px}
+  .westward-heading h2{font-size:43px;margin-bottom:20px}
+  .westward-intro{grid-template-columns:1fr;gap:0}
   .westward-intro p{font-size:14px}
   .westward-gallery{
     grid-template-columns:1fr 1fr;
@@ -471,8 +459,6 @@ section{padding:82px 0}
   .westward-green{grid-column:1;grid-row:3}
   .westward-shops{grid-column:2;grid-row:3}
   .photo-caption{font-size:8px;padding:27px 11px 9px}
-  .westward-bottom{display:block;margin-top:19px}
-  .westward-bottom p{font-size:12px}
 
   .coast-grid{grid-template-columns:1fr;gap:17px}
   .coast-card img{height:230px}
@@ -564,17 +550,21 @@ section{padding:82px 0}
   <div class="wrap">
 
     <div class="westward-heading">
-      <div>
-        <div class="kicker">Your local seaside village</div>
-        <h2>Get to know<br>Westward Ho!</h2>
-      </div>
+      <div class="kicker">Your local seaside village</div>
+      <h2>Get to know Westward Ho!</h2>
 
       <div class="westward-intro">
-        <p>Jeffs Bay sits right on the seafront at Westward Ho!, with the beach and promenade just a short stroll away. It's a wonderful position for enjoying the coast, with the village and its everyday amenities close at hand.</p>
+        <div>
+          <p>Jeffs Bay sits right on the seafront at Westward Ho!, with the beach and promenade just moments away. It's a wonderful position for enjoying the coast, with the village and its everyday amenities an easy walk from the door.</p>
 
-        <p>Westward Ho! is much more than its beautiful beach. The village has a friendly seaside atmosphere, with independent shops, cafés, traditional pubs, restaurants and takeaways. Pick up a few essentials, enjoy fish and chips, stop for a coffee or an ice cream, or browse the local shops.</p>
+          <p>Westward Ho! is much more than its beautiful beach. The village has a friendly seaside atmosphere, with independent shops, cafés, traditional pubs, restaurants and takeaways.</p>
+        </div>
 
-        <p>The promenade is perfect for a leisurely walk, with wonderful views across the beach and Bideford Bay. You'll also find surf schools and places to hire equipment, while the village's Victorian seaside heritage gives it a character all of its own.</p>
+        <div>
+          <p>Pick up a few essentials, enjoy fish and chips, stop for a coffee or an ice cream, or browse the local shops. You'll also find surf schools and places to hire equipment if you fancy getting out on the water.</p>
+
+          <p>The promenade is perfect for a leisurely walk, with wonderful views across the beach and Bideford Bay. The village's Victorian seaside heritage gives it a character all of its own.</p>
+        </div>
       </div>
     </div>
 
@@ -598,10 +588,6 @@ section{padding:82px 0}
         <img src="westward-ho-shops.jpg" alt="Shops and cafés in Westward Ho! village">
         <div class="photo-caption">Independent shops & cafés</div>
       </div>
-    </div>
-
-    <div class="westward-bottom">
-      <p><strong>One of the best things about staying at Jeffs Bay?</strong> You can leave the car behind and enjoy the village, beach and seafront on foot.</p>
     </div>
 
   </div>
