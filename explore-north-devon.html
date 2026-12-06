@@ -307,6 +307,43 @@ section{padding:82px 0}
   color:var(--muted)
 }
 
+/* Westward Ho! village */
+.village-life-section{background:var(--paper)}
+.village-life-layout{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:65px;
+  align-items:center
+}
+.village-life-heading h2{
+  font-family:Georgia,serif;
+  font-size:clamp(36px,4vw,49px);
+  line-height:1.12;
+  font-weight:400;
+  color:var(--teal-deep);
+  margin:13px 0 18px
+}
+.village-life-heading p{
+  color:var(--muted);
+  font-size:14px;
+  margin:0
+}
+.village-life-copy p{
+  color:#59686a;
+  font-size:14px;
+  margin:0 0 16px
+}
+.village-life-note{
+  background:var(--teal-pale);
+  border-left:2px solid var(--sand);
+  padding:17px 20px;
+  margin-top:22px;
+  color:var(--teal-deep);
+  font-family:Georgia,serif;
+  font-size:17px;
+  line-height:1.5
+}
+
 /* Village image cards */
 .villages-section{background:var(--ivory)}
 .village-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
@@ -421,6 +458,7 @@ section{padding:82px 0}
   .cliffs-image,.cliffs-image img{min-height:260px;height:260px}
   .cliffs-copy{padding:27px 24px 30px}
   .cliffs-copy h3{font-size:31px}
+  .village-life-layout{grid-template-columns:1fr;gap:22px}
   .village-grid{grid-template-columns:1fr 1fr;gap:11px}
   .village-card img{height:150px}
   .village-copy{padding:16px 14px 19px}
@@ -484,6 +522,7 @@ section{padding:82px 0}
 <nav class="category-nav" aria-label="Explore the guide">
   <div class="wrap category-inner">
     <a href="#coast">The coast</a>
+    <a href="#westward-ho">Westward Ho!</a>
     <a href="#villages">Villages</a>
     <a href="#days-out">Days out</a>
     <a href="#dogs">With dogs</a>
@@ -549,6 +588,30 @@ section{padding:82px 0}
         <div class="cliffs-caption">The South West Coast Path · North Devon</div>
       </div>
     </article>
+
+  </div>
+</section>
+
+<section class="village-life-section" id="westward-ho">
+  <div class="wrap village-life-layout">
+
+    <div class="village-life-heading">
+      <div class="kicker">Your local seaside village</div>
+      <h2>Get to know Westward Ho!</h2>
+      <p>A traditional seaside village with everything you need for an easy-going coastal break.</p>
+    </div>
+
+    <div class="village-life-copy">
+      <p>Westward Ho! is much more than its beautiful beach. Just a short stroll from Jeffs Bay, the village has a friendly seaside atmosphere, with independent shops, cafés, traditional pubs, restaurants and takeaways.</p>
+
+      <p>Pick up a few essentials, enjoy fish and chips, stop for a coffee or an ice cream, or browse the local shops. You'll also find surf schools and places to hire equipment if you fancy getting out on the water.</p>
+
+      <p>The promenade is perfect for a leisurely walk, with wonderful views across the beach and Bideford Bay. Westward Ho! has a long history as a Victorian seaside resort, but its appeal is just as much about the surrounding coastline and relaxed pace of life.</p>
+
+      <div class="village-life-note">
+        One of the best things about staying at Jeffs Bay? You can leave the car behind and enjoy the village, beach and seafront on foot.
+      </div>
+    </div>
 
   </div>
 </section>
