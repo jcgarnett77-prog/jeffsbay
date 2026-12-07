@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -7,6 +8,7 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f7f2">
@@ -27,53 +29,130 @@
   --muted:#697477;
   --line:#e8e4db;
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
 body{
   margin:0;
   background:var(--ivory);
   color:var(--ink);
   font-family:Arial,Helvetica,sans-serif;
   line-height:1.75;
-  font-size:16px
+  font-size:16px;
 }
-a{color:inherit}
-img{display:block;width:100%;object-fit:cover}
-.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
 
-/* Header */
-.guide-header{background:var(--ivory);border-bottom:1px solid var(--line)}
+a{color:inherit}
+
+img{
+  display:block;
+  width:100%;
+  object-fit:cover;
+}
+
+.wrap{
+  width:min(1160px,calc(100% - 48px));
+  margin:auto;
+}
+
+/* HEADER — MATCHES HOMEPAGE */
+
+.site-header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:20;
+  background:transparent;
+  border-bottom:1px solid transparent;
+  overflow:visible;
+  transition:
+    background .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease,
+    backdrop-filter .35s ease;
+}
+
 .header-inner{
   min-height:112px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:28px
+  gap:28px;
+  transition:min-height .35s ease;
 }
-.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
-.brand img{width:190px;height:auto;object-fit:contain}
-.brand-label{
-  border-left:1px solid var(--line);
-  padding-left:16px;
-  font-size:9px;
-  line-height:1.6;
-  letter-spacing:.17em;
-  text-transform:uppercase;
-  color:var(--muted)
+
+/* Logo */
+
+.brand{
+  display:block;
+  width:190px;
+  flex:0 0 190px;
+  text-decoration:none;
+  transition:
+    width .4s cubic-bezier(.22,.61,.36,1),
+    flex-basis .4s cubic-bezier(.22,.61,.36,1);
 }
+
+.brand img{
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+
+/* Main navigation */
+
 .main-nav{
   display:flex;
   align-items:center;
-  gap:27px;
-  font-size:13px;
-  letter-spacing:.04em
+  gap:34px;
+  font-size:15px;
+  letter-spacing:.045em;
 }
-.main-nav a:not(.btn){
+
+.main-nav a{
+  color:white;
   text-decoration:none;
-  color:var(--ink)
+  transition:color .25s ease,opacity .25s ease;
+  text-shadow:0 1px 7px rgba(0,0,0,.35);
 }
-.main-nav a:not(.btn):hover{color:var(--teal-deep)}
-.main-nav a.active{color:var(--teal-deep)}
+
+.main-nav a:hover{opacity:.75}
+
+/* Sticky header */
+
+.site-header.scrolled{
+  background:rgba(248,247,242,.97);
+  border-bottom-color:var(--line);
+  box-shadow:0 3px 18px rgba(30,50,50,.07);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+
+.site-header.scrolled .header-inner{
+  min-height:84px;
+}
+
+.site-header.scrolled .brand{
+  width:145px;
+  flex-basis:145px;
+}
+
+.site-header.scrolled .main-nav a{
+  color:var(--ink);
+  text-shadow:none;
+}
+
+.site-header.scrolled .main-nav a:hover{
+  color:var(--teal-deep);
+}
+
+/* Buttons */
+
 .btn{
   display:inline-flex;
   align-items:center;
@@ -88,61 +167,98 @@ img{display:block;width:100%;object-fit:cover}
   font-weight:700;
   letter-spacing:.12em;
   text-transform:uppercase;
-  transition:background .2s,border-color .2s
+  transition:background .2s,border-color .2s;
 }
-.btn:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
+
+.btn:hover{
+  background:var(--teal-deep);
+  border-color:var(--teal-deep);
+}
 
 /* Hero */
+
 .hero{
   position:relative;
   min-height:510px;
   display:flex;
   align-items:center;
   overflow:hidden;
-  background:#526c6c
+  background:#526c6c;
 }
+
 .hero-photo{
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
-  object-position:center 52%
+  object-position:center 52%;
 }
+
 .hero:after{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg,rgba(20,43,45,.72),rgba(20,43,45,.25) 62%,rgba(20,43,45,.05)),
-  linear-gradient(0deg,rgba(20,43,45,.25),transparent 55%)
+  background:
+    linear-gradient(90deg,rgba(20,43,45,.72),rgba(20,43,45,.25) 62%,rgba(20,43,45,.05)),
+    linear-gradient(0deg,rgba(20,43,45,.25),transparent 55%);
 }
-.hero-content{position:relative;z-index:1;color:white;padding:80px 0;max-width:700px}
+
+.hero-content{
+  position:relative;
+  z-index:1;
+  color:white;
+  padding:155px 0 80px;
+  max-width:700px;
+}
+
 .eyebrow{
   font-size:10px;
   letter-spacing:.23em;
   text-transform:uppercase;
   font-weight:700;
-  color:#ead5b2
+  color:#ead5b2;
 }
+
 .hero h1{
   font-family:Georgia,"Times New Roman",serif;
   font-size:clamp(52px,7vw,84px);
   font-weight:400;
   line-height:.98;
   letter-spacing:-.04em;
-  margin:20px 0
+  margin:20px 0;
 }
-.hero p{font-size:16px;max-width:540px;color:#f4f4ef;margin:0;line-height:1.8}
+
+.hero p{
+  font-size:16px;
+  max-width:540px;
+  color:#f4f4ef;
+  margin:0;
+  line-height:1.8;
+}
+
 .hero-caption{
   margin-top:32px;
   font-size:9px;
   letter-spacing:.17em;
   text-transform:uppercase;
-  color:#f1e8d9
+  color:#f1e8d9;
 }
 
 /* Category navigation */
-.category-nav{background:var(--paper);border-bottom:1px solid var(--line)}
-.category-inner{display:flex;justify-content:center;align-items:center;gap:0;flex-wrap:wrap}
+
+.category-nav{
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+
+.category-inner{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:0;
+  flex-wrap:wrap;
+}
+
 .category-inner a{
   display:block;
   padding:17px;
@@ -152,40 +268,60 @@ img{display:block;width:100%;object-fit:cover}
   text-transform:uppercase;
   text-decoration:none;
   color:var(--teal-deep);
-  border-bottom:2px solid transparent
+  border-bottom:2px solid transparent;
 }
-.category-inner a:hover{border-bottom-color:var(--sand);color:var(--ink)}
+
+.category-inner a:hover{
+  border-bottom-color:var(--sand);
+  color:var(--ink);
+}
 
 /* Shared sections */
+
 section{padding:82px 0}
+
 .kicker{
   font-size:10px;
   font-weight:700;
   letter-spacing:.2em;
   text-transform:uppercase;
-  color:var(--teal-deep)
+  color:var(--teal-deep);
 }
-.section-heading{max-width:680px;margin:0 auto 42px;text-align:center}
+
+.section-heading{
+  max-width:680px;
+  margin:0 auto 42px;
+  text-align:center;
+}
+
 .section-heading h2{
   font-family:Georgia,serif;
   font-size:clamp(34px,4vw,47px);
   line-height:1.12;
   font-weight:400;
   margin:13px 0 15px;
-  color:var(--ink)
+  color:var(--ink);
 }
-.section-heading p{color:var(--muted);font-size:14px;margin:0}
+
+.section-heading p{
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+}
 
 /* Westward Ho! editorial feature */
+
 .westward-section{
   background:var(--paper);
-  padding:76px 0 84px
+  padding:76px 0 84px;
 }
+
 .westward-heading{
   max-width:850px;
   margin:0 auto 38px;
-  text-align:center
+  text-align:center;
 }
+
 .westward-heading h2{
   font-family:Georgia,serif;
   font-size:clamp(39px,5vw,58px);
@@ -193,42 +329,51 @@ section{padding:82px 0}
   font-weight:400;
   letter-spacing:-.025em;
   color:var(--teal-deep);
-  margin:13px 0 25px
+  margin:13px 0 25px;
 }
+
 .westward-intro{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:30px;
-  text-align:left
+  text-align:left;
 }
+
 .westward-intro p{
   color:#59686a;
   font-size:14px;
-  margin:0 0 13px
+  margin:0 0 13px;
 }
+
 .westward-intro p:last-child{margin-bottom:0}
+
 .westward-gallery{
   display:grid;
   grid-template-columns:1.18fr .82fr .82fr;
   grid-template-rows:220px 190px;
-  gap:13px
+  gap:13px;
 }
+
 .westward-photo{
   position:relative;
   overflow:hidden;
-  background:#d9e1de
+  background:#d9e1de;
 }
+
 .westward-photo img{
   width:100%;
   height:100%;
   object-fit:cover;
-  transition:transform .5s
+  transition:transform .5s;
 }
+
 .westward-photo:hover img{transform:scale(1.035)}
+
 .westward-aerial{grid-row:1 / 3;grid-column:1}
 .westward-promenade{grid-column:2 / 4;grid-row:1}
 .westward-green{grid-column:2;grid-row:2}
 .westward-shops{grid-column:3;grid-row:2}
+
 .photo-caption{
   position:absolute;
   left:0;
@@ -240,10 +385,11 @@ section{padding:82px 0}
   font-weight:700;
   letter-spacing:.14em;
   text-transform:uppercase;
-  background:linear-gradient(transparent,rgba(20,43,45,.65))
+  background:linear-gradient(transparent,rgba(20,43,45,.65));
 }
 
 /* Distance labels */
+
 .distance{
   display:block;
   margin-top:12px;
@@ -251,255 +397,518 @@ section{padding:82px 0}
   font-weight:700;
   letter-spacing:.1em;
   text-transform:uppercase;
-  color:#a88a5d
+  color:#a88a5d;
 }
 
 /* Coast */
+
 .coast-section{background:var(--teal-pale)}
-.coast-intro{max-width:700px;margin:0 auto 45px;text-align:center}
+
+.coast-intro{
+  max-width:700px;
+  margin:0 auto 45px;
+  text-align:center;
+}
+
 .coast-intro h2{
   font-family:Georgia,serif;
   font-size:clamp(36px,4vw,49px);
   line-height:1.12;
   font-weight:400;
-  margin:13px 0 15px
+  margin:13px 0 15px;
 }
-.coast-intro p{color:var(--muted);font-size:14px;margin:0}
+
+.coast-intro p{
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+}
+
 .coast-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px
+  gap:20px;
 }
+
 .coast-card{
   display:flex;
   flex-direction:column;
   background:var(--paper);
-  border:1px solid rgba(38,52,56,.08)
+  border:1px solid rgba(38,52,56,.08);
 }
+
 .coast-card img{
   height:210px;
-  flex-shrink:0
+  flex-shrink:0;
 }
+
 .coast-card-copy{
   padding:22px 23px 25px;
   display:flex;
   flex-direction:column;
-  flex:1
+  flex:1;
 }
+
 .coast-card .card-kicker{
   color:#a88a5d;
   font-size:10px;
   font-weight:700;
   letter-spacing:.16em;
-  text-transform:uppercase
+  text-transform:uppercase;
 }
+
 .coast-card h3{
   font-family:Georgia,serif;
   font-size:26px;
   line-height:1.15;
   font-weight:400;
   color:var(--teal-deep);
-  margin:7px 0 10px
+  margin:7px 0 10px;
 }
-.coast-card p{font-size:13px;line-height:1.7;color:#59686a;margin:0}
-.coast-card .distance{margin-top:auto;padding-top:15px}
+
+.coast-card p{
+  font-size:13px;
+  line-height:1.7;
+  color:#59686a;
+  margin:0;
+}
+
+.coast-card .distance{
+  margin-top:auto;
+  padding-top:15px;
+}
 
 /* Local villages */
+
 .villages-section{background:var(--ivory)}
-.village-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+
+.village-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+}
+
 .village-card{
   background:var(--paper);
   border:1px solid var(--line);
   overflow:hidden;
-  transition:transform .2s,box-shadow .2s
+  transition:transform .2s,box-shadow .2s;
 }
-.village-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(38,52,56,.08)}
+
+.village-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(38,52,56,.08);
+}
+
 .village-card img{height:190px}
+
 .village-copy{padding:20px 19px 23px}
+
 .village-number{
   font-size:9px;
   color:#a88a5d;
   font-weight:700;
   letter-spacing:.13em;
-  text-transform:uppercase
+  text-transform:uppercase;
 }
+
 .village-card h3{
   font-family:Georgia,serif;
   font-weight:400;
   font-size:25px;
   color:var(--teal-deep);
-  margin:7px 0 8px
+  margin:7px 0 8px;
 }
-.village-card p{color:#59686a;font-size:12px;line-height:1.7;margin:0}
+
+.village-card p{
+  color:#59686a;
+  font-size:12px;
+  line-height:1.7;
+  margin:0;
+}
 
 /* Days out */
+
 .days-section{background:var(--sand-pale)}
-.days-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 45px}
-.day-item{padding:23px 0;border-bottom:1px solid #ded3c1}
+
+.days-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:0 45px;
+}
+
+.day-item{
+  padding:23px 0;
+  border-bottom:1px solid #ded3c1;
+}
+
 .day-item h3{
   font-family:Georgia,serif;
   font-size:25px;
   font-weight:400;
   color:var(--teal-deep);
-  margin:0 0 8px
+  margin:0 0 8px;
 }
-.day-item p{font-size:14px;color:#59686a;margin:0}
+
+.day-item p{
+  font-size:14px;
+  color:#59686a;
+  margin:0;
+}
 
 /* Dogs and food */
+
 .practical-section{background:var(--paper)}
-.practical-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.practical-card{background:var(--ivory);padding:32px;border:1px solid var(--line)}
+
+.practical-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.practical-card{
+  background:var(--ivory);
+  padding:32px;
+  border:1px solid var(--line);
+}
+
 .practical-card h3{
   font-family:Georgia,serif;
   font-size:27px;
   font-weight:400;
   color:var(--teal-deep);
-  margin:10px 0
+  margin:10px 0;
 }
-.practical-card p{color:#59686a;font-size:14px;margin:0 0 13px}
+
+.practical-card p{
+  color:#59686a;
+  font-size:14px;
+  margin:0 0 13px;
+}
 
 /* Booking panel */
-.cta{background:var(--teal-deep);color:white;text-align:center;padding:75px 20px}
+
+.cta{
+  background:var(--teal-deep);
+  color:white;
+  text-align:center;
+  padding:75px 20px;
+}
+
 .cta .kicker{color:#e5c99b}
+
 .cta h2{
   font-family:Georgia,serif;
   font-size:clamp(35px,4vw,48px);
   font-weight:400;
   color:white;
-  margin:13px 0
+  margin:13px 0;
 }
-.cta p{max-width:580px;margin:0 auto 25px;color:#e4eeee;font-size:14px}
-.cta .btn{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+
+.cta p{
+  max-width:580px;
+  margin:0 auto 25px;
+  color:#e4eeee;
+  font-size:14px;
+}
+
+.cta .btn{
+  background:var(--sand);
+  color:var(--ink);
+  border-color:var(--sand);
+}
+
 .cta .btn:hover{background:#dfc69f}
 
 /* Footer */
-.footer{background:#234f53;color:#e0eae8;padding:27px 0;font-size:11px}
+
+.footer{
+  background:#234f53;
+  color:#e0eae8;
+  padding:27px 0;
+  font-size:11px;
+}
+
 .footer-inner{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:20px;
-  flex-wrap:wrap
+  flex-wrap:wrap;
 }
-.footer a{color:white;text-decoration:none}
-.footer a:hover{text-decoration:underline;text-underline-offset:4px}
-.footer-brand{font-weight:700;letter-spacing:.15em;color:white}
+
+.footer a{
+  color:white;
+  text-decoration:none;
+}
+
+.footer a:hover{
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+
+.footer-brand{
+  font-weight:700;
+  letter-spacing:.15em;
+  color:white;
+}
+
 .footer-sub{color:#c1d2d0}
+
 .mobile-booking{display:none}
 
-/* Tablet */
-@media(max-width:950px){
-  .coast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .village-grid{grid-template-columns:repeat(2,1fr)}
-  .village-card img{height:220px}
+/* TABLET — MATCH HOMEPAGE */
+
+@media(min-width:761px) and (max-width:1000px){
+
+  .brand{
+    width:165px;
+    flex-basis:165px;
+  }
+
+  .site-header.scrolled .brand{
+    width:135px;
+    flex-basis:135px;
+  }
+
+  .main-nav{
+    gap:25px;
+    font-size:14px;
+  }
 }
 
-/* Mobile */
+/* MOBILE — MATCH HOMEPAGE */
+
 @media(max-width:760px){
-  .wrap{width:min(100% - 34px,600px)}
-  .header-inner{min-height:0;padding:14px 0 12px;gap:12px;flex-wrap:wrap}
-  .brand{display:block;width:135px;flex:0 0 135px;margin:0 auto}
-  .brand img{width:100%}
-  .brand-label{display:none}
-  .main-nav{
-    width:100%;
-    justify-content:space-between;
-    gap:7px;
-    font-size:10px;
-    letter-spacing:0
+
+  .wrap{
+    width:min(100% - 34px,600px);
   }
-  .main-nav a:not(.btn){font-size:10px;letter-spacing:0}
-  .main-nav .btn{padding:9px 10px;font-size:8px;letter-spacing:.06em}
+
+  .header-inner{
+    min-height:82px;
+    padding:0;
+    gap:12px;
+    flex-wrap:nowrap;
+  }
+
+  .site-header.scrolled .header-inner{
+    min-height:70px;
+  }
+
+  .brand{
+    display:block;
+    width:112px;
+    flex:0 0 112px;
+    margin:0;
+  }
+
+  .site-header.scrolled .brand{
+    width:100px;
+    flex-basis:100px;
+  }
+
+  .main-nav{
+    width:auto;
+    justify-content:flex-end;
+    gap:15px;
+    font-size:12px;
+    letter-spacing:0;
+    white-space:nowrap;
+  }
+
+  .main-nav a{font-size:12px}
+
   .hero{min-height:440px}
-  .hero-content{padding:55px 0 48px}
+
+  .hero-content{padding:145px 0 48px}
+
   .hero h1{font-size:53px}
+
   .hero p{font-size:14px}
-  .category-inner{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
-  .category-inner a{white-space:nowrap;padding:15px 13px;font-size:9px}
+
+  .category-inner{
+    justify-content:flex-start;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+  }
+
+  .category-inner a{
+    white-space:nowrap;
+    padding:15px 13px;
+    font-size:9px;
+  }
+
   section{padding:60px 0}
 
   .westward-section{padding:55px 0 60px}
+
   .westward-heading{margin-bottom:25px}
-  .westward-heading h2{font-size:43px;margin-bottom:20px}
-  .westward-intro{grid-template-columns:1fr;gap:0}
+
+  .westward-heading h2{
+    font-size:43px;
+    margin-bottom:20px;
+  }
+
+  .westward-intro{
+    grid-template-columns:1fr;
+    gap:0;
+  }
+
   .westward-intro p{font-size:14px}
+
   .westward-gallery{
     grid-template-columns:1fr 1fr;
     grid-template-rows:230px 145px 145px;
-    gap:9px
+    gap:9px;
   }
-  .westward-aerial{grid-column:1 / 3;grid-row:1}
-  .westward-promenade{grid-column:1 / 3;grid-row:2}
-  .westward-green{grid-column:1;grid-row:3}
-  .westward-shops{grid-column:2;grid-row:3}
-  .photo-caption{font-size:8px;padding:27px 11px 9px}
 
-  .coast-grid{grid-template-columns:1fr;gap:17px}
+  .westward-aerial{
+    grid-column:1 / 3;
+    grid-row:1;
+  }
+
+  .westward-promenade{
+    grid-column:1 / 3;
+    grid-row:2;
+  }
+
+  .westward-green{
+    grid-column:1;
+    grid-row:3;
+  }
+
+  .westward-shops{
+    grid-column:2;
+    grid-row:3;
+  }
+
+  .photo-caption{
+    font-size:8px;
+    padding:27px 11px 9px;
+  }
+
+  .coast-grid{
+    grid-template-columns:1fr;
+    gap:17px;
+  }
+
   .coast-card img{height:230px}
+
   .coast-card-copy{padding:21px}
-  .village-grid{grid-template-columns:1fr 1fr;gap:11px}
+
+  .village-grid{
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+  }
+
   .village-card img{height:150px}
+
   .village-copy{padding:16px 14px 19px}
+
   .village-card h3{font-size:22px}
+
   .village-card p{font-size:12px}
-  .days-grid,.practical-grid{grid-template-columns:1fr;gap:18px}
+
+  .days-grid,
+  .practical-grid{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
   .practical-card{padding:24px}
+
   .cta{padding:58px 18px}
+
   .footer-inner{display:block}
+
   .footer-inner>*{margin-bottom:9px}
+
   .mobile-booking{
     display:block;
     position:fixed;
     bottom:0;
     left:0;
     right:0;
-    z-index:10;
+    z-index:30;
     padding:10px 16px;
     background:rgba(248,247,242,.97);
-    border-top:1px solid var(--line)
+    border-top:1px solid var(--line);
   }
+
   .mobile-booking .btn{width:100%}
+
   body{padding-bottom:66px}
 }
-@media(max-width:390px){
-  .main-nav{gap:7px}
-  .main-nav a:not(.btn){font-size:8px;letter-spacing:0}
-  .main-nav .btn{padding:9px 8px;font-size:7px;letter-spacing:.07em}
-  .hero h1{font-size:46px}
-  .village-grid{grid-template-columns:1fr}
-  .village-card img{height:200px}
-  .westward-gallery{grid-template-rows:205px 135px 135px}
+
+/* SMALL PHONES — MATCH HOMEPAGE */
+
+@media(max-width:380px){
+
+  .wrap{width:calc(100% - 26px)}
+
+  .brand{
+    width:98px;
+    flex-basis:98px;
+  }
+
+  .site-header.scrolled .brand{
+    width:90px;
+    flex-basis:90px;
+  }
+
+  .main-nav{gap:10px}
+
+  .main-nav a{font-size:11px}
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce){
+
+  html{scroll-behavior:auto}
+
+  .site-header,
+  .header-inner,
+  .brand,
+  .main-nav a{transition:none}
 }
 </style>
 </head>
 
 <body>
 
-<header class="guide-header">
+<header class="site-header" id="site-header">
   <div class="wrap header-inner">
+
     <a class="brand" href="/" aria-label="Return to Jeffs Bay homepage">
       <img src="jeffs-bay-logo.jpg" alt="Jeffs Bay">
-      <span class="brand-label">North Devon<br>Local guide</span>
     </a>
 
     <nav class="main-nav" aria-label="Main navigation">
       <a href="/#gallery">The Property</a>
       <a href="/explore-north-devon.html" class="active" aria-current="page">The Location</a>
-      <a class="btn" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">Check availability</a>
     </nav>
+
   </div>
 </header>
 
 <main>
 
 <section class="hero" style="padding:0">
+
   <img class="hero-photo" src="beach-walk.jpg" alt="A walk along the wide sandy beach at Westward Ho!">
+
   <div class="wrap hero-content">
     <div class="eyebrow">The Jeffs Bay local guide</div>
+
     <h1>North Devon.<br>Yours to explore.</h1>
+
     <p>Follow the coastline, discover characterful harbour villages and find your own favourite corners of this beautiful part of Devon.</p>
+
     <div class="hero-caption">A local guide · Westward Ho! and beyond</div>
   </div>
+
 </section>
 
 <nav class="category-nav" aria-label="Explore the guide">
@@ -570,6 +979,7 @@ section{padding:82px 0}
     </div>
 
     <div class="coast-grid">
+
       <article class="coast-card">
         <img src="beach.jpg" alt="The wide sandy beach at Westward Ho!, North Devon">
         <div class="coast-card-copy">
@@ -599,13 +1009,14 @@ section{padding:82px 0}
           <div class="distance">Approx. 1 mile from Jeffs Bay</div>
         </div>
       </article>
-    </div>
 
+    </div>
   </div>
 </section>
 
 <section class="villages-section" id="villages">
   <div class="wrap">
+
     <div class="section-heading">
       <div class="kicker">Harbours & hidden corners</div>
       <h2>Explore the local villages</h2>
@@ -613,6 +1024,7 @@ section{padding:82px 0}
     </div>
 
     <div class="village-grid">
+
       <article class="village-card">
         <img src="appledore.jpg" alt="Colourful cottages overlooking the harbour at Appledore">
         <div class="village-copy">
@@ -652,12 +1064,14 @@ section{padding:82px 0}
           <div class="distance">Approx. 3 miles from Jeffs Bay</div>
         </div>
       </article>
+
     </div>
   </div>
 </section>
 
 <section class="days-section" id="days-out">
   <div class="wrap">
+
     <div class="section-heading">
       <div class="kicker">Make a day of it</div>
       <h2>Family days out and local attractions</h2>
@@ -665,6 +1079,7 @@ section{padding:82px 0}
     </div>
 
     <div class="days-grid">
+
       <article class="day-item">
         <h3>The Big Sheep</h3>
         <p>A popular North Devon family attraction with animal encounters, rides and indoor and outdoor activities. A fun option for a family day out.</p>
@@ -688,12 +1103,14 @@ section{padding:82px 0}
         <p>Based near Appledore, Skern offers a range of outdoor adventure activities, including watersports and instructor-led experiences. A great option for families, groups and anyone looking to try something a little different.</p>
         <div class="distance">Approx. 2 miles from Jeffs Bay</div>
       </article>
+
     </div>
   </div>
 </section>
 
 <section class="practical-section">
   <div class="wrap">
+
     <div class="section-heading">
       <div class="kicker">The little details</div>
       <h2>Enjoy North Devon your way</h2>
@@ -701,6 +1118,7 @@ section{padding:82px 0}
     </div>
 
     <div class="practical-grid">
+
       <article class="practical-card" id="dogs">
         <div class="kicker">Four-legged adventures</div>
         <h3>North Devon with your dog</h3>
@@ -716,6 +1134,7 @@ section{padding:82px 0}
         <p>Stay close to home and enjoy the cafés, pubs, takeaways and seafront spots around Westward Ho! Or head to Appledore and Instow for a change of scene and a waterside lunch.</p>
         <p>Look out for local seafood, cream teas and the independent places that give the area its character.</p>
       </article>
+
     </div>
   </div>
 </section>
@@ -737,6 +1156,7 @@ section{padding:82px 0}
       <div class="footer-brand">JEFFS BAY</div>
       <div class="footer-sub">Westward Ho! · North Devon</div>
     </div>
+
     <div>
       <a href="/">Home</a> ·
       <a href="https://www.facebook.com/jeffsbay" target="_blank" rel="noopener">Facebook</a> ·
@@ -750,6 +1170,22 @@ section{padding:82px 0}
 <div class="mobile-booking">
   <a class="btn" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">Check availability & book ↗</a>
 </div>
+
+<script>
+(function(){
+
+  const header = document.getElementById('site-header');
+
+  function updateHeader(){
+    header.classList.toggle('scrolled', window.scrollY > 35);
+  }
+
+  updateHeader();
+
+  window.addEventListener('scroll', updateHeader, {passive:true});
+
+})();
+</script>
 
 </body>
 </html>
