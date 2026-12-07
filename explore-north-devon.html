@@ -58,7 +58,7 @@ img{
   margin:auto;
 }
 
-/* HEADER — ORIGINAL HOMEPAGE SIZE, COMPACT ON SCROLL */
+/* HEADER — EXPLORE PAGE LOGO IMPLEMENTATION */
 
 .site-header{
   position:fixed;
@@ -68,45 +68,38 @@ img{
   z-index:20;
   background:transparent;
   border-bottom:1px solid transparent;
+  overflow:visible;
   transition:
     background .35s ease,
     border-color .35s ease,
-    box-shadow .35s ease;
+    box-shadow .35s ease,
+    backdrop-filter .35s ease;
 }
 
 .nav{
-  height:112px;
+  min-height:112px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:28px;
-  transition:height .35s ease;
+  transition:min-height .35s ease;
 }
 
-/* Original homepage logo sizing and positioning */
+/* Logo structure and sizing match the Explore page */
 
 .brand{
-  display:flex;
-  align-items:center;
-  justify-content:flex-start;
+  display:block;
   width:190px;
-  height:100%;
   flex:0 0 190px;
   text-decoration:none;
-  overflow:visible;
-  transition:width .35s ease, flex-basis .35s ease;
+  transition:width .4s cubic-bezier(.22,.61,.36,1),
+             flex-basis .4s cubic-bezier(.22,.61,.36,1);
 }
 
 .brand img{
-  display:block;
-  width:190px;
+  width:100%;
   height:auto;
-  max-height:none;
   object-fit:contain;
-  transform:none;
-  margin:0;
-  padding:0;
-  transition:width .35s ease;
 }
 
 /* NAVIGATION */
@@ -128,7 +121,7 @@ img{
 
 .navlinks a:hover{opacity:.75}
 
-/* COMPACT SCROLLED HEADER */
+/* STICKY HEADER */
 
 .site-header.scrolled{
   background:rgba(248,247,242,.97);
@@ -139,16 +132,12 @@ img{
 }
 
 .site-header.scrolled .nav{
-  height:76px;
+  min-height:84px;
 }
 
 .site-header.scrolled .brand{
   width:145px;
   flex-basis:145px;
-}
-
-.site-header.scrolled .brand img{
-  width:145px;
 }
 
 .site-header.scrolled .navlinks a{
@@ -484,19 +473,9 @@ section{padding:88px 0}
     flex-basis:165px;
   }
 
-  .brand img{width:165px}
-
-  .site-header.scrolled .nav{
-    height:76px;
-  }
-
   .site-header.scrolled .brand{
     width:135px;
     flex-basis:135px;
-  }
-
-  .site-header.scrolled .brand img{
-    width:135px;
   }
 
   .navlinks{
@@ -514,37 +493,26 @@ section{padding:88px 0}
   }
 
   .nav{
-    height:82px;
-    min-height:0;
+    min-height:82px;
     padding:0;
     gap:12px;
     flex-wrap:nowrap;
   }
 
+  .site-header.scrolled .nav{
+    min-height:70px;
+  }
+
   .brand{
-    display:flex;
+    display:block;
     width:112px;
-    height:100%;
     flex:0 0 112px;
     margin:0;
-  }
-
-  .brand img{
-    width:112px;
-    height:auto;
-  }
-
-  .site-header.scrolled .nav{
-    height:64px;
   }
 
   .site-header.scrolled .brand{
     width:100px;
     flex-basis:100px;
-  }
-
-  .site-header.scrolled .brand img{
-    width:100px;
   }
 
   .navlinks{
@@ -640,15 +608,9 @@ section{padding:88px 0}
     flex-basis:98px;
   }
 
-  .brand img{width:98px}
-
   .site-header.scrolled .brand{
     width:90px;
     flex-basis:90px;
-  }
-
-  .site-header.scrolled .brand img{
-    width:90px;
   }
 
   .navlinks{gap:10px}
@@ -665,7 +627,6 @@ section{padding:88px 0}
   .site-header,
   .nav,
   .brand,
-  .brand img,
   .navlinks a{transition:none}
 }
 </style>
