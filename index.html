@@ -95,16 +95,22 @@ img{
   flex:0 0 190px;
   min-width:0;
   overflow:visible;
+  transition:
+    width .4s cubic-bezier(.22,.61,.36,1),
+    flex-basis .4s cubic-bezier(.22,.61,.36,1);
 }
+
+/* ORIGINAL LOGO PRESENTATION */
 
 .brand img{
   display:block;
-  width:100%;
+  width:190px;
+  max-width:100%;
   height:auto;
-  max-height:82px;
+  max-height:none;
   object-fit:contain;
   object-position:left center;
-  transition:max-height .4s cubic-bezier(.22,.61,.36,1);
+  transition:width .4s cubic-bezier(.22,.61,.36,1);
 }
 
 /* NAVIGATION */
@@ -113,7 +119,7 @@ img{
   display:flex;
   gap:34px;
   align-items:center;
-  font-size:15px;
+  font-size:16px;
   letter-spacing:.045em;
 }
 
@@ -141,8 +147,15 @@ img{
   height:76px;
 }
 
+/* Shrink the actual logo proportionally */
+
+.site-header.scrolled .brand{
+  width:135px;
+  flex-basis:135px;
+}
+
 .site-header.scrolled .brand img{
-  max-height:42px;
+  width:135px;
 }
 
 .site-header.scrolled .navlinks a{
@@ -478,9 +491,18 @@ section{padding:88px 0}
     flex-basis:165px;
   }
 
+  .brand img{width:165px}
+
+  .site-header.scrolled .brand{
+    width:125px;
+    flex-basis:125px;
+  }
+
+  .site-header.scrolled .brand img{width:125px}
+
   .navlinks{
     gap:25px;
-    font-size:14px;
+    font-size:15px;
   }
 }
 
@@ -511,11 +533,17 @@ section{padding:88px 0}
   }
 
   .brand img{
-    max-height:62px;
+    width:112px;
+    max-height:none;
+  }
+
+  .site-header.scrolled .brand{
+    width:96px;
+    flex-basis:96px;
   }
 
   .site-header.scrolled .brand img{
-    max-height:42px;
+    width:96px;
   }
 
   .navlinks{
@@ -617,9 +645,14 @@ section{padding:88px 0}
     flex-basis:98px;
   }
 
-  .brand img{max-height:56px}
+  .brand img{width:98px}
 
-  .site-header.scrolled .brand img{max-height:40px}
+  .site-header.scrolled .brand{
+    width:86px;
+    flex-basis:86px;
+  }
+
+  .site-header.scrolled .brand img{width:86px}
 
   .navlinks{gap:10px}
 
@@ -634,6 +667,7 @@ section{padding:88px 0}
 
   .site-header,
   .nav,
+  .brand,
   .brand img,
   .navlinks a{transition:none}
 }
