@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -153,6 +154,16 @@ a{color:inherit}
 
 .navlinks a:hover{
   opacity:.75;
+}
+
+/* DESKTOP AND MOBILE NAV LABELS */
+
+.nav-desktop{
+  display:inline;
+}
+
+.nav-mobile{
+  display:none;
 }
 
 /* ACTIVE PAGE */
@@ -476,6 +487,14 @@ h1,h2,h3{
     font-size:12px;
   }
 
+  .nav-desktop{
+    display:none;
+  }
+
+  .nav-mobile{
+    display:inline;
+  }
+
   .intro{
     padding:135px 20px 67px;
   }
@@ -608,9 +627,20 @@ h1,h2,h3{
     </a>
 
     <nav class="navlinks" aria-label="Main navigation">
-      <a href="/#gallery">Property</a>
-      <a href="/the-experience.html" class="active" aria-current="page">Experience</a>
-      <a href="/explore-north-devon.html">Location</a>
+      <a href="/#gallery">
+        <span class="nav-desktop">The Property</span>
+        <span class="nav-mobile">Property</span>
+      </a>
+
+      <a href="/the-experience.html" class="active" aria-current="page">
+        <span class="nav-desktop">The Experience</span>
+        <span class="nav-mobile">Experience</span>
+      </a>
+
+      <a href="/explore-north-devon.html">
+        <span class="nav-desktop">The Location</span>
+        <span class="nav-mobile">Location</span>
+      </a>
     </nav>
 
   </div>
@@ -924,7 +954,7 @@ h1,h2,h3{
      href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay"
      target="_blank"
      rel="noopener">
-    Check availability & book ↗
+    Check availability &amp; book ↗
   </a>
 </div>
 
@@ -947,3 +977,4 @@ h1,h2,h3{
 
 </body>
 </html>
+```
