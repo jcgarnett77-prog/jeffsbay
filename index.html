@@ -51,13 +51,6 @@
 
 <style>
 
-@media (max-width: 768px) {
-  .make-room-for-the-sea {
-    display: none;
-  }
-}
-
- 
 :root{
   --teal:#408d93;
   --teal-deep:#286d73;
@@ -695,7 +688,10 @@ section{padding:88px 0}
     grid-row:1;
   }
 
-  .cta{padding:60px 18px}
+  /* Hide the large closing CTA on mobile */
+  .cta{
+    display:none;
+  }
 
   .footer-inner{display:block}
 
