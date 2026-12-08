@@ -579,7 +579,11 @@ section{padding:88px 0}
   margin-top:12px;
 }
 
-.mobile-cta{display:none}
+/* STICKY MOBILE BOOKING — HIDDEN UNTIL HERO HAS LEFT VIEW */
+
+.mobile-cta{
+  display:none;
+}
 
 /* TABLET */
 
@@ -732,6 +736,8 @@ section{padding:88px 0}
 
   .footer-inner>*{margin-bottom:10px}
 
+  /* Sticky booking bar starts hidden and slides in after the hero */
+
   .mobile-cta{
     display:block;
     position:fixed;
@@ -742,9 +748,25 @@ section{padding:88px 0}
     padding:10px 16px;
     z-index:30;
     border-top:1px solid var(--line);
+
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(100%);
+    transition:
+      opacity .3s ease,
+      transform .3s ease,
+      visibility .3s ease;
+  }
+
+  .mobile-cta.is-visible{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
   }
 
   .mobile-cta .btn{width:100%}
+
+  /* Keep room for the bar when it appears */
 
   body{padding-bottom:66px}
 }
@@ -788,7 +810,10 @@ section{padding:88px 0}
   .site-header,
   .nav,
   .brand,
-  .navlinks a{transition:none}
+  .navlinks a,
+  .mobile-cta{
+    transition:none;
+  }
 }
 </style>
 </head>
@@ -822,7 +847,7 @@ section{padding:88px 0}
 
 <main id="top">
 
-<section class="hero" style="padding:0">
+<section class="hero" id="hero" style="padding:0">
 
   <img class="hero-photo" src="coastal-hero.jpg" alt="Sunset over the beach and sea at Westward Ho!, North Devon">
 
@@ -1018,8 +1043,8 @@ section{padding:88px 0}
   </div>
 </footer>
 
-<div class="mobile-cta">
-  <a class="btn" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">
+<div class="mobile-cta" id="mobile-cta" aria-hidden="true">
+  <a class="btn" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener" tabindex="-1">
     Check availability & book ↗
   </a>
 </div>
@@ -1028,6 +1053,9 @@ section{padding:88px 0}
 (function(){
 
   const header = document.getElementById('site-header');
+  const hero = document.getElementById('hero');
+  const mobileCta = document.getElementById('mobile-cta');
+  const mobileCtaLink = mobileCta.querySelector('a');
 
   function updateHeader(){
     header.classList.toggle('scrolled', window.scrollY > 35);
@@ -1036,6 +1064,26 @@ section{padding:88px 0}
   updateHeader();
 
   window.addEventListener('scroll', updateHeader, {passive:true});
+
+  // Reveal the sticky booking bar only after the entire hero has left view.
+  // It hides again when the visitor scrolls back to the hero.
+  if ('IntersectionObserver' in window && hero && mobileCta) {
+
+    const heroObserver = new IntersectionObserver(function(entries){
+
+      const heroIsVisible = entries[0].isIntersecting;
+
+      mobileCta.classList.toggle('is-visible', !heroIsVisible);
+      mobileCta.setAttribute('aria-hidden', heroIsVisible ? 'true' : 'false');
+      mobileCtaLink.tabIndex = heroIsVisible ? -1 : 0;
+
+    }, {
+      threshold: 0
+    });
+
+    heroObserver.observe(hero);
+
+  }
 
 })();
 </script>
