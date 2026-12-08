@@ -157,6 +157,12 @@ img{
 
 .main-nav a:hover{opacity:.75}
 
+/* Desktop and mobile navigation labels */
+
+.nav-mobile{
+  display:none;
+}
+
 /* Active page indicator */
 
 .main-nav a.active:after{
@@ -757,13 +763,25 @@ section{padding:82px 0}
   .main-nav{
     width:auto;
     justify-content:flex-end;
-    gap:15px;
+    gap:12px;
     font-size:12px;
     letter-spacing:0;
     white-space:nowrap;
   }
 
-  .main-nav a{font-size:12px}
+  .main-nav a{
+    font-size:12px;
+  }
+
+  /* Use shorter labels on mobile to keep navigation within the screen */
+
+  .nav-desktop{
+    display:none;
+  }
+
+  .nav-mobile{
+    display:inline;
+  }
 
   .main-nav a.active:after{
     bottom:-7px;
@@ -907,9 +925,18 @@ section{padding:82px 0}
     flex-basis:90px;
   }
 
-  .main-nav{gap:10px}
+  .header-inner{
+    gap:8px;
+  }
 
-  .main-nav a{font-size:11px}
+  .main-nav{
+    gap:6px;
+  }
+
+  .main-nav a{
+    font-size:10px;
+    letter-spacing:-.02em;
+  }
 }
 
 /* REDUCED MOTION */
@@ -936,9 +963,18 @@ section{padding:82px 0}
     </a>
 
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="/#gallery">The Property</a>
-      <a href="/the-experience.html">The Experience</a>
-      <a href="/explore-north-devon.html" class="active" aria-current="page">The Location</a>
+      <a href="/#gallery">
+        <span class="nav-desktop">The Property</span>
+        <span class="nav-mobile">Property</span>
+      </a>
+      <a href="/the-experience.html">
+        <span class="nav-desktop">The Experience</span>
+        <span class="nav-mobile">Experience</span>
+      </a>
+      <a href="/explore-north-devon.html" class="active" aria-current="page">
+        <span class="nav-desktop">The Location</span>
+        <span class="nav-mobile">Location</span>
+      </a>
     </nav>
 
   </div>
