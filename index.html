@@ -39,14 +39,15 @@
   }
 })();
 </script>
+
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#408d93">
-  <meta name="description" content="Enjoy a stylish seafront holiday home in Westward Ho!, North Devon. Sleeps 8, with sea views, front and rear balconies, dog-friendly facilities and EV charging.">
-  <title>Jeffs Bay | Seafront Holiday Home in Westward Ho!, Devon</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#408d93">
+<meta name="description" content="Enjoy a stylish seafront holiday home in Westward Ho!, North Devon. Sleeps 8, with sea views, front and rear balconies, dog-friendly facilities, EV charging and a private hot tub from March 2027.">
+<title>Jeffs Bay | Seafront Holiday Home in Westward Ho!, Devon</title>
 
 <style>
 :root{
@@ -117,8 +118,6 @@ img{
   gap:28px;
   transition:min-height .35s ease;
 }
-
-/* Logo structure and sizing match the Explore page */
 
 .brand{
   display:block;
@@ -295,6 +294,71 @@ img{
   content:"✦";
   margin-right:8px;
   color:#e5c99b;
+}
+
+/* NEW FOR SPRING 2027 — HOT TUB */
+
+.spring-hot-tub{
+  background:var(--ivory);
+  padding:36px 24px;
+}
+
+.spring-hot-tub-inner{
+  max-width:1160px;
+  margin:0 auto;
+  background:var(--teal);
+  border-radius:3px;
+  padding:37px 30px;
+  text-align:center;
+  color:white;
+}
+
+.spring-hot-tub-label{
+  display:block;
+  color:#ead5b3;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.2em;
+  margin-bottom:10px;
+}
+
+.spring-hot-tub-inner h2{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(28px,3.5vw,39px);
+  line-height:1.2;
+  font-weight:400;
+  margin:0 0 12px;
+}
+
+.spring-hot-tub-inner p{
+  max-width:650px;
+  margin:0 auto 21px;
+  font-size:14px;
+  line-height:1.75;
+  color:rgba(255,255,255,.94);
+}
+
+.spring-hot-tub-inner a{
+  display:inline-block;
+  color:white;
+  border:1px solid var(--sand);
+  padding:10px 23px;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  transition:background .2s ease,color .2s ease;
+}
+
+.spring-hot-tub-inner a:hover{
+  background:var(--sand);
+  color:var(--ink);
+}
+
+.spring-hot-tub-inner a:focus-visible{
+  outline:2px solid white;
+  outline-offset:4px;
 }
 
 /* FACTS */
@@ -565,6 +629,22 @@ section{padding:88px 0}
 
   .hero p{font-size:14px}
 
+  .spring-hot-tub{
+    padding:25px 16px;
+  }
+
+  .spring-hot-tub-inner{
+    padding:31px 22px;
+  }
+
+  .spring-hot-tub-inner h2{
+    font-size:29px;
+  }
+
+  .spring-hot-tub-inner p{
+    font-size:13px;
+  }
+
   .facts-inner{
     grid-template-columns:repeat(2,1fr);
     gap:16px 0;
@@ -708,6 +788,30 @@ section{padding:88px 0}
       <span>Dog-friendly</span>
       <span>Sleeps up to 8</span>
     </div>
+
+  </div>
+</section>
+
+<!-- NEW HOT TUB ANNOUNCEMENT -->
+
+<section class="spring-hot-tub" aria-label="New hot tub announcement">
+  <div class="spring-hot-tub-inner">
+
+    <span class="spring-hot-tub-label">NEW FOR SPRING 2027</span>
+
+    <h2>A little more time to unwind.</h2>
+
+    <p>
+      From March 2027, enjoy the added luxury of a private hot tub
+      at Jeffs Bay. The perfect way to unwind after a day exploring
+      the North Devon coast.
+    </p>
+
+    <a href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay"
+       target="_blank"
+       rel="noopener">
+      Discover Jeffs Bay&nbsp; ↗
+    </a>
 
   </div>
 </section>
