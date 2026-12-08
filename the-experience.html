@@ -1,1 +1,880 @@
 
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KWHBZ5LL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="Discover the thinking behind Jeffs Bay. Thoughtful coastal accommodation, exceptional guest care and around 20 years of holiday letting industry experience in Westward Ho!, North Devon.">
+
+  <title>The Jeffs Bay Experience | More Than Just a Place to Stay</title>
+
+  <style>
+    :root{
+      --teal:#408d93;
+      --teal-deep:#286d73;
+      --teal-pale:#e8f1ef;
+      --sand:#c9a978;
+      --sand-pale:#f1e8d9;
+      --ivory:#f8f7f2;
+      --paper:#fffefa;
+      --ink:#263438;
+      --muted:#697477;
+      --line:#e8e4db;
+    }
+
+    *{box-sizing:border-box}
+
+    html{
+      scroll-behavior:smooth;
+      scroll-padding-top:110px;
+    }
+
+    body{
+      margin:0;
+      background:var(--ivory);
+      color:var(--ink);
+      font-family:Arial,Helvetica,sans-serif;
+      line-height:1.8;
+      font-size:16px;
+    }
+
+    a{color:inherit}
+    img{display:block;width:100%;object-fit:cover}
+
+    .wrap{
+      width:min(1160px,calc(100% - 48px));
+      margin:auto;
+    }
+
+    /* HEADER */
+
+    .site-header{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      z-index:20;
+      background:rgba(248,247,242,.97);
+      border-bottom:1px solid var(--line);
+      box-shadow:0 3px 18px rgba(30,50,50,.05);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+    }
+
+    .nav{
+      min-height:84px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .brand{
+      display:block;
+      width:155px;
+      flex:0 0 155px;
+    }
+
+    .brand img{
+      width:100%;
+      height:auto;
+      object-fit:contain;
+    }
+
+    .navlinks{
+      display:flex;
+      align-items:center;
+      gap:27px;
+      font-size:13px;
+      letter-spacing:.04em;
+      white-space:nowrap;
+    }
+
+    .navlinks a{
+      text-decoration:none;
+      color:var(--ink);
+      transition:color .2s;
+    }
+
+    .navlinks a:hover,
+    .navlinks a.active{
+      color:var(--teal-deep);
+    }
+
+    .navlinks a.active{
+      border-bottom:1px solid var(--sand);
+      padding-bottom:5px;
+    }
+
+    .nav-book{
+      background:var(--teal);
+      color:white!important;
+      padding:10px 16px;
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+    }
+
+    .nav-book:hover{
+      background:var(--teal-deep);
+    }
+
+    /* GENERAL */
+
+    .kicker{
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      color:var(--teal-deep);
+    }
+
+    h1,h2,h3{
+      font-family:Georgia,"Times New Roman",serif;
+      font-weight:400;
+      letter-spacing:-.025em;
+    }
+
+    /* INTRO - SOLID BACKGROUND, NO HERO IMAGE */
+
+    .intro{
+      padding:166px 24px 91px;
+      text-align:center;
+      background:var(--ivory);
+    }
+
+    .intro-inner{
+      max-width:790px;
+      margin:auto;
+    }
+
+    .intro h1{
+      font-size:clamp(43px,6vw,68px);
+      line-height:1.08;
+      margin:21px 0 25px;
+      color:var(--ink);
+    }
+
+    .intro h1 span{
+      color:var(--teal-deep);
+    }
+
+    .intro .lead{
+      font-size:18px;
+      line-height:1.85;
+      color:#59686a;
+      max-width:690px;
+      margin:0 auto 20px;
+    }
+
+    .intro p{
+      font-size:15px;
+      color:var(--muted);
+      max-width:670px;
+      margin:0 auto;
+    }
+
+    .intro-rule{
+      width:55px;
+      height:2px;
+      background:var(--sand);
+      margin:34px auto 0;
+    }
+
+    /* FIVE PILLARS */
+
+    .pillar{
+      padding:82px 0;
+      border-top:1px solid var(--line);
+    }
+
+    .pillar:nth-of-type(even){
+      background:var(--paper);
+    }
+
+    .pillar-layout{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:72px;
+      align-items:center;
+    }
+
+    .pillar-layout.reverse .pillar-image{
+      order:2;
+    }
+
+    .pillar-layout.reverse .pillar-copy{
+      order:1;
+    }
+
+    .pillar-image{
+      height:440px;
+      overflow:hidden;
+      background:var(--teal-pale);
+    }
+
+    .pillar-image img{
+      height:100%;
+      transition:transform .7s ease;
+    }
+
+    .pillar-image:hover img{
+      transform:scale(1.025);
+    }
+
+    .pillar-number{
+      display:inline-block;
+      color:var(--sand);
+      font-family:Georgia,serif;
+      font-size:19px;
+      margin-bottom:13px;
+    }
+
+    .pillar-copy h2{
+      font-size:clamp(34px,4vw,46px);
+      line-height:1.16;
+      margin:7px 0 23px;
+      color:var(--ink);
+    }
+
+    .pillar-copy p{
+      font-size:15px;
+      line-height:1.9;
+      color:var(--muted);
+      margin:0 0 17px;
+    }
+
+    .pillar-copy p:last-child{
+      margin-bottom:0;
+    }
+
+    /* EXPERIENCE STATEMENT */
+
+    .experience-statement{
+      padding:83px 24px;
+      text-align:center;
+      background:var(--teal-pale);
+    }
+
+    .statement-inner{
+      max-width:790px;
+      margin:auto;
+    }
+
+    .experience-statement h2{
+      font-size:clamp(34px,4vw,48px);
+      line-height:1.2;
+      margin:16px 0 22px;
+    }
+
+    .experience-statement p{
+      max-width:650px;
+      margin:auto;
+      color:#59686a;
+      font-size:16px;
+    }
+
+    /* CLOSING */
+
+    .closing{
+      padding:90px 24px;
+      text-align:center;
+      background:var(--ivory);
+    }
+
+    .closing-inner{
+      max-width:730px;
+      margin:auto;
+    }
+
+    .closing h2{
+      font-size:clamp(37px,5vw,55px);
+      line-height:1.12;
+      margin:16px 0 22px;
+    }
+
+    .closing p{
+      color:var(--muted);
+      font-size:15px;
+      margin:0 auto 28px;
+      max-width:620px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:var(--teal);
+      color:white;
+      padding:15px 25px;
+      text-decoration:none;
+      border:1px solid var(--teal);
+      border-radius:2px;
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      transition:background .2s;
+    }
+
+    .btn:hover{
+      background:var(--teal-deep);
+      border-color:var(--teal-deep);
+    }
+
+    /* FOOTER */
+
+    .footer{
+      background:#234f53;
+      color:#e0eae8;
+      padding:29px 0;
+      font-size:11px;
+    }
+
+    .footer-inner{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .footer a{
+      color:white;
+      text-decoration:none;
+    }
+
+    .footer a:hover{
+      text-decoration:underline;
+      text-underline-offset:4px;
+    }
+
+    .social-links{
+      line-height:2.2;
+    }
+
+    /* MOBILE BOOKING */
+
+    .mobile-cta{
+      display:none;
+    }
+
+    /* TABLET */
+
+    @media(max-width:950px){
+      .pillar-layout{
+        gap:42px;
+      }
+
+      .pillar-image{
+        height:390px;
+      }
+
+      .navlinks{
+        gap:17px;
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width:760px){
+
+      .wrap{
+        width:min(100% - 34px,600px);
+      }
+
+      .nav{
+        min-height:76px;
+        gap:10px;
+      }
+
+      .brand{
+        width:105px;
+        flex:0 0 105px;
+      }
+
+      .navlinks{
+        gap:12px;
+        font-size:11px;
+      }
+
+      .navlinks a{
+        font-size:11px;
+      }
+
+      .nav-book{
+        display:none;
+      }
+
+      .intro{
+        padding:130px 20px 67px;
+      }
+
+      .intro h1{
+        font-size:43px;
+      }
+
+      .intro .lead{
+        font-size:16px;
+      }
+
+      .pillar{
+        padding:57px 0;
+      }
+
+      .pillar-layout{
+        grid-template-columns:1fr;
+        gap:27px;
+      }
+
+      .pillar-layout.reverse .pillar-image,
+      .pillar-layout.reverse .pillar-copy{
+        order:initial;
+      }
+
+      .pillar-image{
+        height:290px;
+      }
+
+      .pillar-copy h2{
+        font-size:36px;
+      }
+
+      .pillar-copy p{
+        font-size:14px;
+      }
+
+      .experience-statement{
+        padding:65px 22px;
+      }
+
+      .closing{
+        padding:67px 20px;
+      }
+
+      .footer-inner{
+        display:block;
+      }
+
+      .footer-inner>*{
+        margin-bottom:10px;
+      }
+
+      .mobile-cta{
+        display:block;
+        position:fixed;
+        bottom:0;
+        left:0;
+        right:0;
+        background:rgba(248,247,242,.97);
+        padding:10px 16px;
+        z-index:30;
+        border-top:1px solid var(--line);
+      }
+
+      .mobile-cta .btn{
+        width:100%;
+      }
+
+      body{
+        padding-bottom:66px;
+      }
+    }
+
+    @media(max-width:380px){
+      .wrap{
+        width:calc(100% - 26px);
+      }
+
+      .brand{
+        width:94px;
+        flex-basis:94px;
+      }
+
+      .navlinks{
+        gap:9px;
+      }
+
+      .navlinks a{
+        font-size:10px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .pillar-image img{transition:none}
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+
+    <a class="brand" href="/" aria-label="Jeffs Bay home">
+      <img src="jeffs-bay-logo.jpg" alt="Jeffs Bay">
+    </a>
+
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="/#gallery">Property</a>
+      <a href="/the-experience.html" class="active">The Experience</a>
+      <a href="/explore-north-devon.html">Location</a>
+      <a class="nav-book" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">Check availability ↗</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- INTRO -->
+
+  <section class="intro">
+    <div class="intro-inner">
+
+      <div class="kicker">The thinking behind Jeffs Bay</div>
+
+      <h1>More than just<br>a <span>place to stay.</span></h1>
+
+      <p class="lead">
+        A little more thought. A little more care.
+        A lot more experience.
+      </p>
+
+      <p>
+        We believe the difference between a good holiday and a great one
+        is often found in the details.
+      </p>
+
+      <p style="margin-top:17px">
+        At Jeffs Bay, that belief shapes everything we do. From the
+        quality of the property and the facilities we provide, to the
+        experience guests receive before, during and after their stay.
+      </p>
+
+      <div class="intro-rule"></div>
+
+    </div>
+  </section>
+
+
+  <!-- PILLAR 1 -->
+
+  <section class="pillar">
+    <div class="wrap pillar-layout">
+
+      <div class="pillar-image">
+        <img src="lounge.jpg"
+             alt="The thoughtfully furnished living space at Jeffs Bay">
+      </div>
+
+      <div class="pillar-copy">
+
+        <div class="pillar-number">01</div>
+        <div class="kicker">The property</div>
+
+        <h2>A different standard of stay.</h2>
+
+        <p>
+          We believe a holiday home should feel like somewhere special,
+          not simply somewhere to sleep.
+        </p>
+
+        <p>
+          From the quality of the interiors and facilities to the little
+          details that make a stay memorable, we want Jeffs Bay to offer
+          something more than the ordinary.
+        </p>
+
+        <p>
+          Every space has a purpose, whether that's spending time together
+          around the dining table, relaxing after a day on the beach,
+          enjoying the sea views or finding a quiet corner to unwind.
+        </p>
+
+        <p>
+          It's about creating a home from home, with the added touches
+          that make a coastal escape feel genuinely special.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PILLAR 2 -->
+
+  <section class="pillar">
+    <div class="wrap pillar-layout reverse">
+
+      <div class="pillar-image">
+        <img src="dining.jpg"
+             alt="The dining space prepared for guests at Jeffs Bay">
+      </div>
+
+      <div class="pillar-copy">
+
+        <div class="pillar-number">02</div>
+        <div class="kicker">Before you arrive</div>
+
+        <h2>An experience that starts before arrival.</h2>
+
+        <p>
+          For us, a great stay doesn't begin when you turn the key.
+          It starts long before you arrive.
+        </p>
+
+        <p>
+          Clear communication, helpful information, thoughtful
+          preparation and making sure guests know what to expect
+          all contribute to a better experience.
+        </p>
+
+        <p>
+          We want the practicalities to feel straightforward and
+          the anticipation of your break to be part of the enjoyment.
+        </p>
+
+        <p>
+          From the information you receive before travelling to
+          arriving at a property that's ready to welcome you,
+          we believe those details matter.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PILLAR 3 -->
+
+  <section class="pillar">
+    <div class="wrap pillar-layout">
+
+      <div class="pillar-image">
+        <img src="bedroom1.jpg"
+             alt="A comfortable bedroom at Jeffs Bay">
+      </div>
+
+      <div class="pillar-copy">
+
+        <div class="pillar-number">03</div>
+        <div class="kicker">Experience and expertise</div>
+
+        <h2>Experience behind the experience.</h2>
+
+        <p>
+          There's more to delivering a great holiday experience
+          than simply providing a beautiful property.
+        </p>
+
+        <p>
+          Behind Jeffs Bay is around 20 years of customer experience
+          leadership within the holiday letting industry.
+        </p>
+
+        <p>
+          That experience brings a real understanding of what guests
+          value, what makes a stay special and just how important
+          it is to get the details right.
+        </p>
+
+        <p>
+          We've seen the difference that thoughtful service,
+          good communication and high standards can make.
+          Equally, we understand the things that can turn a
+          promising holiday into a disappointing one.
+        </p>
+
+        <p>
+          We bring that knowledge and experience into the way
+          Jeffs Bay is managed and the standards we aim to deliver.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PILLAR 4 -->
+
+  <section class="pillar">
+    <div class="wrap pillar-layout reverse">
+
+      <div class="pillar-image">
+        <img src="location.jpg"
+             alt="Westward Ho! and the North Devon coastline">
+      </div>
+
+      <div class="pillar-copy">
+
+        <div class="pillar-number">04</div>
+        <div class="kicker">Local support</div>
+
+        <h2>People on the ground.</h2>
+
+        <p>
+          We believe guests should have the reassurance of knowing
+          there's someone available should they need assistance.
+        </p>
+
+        <p>
+          While we take great care in preparing the property and
+          managing the experience, sometimes things simply need
+          a little attention during a stay.
+        </p>
+
+        <p>
+          That's why having local support on the ground matters.
+          Whether it's a question, a practical issue or something
+          that needs looking into, there's someone available
+          to help.
+        </p>
+
+        <p>
+          It's an important part of the reassurance we want
+          every guest to have when choosing Jeffs Bay.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PILLAR 5 -->
+
+  <section class="pillar">
+    <div class="wrap pillar-layout">
+
+      <div class="pillar-image">
+        <img src="rear-balcony.jpg"
+             alt="The rear balcony at Jeffs Bay overlooking the North Devon coast">
+      </div>
+
+      <div class="pillar-copy">
+
+        <div class="pillar-number">05</div>
+        <div class="kicker">Always evolving</div>
+
+        <h2>Always looking to make it better.</h2>
+
+        <p>
+          We don't believe a great holiday home ever has to stand still.
+        </p>
+
+        <p>
+          Jeffs Bay is continually evolving. We invest in the property,
+          its facilities and the guest experience because we want
+          every visit to feel special.
+        </p>
+
+        <p>
+          We're always looking at the details, considering what
+          could be improved and thinking about the things that
+          would make a future stay even better.
+        </p>
+
+        <p>
+          Ultimately, we want people to return, recommend us
+          to friends and family, and leave with memories
+          that last long after the holiday ends.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- EXPERIENCE STATEMENT -->
+
+  <section class="experience-statement">
+    <div class="statement-inner">
+
+      <div class="kicker">Our approach</div>
+
+      <h2>It's the little things that make the difference.</h2>
+
+      <p>
+        From the first enquiry to the journey home, we want every
+        part of your Jeffs Bay experience to feel considered,
+        welcoming and easy. It's a commitment to quality,
+        care and the details that matter.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- CLOSING -->
+
+  <section class="closing">
+    <div class="closing-inner">
+
+      <div class="kicker">Your Jeffs Bay experience</div>
+
+      <h2>It's not just about where you stay. It's about how you feel while you're there.</h2>
+
+      <p>
+        A special place, a little more thought and the experience
+        behind making your time away something to remember.
+        We'd love to welcome you to Jeffs Bay.
+      </p>
+
+      <a class="btn"
+         href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay"
+         target="_blank"
+         rel="noopener">
+        Explore dates & availability ↗
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+
+    <div>
+      <strong style="letter-spacing:.14em;color:#fff">JEFFS BAY</strong>
+      <div>Westward Ho! · North Devon</div>
+    </div>
+
+    <div class="social-links">
+      <a href="https://wa.me/message/CZRC6M2XGX4YD1" target="_blank" rel="noopener">WhatsApp</a> ·
+      <a href="https://www.facebook.com/jeffsbay" target="_blank" rel="noopener">Facebook</a> ·
+      <a href="https://www.instagram.com/jeffs.bay/" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="mailto:stay@jeffsbay.com">Email us</a> ·
+      <a href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">Booking details ↗</a>
+    </div>
+
+  </div>
+</footer>
+
+
+<div class="mobile-cta">
+  <a class="btn"
+     href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay"
+     target="_blank"
+     rel="noopener">
+    Check availability & book ↗
+  </a>
+</div>
+
+</body>
+</html>
+
