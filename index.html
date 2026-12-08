@@ -93,7 +93,7 @@ img{
   margin:auto;
 }
 
-/* HEADER — EXPLORE PAGE LOGO IMPLEMENTATION */
+/* HEADER — ORIGINAL LOGO AND SIZING PRESERVED */
 
 .site-header{
   position:fixed;
@@ -146,6 +146,7 @@ img{
 }
 
 .navlinks a{
+  position:relative;
   color:white;
   text-decoration:none;
   transition:color .25s ease,opacity .25s ease;
@@ -153,6 +154,18 @@ img{
 }
 
 .navlinks a:hover{opacity:.75}
+
+/* ACTIVE PAGE INDICATOR */
+
+.navlinks a.active:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-9px;
+  height:2px;
+  background:var(--sand);
+}
 
 /* STICKY HEADER */
 
@@ -624,6 +637,10 @@ section{padding:88px 0}
 
   .navlinks a{font-size:12px}
 
+  .navlinks a.active:after{
+    bottom:-7px;
+  }
+
   .hero{min-height:560px}
 
   .hero-content{padding:145px 0 48px}
@@ -760,6 +777,7 @@ section{padding:88px 0}
 
     <nav class="navlinks" aria-label="Main navigation">
       <a href="#gallery">The Property</a>
+      <a href="/the-experience.html">The Experience</a>
       <a href="/explore-north-devon.html">The Location</a>
     </nav>
 
