@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ page.theme_color | default: '#408d93' }}">
+  <meta name="description" content="{{ page.description }}">
+  <title>{{ page.title }}</title>
+  <link rel="canonical" href="https://www.jeffsbay.com{{ page.url | replace: 'index.html', '' }}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>
+  (function () {
+    const key = 'jeffsbay_internal';
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('jb_internal') === '1') localStorage.setItem(key, '1');
+    else if (params.get('jb_internal') === '0') localStorage.removeItem(key);
+    if (params.has('jb_internal')) {
+      params.delete('jb_internal');
+      const query = params.toString();
+      history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+    }
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    if (localStorage.getItem(key) !== '1') {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KWHBZ5LL';
+      document.head.appendChild(script);
+    }
+  })();
+  </script>
+  <style>
+    .footer-brand { letter-spacing: .14em; color: #fff; }
+  </style>
+</head>
+<body>
+  {% include header.html %}
+  {{ content }}
+  {% include footer.html %}
+</body>
+</html>
