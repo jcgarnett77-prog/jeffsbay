@@ -40,8 +40,6 @@
 <body>
   {% include header.html %}
   {{ content }}
-  {% unless page.hide_footer %}
-    {% include footer.html %}
-  {% endunless %}
+  {% include footer.html %}
 </body>
 </html>
