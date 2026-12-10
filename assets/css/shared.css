@@ -22,6 +22,15 @@
   text-shadow:0 1px 7px rgba(0,0,0,.35);transition:color .25s ease,opacity .25s ease;
 }
 .site-header .navlinks a:hover{opacity:.75}
+.site-header .nav-cta{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  padding:13px 19px;border-radius:3px;background:var(--sand,#c9a978);
+  color:var(--ink,#263438);font-size:13px;font-weight:700;letter-spacing:.025em;
+  text-decoration:none;white-space:nowrap;transition:background .25s ease,transform .25s ease;
+}
+.site-header .nav-cta:hover{background:#e0c393;transform:translateY(-1px)}
+.site-header.scrolled .nav-cta{background:var(--teal,#408d93);color:#fff}
+.site-header.scrolled .nav-cta:hover{background:var(--teal-deep,#286d73)}
 .site-header .navlinks a.active:after{
   content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--sand,#c9a978);
 }
@@ -49,9 +58,15 @@
 .footer .social-links{line-height:2.2}
 .footer-brand{font-weight:700;letter-spacing:.14em;color:#fff}
 @media(min-width:761px) and (max-width:1000px){
-  .site-header .brand{width:165px;flex-basis:165px}
-  .site-header.scrolled .brand{width:135px;flex-basis:135px}
-  .site-header .navlinks{gap:25px;font-size:14px}
+  .site-header .brand{width:130px;flex-basis:130px}
+  .site-header.scrolled .brand{width:115px;flex-basis:115px}
+  .site-header .navlinks{gap:13px;font-size:13px}
+  .site-header .nav-cta{padding:11px 13px;font-size:12px}
+}
+@media(min-width:761px) and (max-width:850px){
+  .site-header .nav{gap:12px}
+  .site-header .navlinks{gap:9px}
+  .site-header .nav-cta{padding:10px 10px;font-size:11px}
 }
 @media(max-width:760px){
   .site-header .wrap{width:min(100% - 34px,600px);margin:auto}
@@ -60,6 +75,7 @@
   .site-header .brand{width:112px;flex:0 0 112px;margin:0}
   .site-header.scrolled .brand{width:100px;flex-basis:100px}
   .site-header .navlinks{width:auto;justify-content:flex-end;gap:12px;font-size:12px;letter-spacing:0;white-space:nowrap}
+  .site-header .nav-cta{display:none}
   .site-header .navlinks a{font-size:12px}
   .site-header .nav-desktop{display:none}
   .site-header .nav-mobile{display:inline}
