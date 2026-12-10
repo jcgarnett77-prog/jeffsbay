@@ -1,109 +1,310 @@
 
-
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#408d93">
-  <meta name="description" content="Privacy information for the Jeffs Bay website and Guest Club mailing list.">
-  <title>Privacy Policy | Jeffs Bay</title>
-  <link rel="canonical" href="https://www.jeffsbay.com/privacy.html">
-  <link rel="icon" href="/favicon.ico" sizes="any">
+<script>
+(function () {
+  const key = 'jeffsbay_internal';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('jb_internal') === '1') localStorage.setItem(key, '1');
+  else if (params.get('jb_internal') === '0') localStorage.removeItem(key);
+  if (params.has('jb_internal')) {
+    params.delete('jb_internal');
+    const query = params.toString();
+    history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+  }
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  if (localStorage.getItem(key) !== '1') {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KWHBZ5LL';
+    document.head.appendChild(script);
+  }
+})();
+</script>
 
-  <style>
-    :root {
-      --teal: #408d93;
-      --deep: #286d73;
-      --ivory: #f8f7f2;
-      --ink: #263438;
-      --muted: #697477;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#408d93">
+<meta name="description" content="Read the Jeffs Bay privacy policy, including how we handle Guest Club subscriptions and personal information.">
+<title>Privacy Policy | Jeffs Bay</title>
+<link rel="canonical" href="https://www.jeffsbay.com/privacy.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    * { box-sizing: border-box; }
+<style>
+:root {
+  --teal:#408d93;
+  --teal-deep:#286d73;
+  --sand:#c9a978;
+  --ivory:#f8f7f2;
+  --ink:#263438;
+  --muted:#697477;
+  --line:#e8e4db;
+}
 
-    body {
-      margin: 0;
-      background: var(--ivory);
-      color: var(--ink);
-      font: 16px/1.8 Arial, Helvetica, sans-serif;
-    }
+* { box-sizing:border-box; }
 
-    .wrap {
-      width: min(850px, calc(100% - 40px));
-      margin: auto;
-    }
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
 
-    .header {
-      background: #234f53;
-      padding: 23px 0;
-      color: white;
-    }
+body {
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.75;
+  font-size:16px;
+}
 
-    .header a {
-      color: white;
-      text-decoration: none;
-      letter-spacing: .14em;
-      font-weight: bold;
-      font-size: 13px;
-    }
+.wrap {
+  width:min(1160px,calc(100% - 48px));
+  margin:auto;
+}
 
-    main { padding: 65px 0 85px; }
+/* HEADER */
 
-    .eyebrow {
-      color: var(--deep);
-      font-size: 10px;
-      font-weight: bold;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
+.site-header {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:20;
+  background:transparent;
+  border-bottom:1px solid transparent;
+  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
 
-    h1, h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 400;
-    }
+.nav {
+  min-height:112px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  transition:min-height .35s ease;
+}
 
-    h1 {
-      font-size: clamp(38px, 5vw, 54px);
-      line-height: 1.1;
-      margin: 12px 0;
-    }
+.brand {
+  display:block;
+  width:190px;
+  flex:0 0 190px;
+  text-decoration:none;
+  transition:width .4s ease,flex-basis .4s ease;
+}
 
-    h2 {
-      font-size: 25px;
-      color: var(--deep);
-      margin: 32px 0 8px;
-    }
+.brand img {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
 
-    p, li { color: var(--muted); }
+.navlinks {
+  display:flex;
+  gap:34px;
+  align-items:center;
+  font-size:15px;
+  letter-spacing:.045em;
+}
 
-    a { color: var(--deep); }
+.navlinks a {
+  color:white;
+  text-decoration:none;
+  text-shadow:0 1px 7px rgba(0,0,0,.35);
+}
 
-    .updated {
-      font-size: 13px;
-      color: var(--muted);
-    }
+.navlinks a:hover { opacity:.75; }
 
-    .footer {
-      background: #234f53;
-      color: #e0eae8;
-      padding: 24px 0;
-      font-size: 12px;
-    }
+.nav-mobile { display:none; }
 
-    .footer a { color: white; }
-  </style>
+.site-header.scrolled {
+  background:rgba(248,247,242,.97);
+  border-bottom-color:var(--line);
+  box-shadow:0 3px 18px rgba(30,50,50,.07);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+
+.site-header.scrolled .nav { min-height:84px; }
+
+.site-header.scrolled .brand {
+  width:145px;
+  flex-basis:145px;
+}
+
+.site-header.scrolled .navlinks a {
+  color:var(--ink);
+  text-shadow:none;
+}
+
+/* BANNER */
+
+.banner {
+  height:300px;
+  position:relative;
+  background:
+    linear-gradient(0deg,rgba(23,49,51,.18),transparent 65%),
+    url("/coastal-hero.jpg") center 55% / cover no-repeat;
+}
+
+/* PRIVACY CONTENT */
+
+main {
+  padding:65px 0 85px;
+}
+
+.content-wrap {
+  width:min(850px,calc(100% - 48px));
+  margin:auto;
+}
+
+.eyebrow {
+  color:var(--teal-deep);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+
+h1,h2 {
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+}
+
+h1 {
+  color:var(--ink);
+  font-size:clamp(38px,5vw,54px);
+  line-height:1.1;
+  margin:12px 0;
+}
+
+h2 {
+  font-size:25px;
+  line-height:1.3;
+  color:var(--teal-deep);
+  margin:32px 0 8px;
+}
+
+p {
+  color:var(--muted);
+  margin:0 0 16px;
+}
+
+a { color:var(--teal-deep); }
+
+a:hover {
+  text-decoration-thickness:2px;
+  text-underline-offset:3px;
+}
+
+.updated {
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:30px;
+}
+
+/* FOOTER */
+
+.footer {
+  background:#234f53;
+  color:#e0eae8;
+  padding:29px 0;
+  font-size:11px;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.footer a { color:white; }
+
+.social-links { line-height:2.2; }
+
+.social-links a { text-decoration:none; }
+
+.social-links a:hover {
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+
+/* RESPONSIVE */
+
+@media(min-width:761px) and (max-width:1000px) {
+  .brand { width:165px; flex-basis:165px; }
+  .site-header.scrolled .brand { width:135px; flex-basis:135px; }
+  .navlinks { gap:25px; font-size:14px; }
+}
+
+@media(max-width:760px) {
+  .wrap { width:min(100% - 34px,600px); }
+  .nav { min-height:82px; gap:12px; }
+  .site-header.scrolled .nav { min-height:70px; }
+  .brand { width:112px; flex:0 0 112px; }
+  .site-header.scrolled .brand { width:100px; flex-basis:100px; }
+  .navlinks { gap:12px; font-size:12px; white-space:nowrap; }
+  .navlinks a { font-size:12px; }
+  .nav-desktop { display:none; }
+  .nav-mobile { display:inline; }
+  .banner { height:230px; }
+  main { padding:42px 0 58px; }
+  .content-wrap { width:min(100% - 34px,600px); }
+  .footer-inner { display:block; }
+  .footer-inner>* { margin-bottom:10px; }
+}
+
+@media(max-width:380px) {
+  .wrap { width:calc(100% - 26px); }
+  .brand { width:98px; flex-basis:98px; }
+  .site-header.scrolled .brand { width:90px; flex-basis:90px; }
+  .nav { gap:8px; }
+  .navlinks { gap:6px; }
+  .navlinks a { font-size:10px; letter-spacing:-.02em; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .site-header,.nav,.brand,.navlinks a { transition:none; }
+}
+</style>
 </head>
 
 <body>
 
-  <header class="header">
-    <div class="wrap">
-      <a href="/">JEFFS BAY</a>
-    </div>
-  </header>
+<header class="site-header" id="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Jeff's Bay home">
+      <img src="/jeffs-bay-logo.jpg" alt="Jeff's Bay · Coastal Retreat · Westward Ho!">
+    </a>
 
-  <main class="wrap">
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="/#gallery">
+        <span class="nav-desktop">The Property</span>
+        <span class="nav-mobile">Property</span>
+      </a>
+      <a href="/the-experience.html">
+        <span class="nav-desktop">The Experience</span>
+        <span class="nav-mobile">Experience</span>
+      </a>
+      <a href="/explore-north-devon.html">
+        <span class="nav-desktop">The Location</span>
+        <span class="nav-mobile">Location</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="banner" aria-hidden="true"></div>
+
+  <article class="content-wrap">
     <div class="eyebrow">Your information</div>
     <h1>Privacy Policy</h1>
     <p class="updated">Last updated: 10 December 2026</p>
@@ -147,14 +348,38 @@
     <p>If you have any questions about this policy or how your information is handled, please email <a href="mailto:stay@jeffsbay.com">stay@jeffsbay.com</a>.</p>
 
     <p><a href="/join.html">Back to the Jeffs Bay Guest Club</a></p>
-  </main>
+  </article>
+</main>
 
-  <footer class="footer">
-    <div class="wrap">
-      Jeffs Bay · Westward Ho! · North Devon ·
-      <a href="/">Home</a>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong style="letter-spacing:.14em;color:#fff">JEFF'S BAY</strong>
+      <div>Westward Ho! · North Devon</div>
     </div>
-  </footer>
+
+    <div class="social-links">
+      <a href="/join.html">Guest Club</a> ·
+      <a href="/privacy.html">Privacy</a> ·
+      <a href="https://wa.me/message/CZRC6M2XGX4YD1" target="_blank" rel="noopener">WhatsApp</a> ·
+      <a href="https://www.facebook.com/jeffsbay" target="_blank" rel="noopener">Facebook</a> ·
+      <a href="https://www.instagram.com/jeffs.bay/" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="mailto:stay@jeffsbay.com">Email us</a> ·
+      <a href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">Booking details ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const header=document.getElementById('site-header');
+  function updateHeader(){
+    header.classList.toggle('scrolled',window.scrollY>35);
+  }
+  updateHeader();
+  window.addEventListener('scroll',updateHeader,{passive:true});
+})();
+</script>
 
 </body>
 </html>
