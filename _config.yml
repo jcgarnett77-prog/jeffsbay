@@ -1,0 +1,6 @@
+title: Jeffs Bay
+url: https://www.jeffsbay.com
+markdown: kramdown
+permalink: pretty
+exclude:
+  - README.md
