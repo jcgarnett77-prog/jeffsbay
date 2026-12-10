@@ -1,0 +1,18 @@
+<header class="site-header" id="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Jeff's Bay home">
+      <img src="/jeffs-bay-logo.jpg" alt="Jeff's Bay · Coastal Retreat · Westward Ho!">
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="/" {% if page.url == "/" or page.url == "/index.html" %}class="active" aria-current="page"{% endif %}>
+        <span class="nav-desktop">The Property</span><span class="nav-mobile">Property</span>
+      </a>
+      <a href="/the-experience.html" {% if page.url == "/the-experience.html" %}class="active" aria-current="page"{% endif %}>
+        <span class="nav-desktop">The Experience</span><span class="nav-mobile">Experience</span>
+      </a>
+      <a href="/explore-north-devon.html" {% if page.url == "/explore-north-devon.html" %}class="active" aria-current="page"{% endif %}>
+        <span class="nav-desktop">The Location</span><span class="nav-mobile">Location</span>
+      </a>
+    </nav>
+  </div>
+</header>
