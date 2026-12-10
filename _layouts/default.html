@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="{{ page.theme_color | default: '#408d93' }}">
   <meta name="description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jeffs Bay">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="https://www.jeffsbay.com{{ page.url | replace: 'index.html', '' }}">
+  <meta property="og:image" content="https://www.jeffsbay.com{{ page.og_image | default: '/coastal-hero.jpg' }}">
+  <meta property="og:image:alt" content="{{ page.og_image_alt | default: 'Jeffs Bay seafront holiday home in Westward Ho!, North Devon' | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | escape }}">
+  <meta name="twitter:description" content="{{ page.description | escape }}">
+  <meta name="twitter:image" content="https://www.jeffsbay.com{{ page.og_image | default: '/coastal-hero.jpg' }}">
   <title>{{ page.title }}</title>
   <link rel="canonical" href="https://www.jeffsbay.com{{ page.url | replace: 'index.html', '' }}">
   <link rel="icon" href="/favicon.ico" sizes="any">
