@@ -2,468 +2,488 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#408d93">
-  <meta name="description" content="Join the Jeffs Bay Guest Club for occasional North Devon inspiration, seasonal news, new experiences and availability.">
-  <title>Guest Club | Jeffs Bay</title>
-  <link rel="canonical" href="https://www.jeffsbay.com/join.html">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <style>
-    @import url("https://assets.mlcdn.com/fonts.css?version=1796907");
+<script>
+(function () {
+  const key = 'jeffsbay_internal';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('jb_internal') === '1') localStorage.setItem(key, '1');
+  else if (params.get('jb_internal') === '0') localStorage.removeItem(key);
+  if (params.has('jb_internal')) {
+    params.delete('jb_internal');
+    const query = params.toString();
+    history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+  }
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  if (localStorage.getItem(key) !== '1') {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KWHBZ5LL';
+    document.head.appendChild(script);
+  }
+})();
+</script>
 
-    :root {
-      --teal: #408d93;
-      --deep: #286d73;
-      --ivory: #f8f7f2;
-      --sand: #c9a978;
-      --ink: #263438;
-      --muted: #687477;
-      --white: #fffefa;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#408d93">
+<meta name="description" content="Join the Jeffs Bay Guest Club for occasional North Devon inspiration, seasonal news, new experiences and availability.">
+<title>Guest Club | Jeffs Bay</title>
+<link rel="canonical" href="https://www.jeffsbay.com/join.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    * { box-sizing: border-box; }
+<style>
+@import url("https://assets.mlcdn.com/fonts.css?version=1796907");
 
-    html { scroll-behavior: smooth; }
+:root {
+  --teal:#408d93;
+  --teal-deep:#286d73;
+  --sand:#c9a978;
+  --ivory:#f8f7f2;
+  --ink:#263438;
+  --muted:#697477;
+  --line:#e8e4db;
+}
 
-    body {
-      margin: 0;
-      background: var(--ivory);
-      color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.65;
-    }
+* { box-sizing:border-box; }
 
-    a { color: inherit; }
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
 
-    .site-header {
-      position: absolute;
-      z-index: 5;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 22px 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-    }
+body {
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.75;
+  font-size:16px;
+}
 
-    .logo img {
-      display: block;
-      width: 145px;
-      height: auto;
-    }
+.wrap {
+  width:min(1160px,calc(100% - 48px));
+  margin:auto;
+}
 
-    .main-nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
+/* HEADER — MATCHES HOMEPAGE */
 
-    .main-nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-      text-shadow: 0 1px 8px rgba(0,0,0,.35);
-    }
+.site-header {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:20;
+  background:transparent;
+  border-bottom:1px solid transparent;
+  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
 
-    .main-nav a:hover { color: #ead9b8; }
+.nav {
+  min-height:112px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  transition:min-height .35s ease;
+}
 
-    .hero {
-      min-height: 440px;
-      display: flex;
-      align-items: flex-end;
-      padding: 150px 8% 65px;
-      color: white;
-      background:
-        linear-gradient(90deg, rgba(18,43,46,.58), rgba(18,43,46,.12)),
-        linear-gradient(0deg, rgba(18,43,46,.35), transparent 70%),
-        url("/coastal-hero.jpg") center 52% / cover no-repeat;
-    }
+.brand {
+  display:block;
+  width:190px;
+  flex:0 0 190px;
+  text-decoration:none;
+  transition:width .4s ease,flex-basis .4s ease;
+}
 
-    .hero-content {
-      width: min(850px, 100%);
-      margin: 0 auto;
-    }
+.brand img {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
 
-    .eyebrow {
-      color: #ead9b8;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
+.navlinks {
+  display:flex;
+  gap:34px;
+  align-items:center;
+  font-size:15px;
+  letter-spacing:.045em;
+}
 
-    h1, h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 400;
-    }
+.navlinks a {
+  color:white;
+  text-decoration:none;
+  text-shadow:0 1px 7px rgba(0,0,0,.35);
+}
 
-    h1 {
-      margin: 12px 0;
-      font-size: clamp(42px, 6vw, 66px);
-      line-height: 1.08;
-    }
+.navlinks a:hover { opacity:.75; }
+.nav-mobile { display:none; }
 
-    .hero p {
-      max-width: 590px;
-      margin: 0;
-      font-size: 17px;
-      color: rgba(255,255,255,.94);
-    }
+.site-header.scrolled {
+  background:rgba(248,247,242,.97);
+  border-bottom-color:var(--line);
+  box-shadow:0 3px 18px rgba(30,50,50,.07);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
 
-    main {
-      padding: 65px 20px 85px;
-    }
+.site-header.scrolled .nav { min-height:84px; }
 
-    .intro {
-      max-width: 690px;
-      margin: 0 auto 35px;
-      text-align: center;
-    }
+.site-header.scrolled .brand {
+  width:145px;
+  flex-basis:145px;
+}
 
-    .intro h2 {
-      margin: 0 0 14px;
-      color: var(--deep);
-      font-size: clamp(30px, 4vw, 40px);
-      line-height: 1.2;
-    }
+.site-header.scrolled .navlinks a {
+  color:var(--ink);
+  text-shadow:none;
+}
 
-    .intro p {
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: 16px;
-    }
+/* COASTAL IMAGE BANNER */
 
-    .signup-card {
-      width: min(520px, 100%);
-      margin: 0 auto;
-      padding: 34px 36px 25px;
-      background: var(--white);
-      border: 1px solid #e9e4da;
-      border-radius: 5px;
-      box-shadow: 0 12px 35px rgba(38,52,56,.06);
-    }
+.banner {
+  height:300px;
+  position:relative;
+  background:
+    linear-gradient(0deg,rgba(23,49,51,.18),transparent 65%),
+    url("/coastal-hero.jpg") center 55% / cover no-repeat;
+}
 
-    .signup-heading {
-      margin: 0 0 8px;
-      color: var(--deep);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 27px;
-      font-weight: 400;
-      text-align: center;
-    }
+/* FORM AREA */
 
-    .signup-note {
-      margin: 0 0 25px;
-      color: var(--muted);
-      font-size: 14px;
-      text-align: center;
-    }
+.signup-section {
+  padding:58px 20px 76px;
+  background:var(--ivory);
+}
 
-    /* MailerLite form styling */
-    #mlb2-49693947,
-    #mlb2-49693947 * {
-      box-sizing: border-box;
-    }
+#mlb2-49693947,
+#mlb2-49693947 * {
+  box-sizing:border-box;
+}
 
-    #mlb2-49693947.ml-form-embedContainer {
-      width: 100% !important;
-      margin: 0 auto;
-    }
+#mlb2-49693947.ml-form-embedContainer {
+  display:block;
+  width:100%!important;
+  margin:0 auto;
+}
 
-    #mlb2-49693947 .ml-form-embedWrapper {
-      width: 100% !important;
-      max-width: 100% !important;
-      background: transparent !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-    }
+#mlb2-49693947 .ml-form-align-center {
+  display:block!important;
+  text-align:center;
+}
 
-    #mlb2-49693947 .ml-form-embedBody {
-      padding: 0 !important;
-    }
+#mlb2-49693947 .ml-form-embedWrapper {
+  display:inline-block!important;
+  width:100%!important;
+  max-width:400px!important;
+  background:#f6f6f6!important;
+  border:0!important;
+  border-radius:4px!important;
+  margin:0 auto!important;
+  padding:0!important;
+}
 
-    #mlb2-49693947 .ml-form-embedContent {
-      display: none !important;
-    }
+#mlb2-49693947 .ml-form-embedBody {
+  padding:20px 20px 0!important;
+}
 
-    #mlb2-49693947 .ml-form-fieldRow {
-      margin-bottom: 17px !important;
-    }
+#mlb2-49693947 .ml-form-embedContent {
+  text-align:left;
+  margin:0 0 20px;
+}
 
-    #mlb2-49693947 .ml-field-group label {
-      display: block;
-      margin-bottom: 6px !important;
-      color: var(--ink) !important;
-      font-family: Arial, Helvetica, sans-serif !important;
-      font-size: 13px !important;
-      font-weight: 600 !important;
-    }
+#mlb2-49693947 .ml-form-embedContent h4 {
+  color:#000;
+  font-family:'Open Sans',Arial,sans-serif;
+  font-size:30px;
+  font-weight:400;
+  margin:0 0 10px;
+}
 
-    #mlb2-49693947 .ml-form-fieldRow input {
-      width: 100% !important;
-      min-height: 48px;
-      padding: 12px 13px !important;
-      border: 1px solid #d8d8d1 !important;
-      border-radius: 3px !important;
-      background: white !important;
-      color: var(--ink) !important;
-      font-family: Arial, Helvetica, sans-serif !important;
-      font-size: 15px !important;
-    }
+#mlb2-49693947 .ml-form-embedContent p {
+  color:#000;
+  font-family:'Open Sans',Arial,sans-serif;
+  font-size:14px;
+  line-height:20px;
+  margin:0 0 10px;
+}
 
-    #mlb2-49693947 .ml-form-embedPermissions {
-      margin: 5px 0 17px;
-      color: var(--muted);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 12px;
-      line-height: 1.6;
-    }
+#mlb2-49693947 .ml-form-fieldRow {
+  margin:0 0 10px;
+  width:100%;
+}
 
-    #mlb2-49693947 .ml-form-embedPermissions p {
-      margin: 0 !important;
-      color: var(--muted) !important;
-      font-family: Arial, Helvetica, sans-serif !important;
-      font-size: 12px !important;
-      line-height: 1.6 !important;
-    }
+#mlb2-49693947 .ml-field-group label {
+  display:inline-block;
+  margin:0 0 5px;
+  color:#333;
+  font:700 14px/20px 'Open Sans',Arial,sans-serif;
+}
 
-    #mlb2-49693947 .ml-form-embedPermissions a {
-      color: var(--deep) !important;
-      text-decoration: underline;
-    }
+#mlb2-49693947 .ml-form-fieldRow input {
+  display:block;
+  width:100%!important;
+  max-width:100%!important;
+  padding:10px!important;
+  border:1px solid #ccc!important;
+  border-radius:4px!important;
+  background:#fff!important;
+  color:#333!important;
+  font:14px/21px 'Open Sans',Arial,sans-serif!important;
+}
 
-    #mlb2-49693947 .ml-form-checkboxRow {
-      margin: 0 0 18px !important;
-      float: none !important;
-    }
+#mlb2-49693947 .ml-form-embedPermissions {
+  margin:0 0 15px;
+  text-align:left;
+}
 
-    #mlb2-49693947 .ml-form-checkboxRow label {
-      display: block;
-      position: relative;
-      padding-left: 27px !important;
-      cursor: pointer;
-    }
+#mlb2-49693947 .ml-form-embedPermissions p {
+  color:#000;
+  font:12px/18px 'Open Sans',Arial,sans-serif;
+  margin:0 0 10px;
+}
 
-    #mlb2-49693947 .ml-form-checkboxRow input[type="checkbox"] {
-      position: absolute !important;
-      z-index: 1 !important;
-      top: 2px;
-      left: 0;
-      width: 17px !important;
-      height: 17px;
-      opacity: 1 !important;
-      margin: 0 !important;
-      accent-color: var(--deep);
-    }
+#mlb2-49693947 .ml-form-embedPermissions a {
+  color:#000;
+  text-decoration:underline;
+}
 
-    #mlb2-49693947 .ml-form-checkboxRow .label-description {
-      color: var(--muted) !important;
-      font-family: Arial, Helvetica, sans-serif !important;
-      font-size: 12px !important;
-      line-height: 1.55 !important;
-    }
+#mlb2-49693947 .ml-form-checkboxRow {
+  margin:0 0 15px;
+  text-align:left;
+}
 
-    #mlb2-49693947 .ml-form-checkboxRow .label-description p {
-      color: var(--muted) !important;
-      font-family: Arial, Helvetica, sans-serif !important;
-      font-size: 12px !important;
-      line-height: 1.55 !important;
-    }
+#mlb2-49693947 .ml-form-checkboxRow label {
+  display:block;
+  position:relative;
+  min-height:24px;
+  margin:0;
+  padding-left:24px;
+}
 
-    #mlb2-49693947 .ml-form-recaptcha {
-      margin: 0 0 17px;
-      float: none !important;
-    }
+#mlb2-49693947 .ml-form-checkboxRow input[type=checkbox] {
+  position:absolute;
+  top:2px;
+  left:0;
+  width:16px;
+  height:16px;
+  margin:0;
+  accent-color:#000;
+}
 
-    #mlb2-49693947 .ml-form-embedSubmit {
-      float: none !important;
-      width: 100% !important;
-      margin: 0 0 15px !important;
-    }
+#mlb2-49693947 .ml-form-checkboxRow .label-description,
+#mlb2-49693947 .ml-form-checkboxRow .label-description p {
+  color:#000!important;
+  font:12px/18px 'Open Sans',Arial,sans-serif!important;
+  margin:0!important;
+}
 
-    #mlb2-49693947 .ml-form-embedSubmit button {
-      width: 100% !important;
-      min-height: 50px;
-      padding: 13px 20px !important;
-      border: 0 !important;
-      border-radius: 3px !important;
-      background: var(--teal) !important;
-      color: white !important;
-      font-family: Arial, Helvetica, sans-serif !important;
-      font-size: 13px !important;
-      font-weight: 700 !important;
-      letter-spacing: .12em !important;
-      text-transform: uppercase !important;
-      cursor: pointer;
-    }
+#mlb2-49693947 .ml-form-recaptcha {
+  margin:0 0 20px;
+}
 
-    #mlb2-49693947 .ml-form-embedSubmit button:hover {
-      background: var(--deep) !important;
-    }
+#mlb2-49693947 .ml-form-embedSubmit {
+  width:100%;
+  margin:0 0 20px;
+}
 
-    #mlb2-49693947 .ml-form-successBody {
-      padding: 25px 0 !important;
-      text-align: center;
-    }
+#mlb2-49693947 .ml-form-embedSubmit button {
+  width:100%!important;
+  padding:10px!important;
+  border:0!important;
+  border-radius:4px!important;
+  background:#000!important;
+  color:#fff!important;
+  font:700 14px/21px 'Open Sans',Arial,sans-serif!important;
+  cursor:pointer;
+}
 
-    #mlb2-49693947 .ml-form-successContent h4 {
-      color: var(--deep) !important;
-      font-family: Georgia, "Times New Roman", serif !important;
-      font-size: 28px !important;
-      font-weight: 400 !important;
-      text-align: center !important;
-    }
+#mlb2-49693947 .ml-form-embedSubmit button:hover {
+  background:#333!important;
+}
 
-    #mlb2-49693947 .ml-form-successContent p {
-      color: var(--muted) !important;
-      font-family: Arial, Helvetica, sans-serif !important;
-      text-align: center !important;
-    }
+#mlb2-49693947 .ml-form-successBody {
+  padding:25px 20px!important;
+  text-align:center;
+}
 
-    .small-print {
-      margin: 18px 0 0;
-      color: var(--muted);
-      font-size: 11px;
-      text-align: center;
-    }
+#mlb2-49693947 .ml-form-successContent h4 {
+  color:#000;
+  font:400 30px 'Open Sans',Arial,sans-serif;
+  text-align:center;
+}
 
-    .site-footer {
-      padding: 35px 20px;
-      background: #234f53;
-      color: #e0eae8;
-      text-align: center;
-      font-size: 12px;
-    }
+#mlb2-49693947 .ml-form-successContent p {
+  color:#000;
+  font:14px/20px 'Open Sans',Arial,sans-serif;
+  text-align:center;
+}
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
-      margin: 12px 0;
-    }
+.ml-form-embedSubmitLoad {
+  display:inline-block;
+  width:20px;
+  height:20px;
+}
 
-    .site-footer a {
-      color: white;
-      text-decoration: none;
-    }
+.ml-form-embedSubmitLoad:after {
+  content:" ";
+  display:block;
+  width:11px;
+  height:11px;
+  margin:1px;
+  border-radius:50%;
+  border:4px solid #fff;
+  border-color:#fff #fff #fff transparent;
+  animation:ml-form-embedSubmitLoad 1.2s linear infinite;
+}
 
-    .site-footer a:hover { text-decoration: underline; }
+@keyframes ml-form-embedSubmitLoad {
+  0% { transform:rotate(0deg); }
+  100% { transform:rotate(360deg); }
+}
 
-    @media (max-width: 650px) {
-      .site-header {
-        padding: 17px 5%;
-        align-items: flex-start;
-      }
+.sr-only {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  border:0;
+}
 
-      .logo img { width: 112px; }
+/* FOOTER — MATCHES HOMEPAGE */
 
-      .main-nav {
-        justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 10px 15px;
-        padding-top: 5px;
-      }
+.footer {
+  background:#234f53;
+  color:#e0eae8;
+  padding:29px 0;
+  font-size:11px;
+}
 
-      .main-nav a {
-        font-size: 10px;
-        letter-spacing: .07em;
-      }
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  align-items:center;
+}
 
-      .hero {
-        min-height: 390px;
-        padding: 135px 7% 45px;
-        background-position: 58% center;
-      }
+.footer a { color:white; }
 
-      .hero p { font-size: 15px; }
+.social-links { line-height:2.2; }
+.social-links a { text-decoration:none; }
+.social-links a:hover {
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
 
-      main { padding: 48px 16px 65px; }
+@media(min-width:761px) and (max-width:1000px) {
+  .brand { width:165px; flex-basis:165px; }
+  .site-header.scrolled .brand { width:135px; flex-basis:135px; }
+  .navlinks { gap:25px; font-size:14px; }
+}
 
-      .signup-card { padding: 27px 20px 22px; }
-    }
+@media(max-width:760px) {
+  .wrap { width:min(100% - 34px,600px); }
+  .nav { min-height:82px; gap:12px; }
+  .site-header.scrolled .nav { min-height:70px; }
+  .brand { width:112px; flex:0 0 112px; }
+  .site-header.scrolled .brand { width:100px; flex-basis:100px; }
+  .navlinks { gap:12px; font-size:12px; white-space:nowrap; }
+  .navlinks a { font-size:12px; }
+  .nav-desktop { display:none; }
+  .nav-mobile { display:inline; }
+  .banner { height:230px; }
+  .signup-section { padding:40px 16px 58px; }
+  .footer-inner { display:block; }
+  .footer-inner>* { margin-bottom:10px; }
+}
 
-    @media screen and (max-width: 480px) {
-      #mlb2-49693947 .g-recaptcha {
-        transform: scale(.78);
-        transform-origin: 0 0;
-      }
+@media(max-width:380px) {
+  .wrap { width:calc(100% - 26px); }
+  .brand { width:98px; flex-basis:98px; }
+  .site-header.scrolled .brand { width:90px; flex-basis:90px; }
+  .nav { gap:8px; }
+  .navlinks { gap:6px; }
+  .navlinks a { font-size:10px; letter-spacing:-.02em; }
+}
 
-      #mlb2-49693947 .ml-form-recaptcha {
-        height: 62px;
-      }
-    }
-  </style>
+@media(max-width:480px) {
+  #mlb2-49693947 .g-recaptcha {
+    transform:scale(.78);
+    transform-origin:0 0;
+  }
+  #mlb2-49693947 .ml-form-recaptcha { height:62px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .site-header,.nav,.brand,.navlinks a { transition:none; }
+}
+</style>
 </head>
 
 <body>
 
-  <header class="site-header">
-    <a class="logo" href="/" aria-label="Jeffs Bay home">
-      <img src="/jeffs-bay-logo.jpg" alt="Jeffs Bay">
+<header class="site-header" id="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Jeff's Bay home">
+      <img src="/jeffs-bay-logo.jpg" alt="Jeff's Bay · Coastal Retreat · Westward Ho!">
     </a>
 
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="/">Property</a>
-      <a href="/the-experience.html">Experience</a>
-      <a href="/explore-north-devon.html">Location</a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="/#gallery">
+        <span class="nav-desktop">The Property</span>
+        <span class="nav-mobile">Property</span>
+      </a>
+      <a href="/the-experience.html">
+        <span class="nav-desktop">The Experience</span>
+        <span class="nav-mobile">Experience</span>
+      </a>
+      <a href="/explore-north-devon.html">
+        <span class="nav-desktop">The Location</span>
+        <span class="nav-mobile">Location</span>
+      </a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <section class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">A little more from North Devon</div>
-      <h1>The Jeffs Bay<br>Guest Club.</h1>
-      <p>Occasional notes from the coast. Seasonal inspiration, new experiences and a reason to look forward to your next visit.</p>
-    </div>
-  </section>
+<main>
+  <div class="banner" aria-hidden="true"></div>
 
-  <main>
-    <section class="intro">
-      <h2>Good things from the coast, now and then.</h2>
-      <p>Join the Jeffs Bay Guest Club for a little North Devon inspiration, news from the property and occasional updates on availability. No clutter. Just the occasional note from us.</p>
-    </section>
+  <section class="signup-section" aria-label="Join the Jeffs Bay Guest Club">
+    <div class="wrap">
 
-    <section class="signup-card" aria-label="Join the Guest Club">
-      <h2 class="signup-heading">Stay in the loop</h2>
-      <p class="signup-note">Add your details below to join us.</p>
-
-      <!-- MailerLite form -->
       <div id="mlb2-49693947" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-49693947">
         <div class="ml-form-align-center">
           <div class="ml-form-embedWrapper embedForm">
 
             <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+
               <div class="ml-form-embedContent">
                 <h4>Guest Club</h4>
                 <p>Join the Jeffs Bay mailing list for occasional updates, seasonal inspiration, new experiences and availability.</p>
+                <p><em>No clutter. Just the occasional note from North Devon.</em></p>
               </div>
 
               <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2856810/forms/206327785144190374/subscribe" data-code="" method="post" target="_blank">
 
                 <div class="ml-form-formContent">
-
                   <div class="ml-form-fieldRow">
                     <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
-                      <label for="guest-email">Email</label>
-                      <input id="guest-email" aria-label="email" aria-required="true" type="email" class="form-control" name="fields[email]" placeholder="Your email address" autocomplete="email" required>
+                      <label>Email</label>
+                      <input aria-label="email" aria-required="true" type="email" class="form-control" name="fields[email]" placeholder="" autocomplete="email">
                     </div>
                   </div>
 
                   <div class="ml-form-fieldRow ml-last-item">
                     <div class="ml-field-group ml-field-name ml-validate-required">
-                      <label for="guest-name">First name</label>
-                      <input id="guest-name" aria-label="name" aria-required="true" type="text" class="form-control" name="fields[name]" placeholder="Your first name" autocomplete="given-name" required>
+                      <label>First name</label>
+                      <input aria-label="name" aria-required="true" type="text" class="form-control" name="fields[name]" placeholder="" autocomplete="given-name">
                     </div>
                   </div>
-
                 </div>
 
                 <div class="ml-form-embedPermissions">
@@ -474,21 +494,21 @@
 
                 <div class="ml-form-checkboxRow ml-validate-required">
                   <label class="checkbox">
-                    <input type="checkbox" required aria-label="I agree to receive occasional email updates from Jeffs Bay">
+                    <input type="checkbox">
                     <div class="label-description">
                       <p>I agree to receive occasional email updates from Jeffs Bay, including seasonal news, new experiences and availability. I can unsubscribe at any time.</p>
                     </div>
                   </label>
                 </div>
 
-                <div class="ml-form-recaptcha ml-validate-required">
+                <div class="ml-form-recaptcha ml-validate-required" style="float:left">
                   <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"></div>
                 </div>
 
                 <input type="hidden" name="ml-submit" value="1">
 
                 <div class="ml-form-embedSubmit">
-                  <button type="submit" class="primary">Join the Guest Club</button>
+                  <button type="submit" class="primary">Join</button>
                   <button disabled="disabled" style="display:none" type="button" class="loading">
                     <div class="ml-form-embedSubmitLoad"></div>
                     <span class="sr-only">Loading...</span>
@@ -509,39 +529,54 @@
           </div>
         </div>
       </div>
-      <!-- End MailerLite form -->
 
-      <p class="small-print">A few thoughtful updates from Jeffs Bay. Unsubscribe at any time.</p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div>JEFFS BAY · WESTWARD HO! · NORTH DEVON</div>
-    <div class="footer-links">
-      <a href="/">Home</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="https://www.facebook.com/jeffsbay" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.instagram.com/jeffs.bay/" target="_blank" rel="noopener">Instagram</a>
-      <a href="mailto:stay@jeffsbay.com">Email us</a>
     </div>
-    <div>© Jeffs Bay</div>
-  </footer>
+  </section>
+</main>
 
-  <script src="https://www.google.com/recaptcha/api.js"></script>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong style="letter-spacing:.14em;color:#fff">JEFF'S BAY</strong>
+      <div>Westward Ho! · North Devon</div>
+    </div>
 
-  <script>
-    function ml_webform_success_49693947() {
-      var $ = ml_jQuery || jQuery;
-      $('.ml-subscribe-form-49693947 .row-success').show();
-      $('.ml-subscribe-form-49693947 .row-form').hide();
-    }
-  </script>
+    <div class="social-links">
+      <a href="https://wa.me/message/CZRC6M2XGX4YD1" target="_blank" rel="noopener">WhatsApp</a> ·
+      <a href="https://www.facebook.com/jeffsbay" target="_blank" rel="noopener">Facebook</a> ·
+      <a href="https://www.instagram.com/jeffs.bay/" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="mailto:stay@jeffsbay.com">Email us</a> ·
+      <a href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay" target="_blank" rel="noopener">Booking details ↗</a>
+    </div>
+  </div>
+</footer>
 
-  <script src="https://groot.mailerlite.com/js/w/webforms.min.js?v6332a7a4d14b62ac7a934a2e54b967a2" type="text/javascript"></script>
+<script>
+(function(){
+  const header=document.getElementById('site-header');
+  function updateHeader(){
+    header.classList.toggle('scrolled',window.scrollY>35);
+  }
+  updateHeader();
+  window.addEventListener('scroll',updateHeader,{passive:true});
+})();
+</script>
 
-  <script>
-    fetch("https://assets.mailerlite.com/jsonp/2856810/forms/206327785144190374/takel");
-  </script>
+<script src="https://www.google.com/recaptcha/api.js"></script>
+
+<script>
+function ml_webform_success_49693947() {
+  var $ = ml_jQuery || jQuery;
+  $('.ml-subscribe-form-49693947 .row-success').show();
+  $('.ml-subscribe-form-49693947 .row-form').hide();
+}
+</script>
+
+<script src="https://groot.mailerlite.com/js/w/webforms.min.js?v6332a7a4d14b62ac7a934a2e54b967a2" type="text/javascript"></script>
+
+<script>
+fetch("https://assets.mailerlite.com/jsonp/2856810/forms/206327785144190374/takel");
+</script>
 
 </body>
 </html>
