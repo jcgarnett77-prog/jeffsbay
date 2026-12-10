@@ -1,4 +1,5 @@
 <footer class="footer">
+  {% unless page.hide_guest_club_cta %}
   <div class="wrap">
     <div class="footer-guest-club">
       <div class="footer-guest-copy">
@@ -8,6 +9,7 @@
       <a class="footer-guest-link" href="/join.html">Find out more <span aria-hidden="true">→</span></a>
     </div>
   </div>
+  {% endunless %}
   <div class="wrap footer-inner">
     <div>
       <strong class="footer-brand">JEFF'S BAY</strong>
