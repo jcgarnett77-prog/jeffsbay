@@ -15,7 +15,7 @@
 }
 .site-header .brand img{display:block;width:100%;height:auto;object-fit:contain}
 .site-header .navlinks{
-  display:flex;align-items:center;gap:34px;font-size:15px;letter-spacing:.045em;white-space:nowrap;
+  display:flex;align-items:center;gap:34px;margin-left:auto;font-size:15px;letter-spacing:.045em;white-space:nowrap;
 }
 .site-header .navlinks a{
   position:relative;display:inline-block;color:#fff;text-decoration:none;
@@ -23,7 +23,7 @@
 }
 .site-header .navlinks a:hover{opacity:.75}
 .site-header .nav-cta{
-  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:28px;
   padding:13px 19px;border-radius:3px;background:var(--teal,#408d93);
   color:#fff;font-size:13px;font-weight:700;letter-spacing:.025em;
   text-decoration:none;white-space:nowrap;transition:background .25s ease,transform .25s ease;
