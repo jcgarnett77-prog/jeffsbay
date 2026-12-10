@@ -11,11 +11,11 @@
 }
 .site-header .brand{
   display:block;width:190px;flex:0 0 190px;text-decoration:none;
-  transition:width .35s ease,flex-basis .35s ease;
+  transition:width .4s cubic-bezier(.22,.61,.36,1),flex-basis .4s cubic-bezier(.22,.61,.36,1);
 }
 .site-header .brand img{display:block;width:100%;height:auto;object-fit:contain}
 .site-header .navlinks{
-  display:flex;align-items:center;gap:30px;font-size:15px;letter-spacing:.045em;white-space:nowrap;
+  display:flex;align-items:center;gap:34px;font-size:15px;letter-spacing:.045em;white-space:nowrap;
 }
 .site-header .navlinks a{
   position:relative;display:inline-block;color:#fff;text-decoration:none;
@@ -45,19 +45,28 @@
 @media(min-width:761px) and (max-width:1000px){
   .site-header .brand{width:165px;flex-basis:165px}
   .site-header.scrolled .brand{width:135px;flex-basis:135px}
-  .site-header .navlinks{gap:19px;font-size:13px}
+  .site-header .navlinks{gap:25px;font-size:14px}
 }
 @media(max-width:760px){
-  .site-header .nav{min-height:82px;padding:0;gap:8px;flex-wrap:nowrap}
+  .site-header .wrap{width:min(100% - 34px,600px);margin:auto}
+  .site-header .nav{min-height:82px;padding:0;gap:12px;flex-wrap:nowrap}
   .site-header.scrolled .nav{min-height:70px}
-  .site-header .brand{width:92px;flex:0 0 92px;margin:0}
-  .site-header.scrolled .brand{width:84px;flex-basis:84px}
-  .site-header .navlinks{width:auto;justify-content:flex-end;gap:8px;font-size:10px;letter-spacing:-.02em;white-space:nowrap}
-  .site-header .navlinks a{font-size:10px}
+  .site-header .brand{width:112px;flex:0 0 112px;margin:0}
+  .site-header.scrolled .brand{width:100px;flex-basis:100px}
+  .site-header .navlinks{width:auto;justify-content:flex-end;gap:12px;font-size:12px;letter-spacing:0;white-space:nowrap}
+  .site-header .navlinks a{font-size:12px}
   .site-header .nav-desktop{display:none}
   .site-header .nav-mobile{display:inline}
   .site-header .navlinks a.active:after{bottom:-7px}
   .footer-inner{display:block}
   .footer-inner>*{margin-bottom:10px}
   .site-header,.site-header .nav,.site-header .brand,.site-header .navlinks a{transition:none}
+}
+@media(max-width:380px){
+  .site-header .wrap{width:calc(100% - 26px)}
+  .site-header .brand{width:98px;flex-basis:98px}
+  .site-header.scrolled .brand{width:90px;flex-basis:90px}
+  .site-header .nav{gap:8px}
+  .site-header .navlinks{gap:6px}
+  .site-header .navlinks a{font-size:10px;letter-spacing:-.02em}
 }
