@@ -31,31 +31,23 @@ stylesheet: "/assets/css/join.css"
           <div class="ml-form-embedWrapper embedForm">
 
             <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
-
-              <div class="ml-form-embedContent">
-                <h4>Guest Club</h4>
-                <p>Join the Jeffs Bay mailing list for occasional updates, seasonal inspiration, new experiences and availability.</p>
-                <p><em>No clutter. Just the occasional note from North Devon.</em></p>
-              </div>
+              <div class="ml-form-embedContent" style="margin-bottom:0"></div>
 
               <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2856810/forms/206327785144190374/subscribe" data-code="" method="post" target="_blank">
-
                 <div class="ml-form-formContent">
-
                   <div class="ml-form-fieldRow">
                     <div class="ml-field-group ml-field-name ml-validate-required">
                       <label>First name</label>
-                      <input aria-label="name" aria-required="true" type="text" class="form-control" name="fields[name]" placeholder="Your first name" autocomplete="given-name">
+                      <input aria-label="name" aria-required="true" type="text" class="form-control" name="fields[name]" autocomplete="given-name">
                     </div>
                   </div>
 
                   <div class="ml-form-fieldRow ml-last-item">
                     <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
-                      <label>Email address</label>
-                      <input aria-label="email" aria-required="true" type="email" class="form-control" name="fields[email]" placeholder="Your email address" autocomplete="email">
+                      <label>Email</label>
+                      <input aria-label="email" aria-required="true" type="email" class="form-control" name="fields[email]" autocomplete="email">
                     </div>
                   </div>
-
                 </div>
 
                 <div class="ml-form-embedPermissions">
@@ -73,15 +65,10 @@ stylesheet: "/assets/css/join.css"
                   </label>
                 </div>
 
-                <div class="ml-form-recaptcha ml-validate-required" style="float:left">
-                  <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"></div>
-                </div>
-
                 <input type="hidden" name="ml-submit" value="1">
 
                 <div class="ml-form-embedSubmit">
-                  <button type="submit" class="primary">Join the Guest Club</button>
-
+                  <button type="submit" class="primary">Join</button>
                   <button disabled="disabled" style="display:none" type="button" class="loading">
                     <div class="ml-form-embedSubmitLoad"></div>
                     <span class="sr-only">Loading...</span>
@@ -89,17 +76,20 @@ stylesheet: "/assets/css/join.css"
                 </div>
 
                 <input type="hidden" name="anticsrf" value="true">
-
               </form>
             </div>
 
             <div class="ml-form-successBody row-success" style="display:none">
               <div class="ml-form-successContent">
-                <h4>Thank you!</h4>
-                <p>You have successfully joined our subscriber list.</p>
+                <h4>Welcome to the Guest Club</h4>
+                <p><br></p>
+                <p>You're on the list!</p>
+                <p>We'll send you the occasional note from Jeffs Bay, with a little coastal inspiration, seasonal updates and first news of what's happening in North Devon.</p>
+                <p>In the meantime, we hope to welcome you back to the coast soon.</p>
+                <p><strong>The Jeffs Bay team</strong></p>
+                <p><br></p>
               </div>
             </div>
-
           </div>
         </div>
       </div>
@@ -124,7 +114,6 @@ stylesheet: "/assets/css/join.css"
 })();
 </script>
 
-<script src="https://www.google.com/recaptcha/api.js"></script>
 
 <script>
 function ml_webform_success_49693947() {
