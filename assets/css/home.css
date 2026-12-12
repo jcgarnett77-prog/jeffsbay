@@ -723,6 +723,44 @@ section{padding:88px 0}
 
   .amenity-list{gap:0 12px}
 
+  /* Reviews become a horizontal swipe carousel on mobile */
+  .reviews-grid{
+    display:grid;
+    grid-template-columns:none;
+    grid-auto-flow:column;
+    grid-auto-columns:minmax(86%,1fr);
+    gap:12px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:0 0 12px;
+    margin-right:-17px;
+    padding-right:17px;
+    scroll-snap-type:x mandatory;
+    scroll-padding-left:0;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+  }
+
+  .review-card{
+    min-width:0;
+    padding:25px 23px 22px;
+    scroll-snap-align:start;
+  }
+
+  .review-card blockquote{
+    font-size:16px;
+  }
+
+  .reviews-grid::-webkit-scrollbar{
+    height:4px;
+  }
+
+  .reviews-grid::-webkit-scrollbar-thumb{
+    background:var(--sand);
+    border-radius:4px;
+  }
+
   .location-layout{
     grid-template-columns:1fr;
     gap:27px;
