@@ -460,6 +460,63 @@ section{padding:88px 0}
 
 .location-copy p{color:#59686a}
 
+/* GUEST REVIEWS */
+
+.reviews{
+  background:var(--ivory);
+}
+
+.reviews .section-head{
+  margin-bottom:38px;
+}
+
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  align-items:stretch;
+}
+
+.review-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:30px 27px 26px;
+  display:flex;
+  flex-direction:column;
+  min-height:100%;
+}
+
+.review-stars{
+  color:#f2b323;
+  font-size:21px;
+  letter-spacing:3px;
+  line-height:1;
+  margin-bottom:20px;
+}
+
+.review-card blockquote{
+  margin:0 0 25px;
+  color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.65;
+  flex:1;
+}
+
+.review-author{
+  color:var(--teal-deep);
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:3px;
+}
+
+.review-meta{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+  letter-spacing:.035em;
+}
+
 /* CTA */
 
 .cta{
