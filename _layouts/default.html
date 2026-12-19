@@ -44,7 +44,7 @@
     }
   })();
   </script>
-  <link rel="stylesheet" href="{{ page.stylesheet }}">
+  <link rel="stylesheet" href="{{ page.stylesheet }}{% if page.guest_guide %}?v={{ site.time | date: '%s' }}{% endif %}">
   <link rel="stylesheet" href="/assets/css/shared.css">
   <style>
     .footer-brand { letter-spacing: .14em; color: #fff; }

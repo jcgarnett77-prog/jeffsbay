@@ -15,7 +15,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 .guide-skip:focus{transform:none}
 
 /* A compact, always-visible guest guide header. */
-.guide-header{position:sticky;top:0;z-index:80;background:var(--ivory);border-bottom:1px solid var(--line);box-shadow:0 2px 8px #26343805}
+.guide-header{position:sticky;top:0;z-index:80;background:#fff;border-bottom:1px solid var(--line)}
 .guide-top{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,540px) minmax(190px,1fr);align-items:center;gap:22px;min-height:76px;padding-block:6px}
 .guide-brand{display:flex;align-items:center;text-decoration:none;color:var(--ink);min-width:0;justify-self:start}
 .guide-brand img{width:98px;height:auto;max-height:64px;object-fit:contain}
@@ -25,10 +25,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 .guide-stage-nav a[aria-current="page"]{background:var(--teal-deep);color:white;border-color:var(--teal-deep)}
 .guide-stage-nav a:focus-visible{outline-offset:2px}
 .guide-header-actions{display:flex;align-items:center;justify-content:flex-end;min-width:0;width:100%}
-.guide-search-trigger{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;width:min(100%,230px);min-width:0;min-height:44px;padding:10px 13px;background:var(--paper);color:var(--ink);border:1px solid #c9d5d1;border-radius:7px;font:600 14px/1.2 Arial,Helvetica,sans-serif;cursor:pointer;text-align:left;white-space:nowrap;transition:border-color .15s,background .15s}
+.guide-search-trigger{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;width:min(100%,230px);min-width:0;min-height:44px;padding:10px 13px;background:#fff;color:var(--ink);border:1px solid #d4d7d6;border-radius:7px;font:600 14px/1.2 Arial,Helvetica,sans-serif;cursor:pointer;text-align:left;white-space:nowrap;transition:border-color .15s,background .15s}
 .guide-search-trigger[hidden]{display:none}
-.guide-search-trigger:hover{border-color:var(--teal-deep);background:#f0f5f2;color:var(--teal-deep)}
-.guide-search-trigger svg{color:var(--teal-deep)}
+.guide-search-trigger:hover{border-color:#a5adab;background:#fff;color:var(--ink)}
+.guide-search-trigger svg{color:var(--ink)}
 .guide-search-trigger:focus-visible,.guide-search-close:focus-visible{outline:3px solid var(--teal-deep);outline-offset:2px}
 .guide-search-trigger svg,.guide-search-close svg,.guide-search-field svg{display:block;width:21px;height:21px;flex:0 0 21px}
 
@@ -111,7 +111,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 @media(max-width:1100px){
   .guide-top{gap:15px}.guide-stage-nav a{font-size:13px;padding-inline:8px}
 }
-@media(max-width:950px){
+@media(max-width:950px), (hover:none) and (pointer:coarse) and (max-width:1200px){
   html{scroll-padding-top:133px}
   .wrap,.guide-content,.guide-page-intro .wrap{width:calc(100% - 48px)}
   .guide-top{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:6px;min-height:0;padding:5px 0 9px}
@@ -204,7 +204,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 .guide-search-heading h2{font:400 28px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.025em;margin:0;color:var(--ink)}
 .guide-search-close{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border:0;border-radius:50%;background:var(--soft);color:var(--teal-dark);cursor:pointer}
 .guide-search-close:hover{background:#dbe9e5}
-.guide-search-field{display:flex;align-items:center;gap:10px;min-height:52px;border:1px solid #b5c5bf;background:white;border-radius:8px;padding:0 13px;color:var(--teal-deep)}
+.guide-search-field{display:flex;align-items:center;gap:10px;min-height:52px;border:1px solid #d4d7d6;background:white;border-radius:8px;padding:0 13px;color:var(--teal-deep)}
 .guide-search-field:focus-within{outline:2px solid var(--teal-deep);outline-offset:1px}
 .guide-search-field input{border:0;outline:0;color:var(--ink);background:transparent;font:16px/1.4 Arial,Helvetica,sans-serif;width:100%;min-width:0;height:50px;padding:0}
 .guide-search-field input::placeholder{color:var(--muted);opacity:1}
@@ -227,19 +227,19 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 }
 
 /* On compact screens, leave only the stage pills in view while the guest scrolls. */
-@media(max-width:950px){
-  .guide-header{transition:top .2s ease}
-  .guide-header.guide-scroll-compact{top:calc(0px - var(--guide-scroll-offset,0px))}
+@media(max-width:950px), (hover:none) and (pointer:coarse) and (max-width:1200px){
+  .guide-header{transition:transform .18s ease}
+  .guide-header.guide-scroll-compact{transform:translate3d(0,calc(0px - var(--guide-scroll-offset,0px)),0)}
 }
-@media(max-width:950px) and (prefers-reduced-motion:reduce){
+@media(max-width:950px) and (prefers-reduced-motion:reduce), (hover:none) and (pointer:coarse) and (max-width:1200px) and (prefers-reduced-motion:reduce){
   .guide-header{transition:none}
 }
 
 /* Match the compact header: hide the floating contact action during active scrolling. */
-@media(max-width:950px){
+@media(max-width:950px), (hover:none) and (pointer:coarse) and (max-width:1200px){
   .guide-contact-trigger{transition:background .15s,box-shadow .15s,opacity .2s ease,transform .2s ease,visibility 0s}
-  .guide-scroll-active .guide-contact-trigger:not(:focus-visible){opacity:0;transform:translateY(14px);visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+  .guide-scroll-active .guide-contact-trigger{opacity:0;transform:translateY(14px);visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
 }
-@media(max-width:950px) and (prefers-reduced-motion:reduce){
-  .guide-contact-trigger,.guide-scroll-active .guide-contact-trigger:not(:focus-visible){transition:none}
+@media(max-width:950px) and (prefers-reduced-motion:reduce), (hover:none) and (pointer:coarse) and (max-width:1200px) and (prefers-reduced-motion:reduce){
+  .guide-contact-trigger,.guide-scroll-active .guide-contact-trigger{transition:none}
 }
