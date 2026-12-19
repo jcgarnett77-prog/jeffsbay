@@ -1,18 +1,26 @@
 <a class="guide-skip" href="#guide-main">Skip to content</a>
 <header class="guide-header">
   <div class="wrap guide-top">
-    <a href="/guide/" class="guide-logo" aria-label="Jeffs Bay Guest Guide home"><img src="/jeffs-bay-logo.jpg" alt="Jeffs Bay · Coastal Retreat · Westward Ho!"></a>
-    <span class="guide-header-title">Guest Guide</span>
-    <a class="guide-return" href="/">Main website <span aria-hidden="true">↗</span></a>
-  </div>
-  <nav class="guide-navigation" aria-label="Guest guide navigation">
-    <div class="wrap guide-nav-inner">
-      <a href="/guide/" {% if page.guide_section == 'overview' %}aria-current="page"{% endif %}>Overview</a>
-      <a href="/guide/arrival/" {% if page.guide_section == 'arrival' %}aria-current="page"{% endif %}>Arrival</a>
-      <a href="/guide/packing/" {% if page.guide_section == 'packing' %}aria-current="page"{% endif %}>What to pack</a>
-      <a href="/guide/house/" {% if page.guide_section == 'house' %}aria-current="page"{% elsif page.guide_section == 'rules' %}aria-current="location"{% endif %}>The house</a>
-      <a href="/guide/explore/" {% if page.guide_section == 'explore' %}aria-current="page"{% endif %}>Explore</a>
-      <a href="/guide/departure/" {% if page.guide_section == 'departure' %}aria-current="page"{% endif %}>Departure</a>
+    <a class="guide-brand" href="/guide/" aria-label="Jeffs Bay Guest Guide home">
+      <img src="/jeffs-bay-logo.jpg" alt="Jeffs Bay">
+      <span>Guest Guide</span>
+    </a>
+    <nav class="guide-stage-nav" id="guide-stage-nav" aria-label="Guest guide">
+      <a href="/guide/arrival/" {% if page.guide_section == 'arrival' %}aria-current="page"{% endif %}>Before you arrive</a>
+      <a href="/guide/house/" {% if page.guide_section == 'house' %}aria-current="page"{% endif %}>During your stay</a>
+      <a href="/guide/departure/" {% if page.guide_section == 'departure' %}aria-current="page"{% endif %}>Before you leave</a>
+    </nav>
+    <div class="guide-header-actions">
+      <a class="guide-website" href="/"><span class="guide-website-desktop">Main website</span><span class="guide-website-mobile">Main site</span> <span aria-hidden="true">↗</span></a>
+      <details class="guide-menu">
+        <summary aria-label="Open guest guide menu">Menu <span class="guide-menu-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="Guest guide mobile">
+          <a href="/guide/" {% if page.guide_section == 'overview' %}aria-current="page"{% endif %}>Guest guide home</a>
+          <a href="/guide/arrival/" {% if page.guide_section == 'arrival' %}aria-current="page"{% endif %}>Before you arrive</a>
+      <a href="/guide/house/" {% if page.guide_section == 'house' %}aria-current="page"{% endif %}>During your stay</a>
+      <a href="/guide/departure/" {% if page.guide_section == 'departure' %}aria-current="page"{% endif %}>Before you leave</a>
+        </nav>
+      </details>
     </div>
-  </nav>
+  </div>
 </header>

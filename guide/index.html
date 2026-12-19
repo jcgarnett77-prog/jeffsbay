@@ -1,25 +1,29 @@
 ---
 layout: default
-title: "Your stay | Jeffs Bay Guest Guide"
-description: "Your digital guest guide to arriving, relaxing and making the most of a stay at Jeffs Bay."
-theme_color: "#234f53"
+title: "Your Guest Guide | Jeffs Bay Guest Guide"
+description: "Everything you need to prepare for, enjoy and make the most of a stay at Jeffs Bay."
+theme_color: "#f8f7f2"
 stylesheet: "/assets/css/guide.css"
-og_image: "/lounge.jpg"
+og_image: "/lounge-view.jpg"
 guest_guide: true
 guide_section: overview
-hide_guest_club_cta: true
 ---
 <main class="guide-main" id="guide-main">
-<section class="guide-hero"><div class="guide-hero-copy"><div class="guide-kicker">Welcome to Jeffs Bay</div><h1>Your stay starts here.</h1><p>A warm welcome from James. Whether you're preparing for your holiday or already enjoying the sea views, everything you need to feel at home is here.</p><a class="guide-button sand" href="/guide/arrival/">Plan your arrival <span aria-hidden="true">→</span></a></div><div class="guide-hero-media"><img src="/lounge.jpg" alt="The light-filled lounge at Jeffs Bay overlooking the coast" fetchpriority="high"></div></section><section class="guide-section "><div class="wrap"><div class="guide-section-head"><h2>The essentials</h2><p>Find what you need quickly, at home or on the go.</p></div><div class="guide-quick"><a href="/guide/arrival/">Directions &amp; arrival <span aria-hidden="true">→</span></a><a href="/guide/house/#wifi">Wi-Fi &amp; house help <span aria-hidden="true">→</span></a><a href="/guide/departure/">Checkout checklist <span aria-hidden="true">→</span></a></div></div></section><section class="guide-section white"><div class="wrap"><div class="guide-section-head"><h2>Make the most of your stay</h2></div><div class="guide-grid"><article class="guide-card"><img src="/rear-house.jpg" alt="Jeffs Bay exterior and garden" loading="lazy"><div class="guide-card-copy"><h3>Arriving at Jeffs Bay</h3><p>Directions, parking, check-in and what to know before you set off.</p><a href="/guide/arrival/">Arrival information <span aria-hidden="true">→</span></a></div></article><article class="guide-card"><img src="/bedroom1.jpg" alt="A prepared bedroom at Jeffs Bay" loading="lazy"><div class="guide-card-copy"><h3>What to pack</h3><p>From bedding and towels to kitchen essentials, games and equipment for little ones.</p><a href="/guide/packing/">View the inventory <span aria-hidden="true">→</span></a></div></article><article class="guide-card"><img src="/kitchen.jpg" alt="The kitchen at Jeffs Bay" loading="lazy"><div class="guide-card-copy"><h3>Make yourself at home</h3><p>Connect to Wi-Fi, make a coffee, use the heating and find practical house instructions.</p><a href="/guide/house/">House guide <span aria-hidden="true">→</span></a></div></article><article class="guide-card"><img src="/beach-walk.jpg" alt="Westward Ho! beach and coastal walk" loading="lazy"><div class="guide-card-copy"><h3>Explore North Devon</h3><p>Local favourites, beaches, dog-friendly days out and getting around.</p><a href="/guide/explore/">Discover the area <span aria-hidden="true">→</span></a></div></article><article class="guide-card"><img src="/rear-balcony.jpg" alt="Outdoor space and balcony at Jeffs Bay" loading="lazy"><div class="guide-card-copy"><h3>A relaxed stay</h3><p>A few helpful house guidelines to keep Jeffs Bay comfortable for everyone.</p><a href="/guide/house-rules/">House guidelines <span aria-hidden="true">→</span></a></div></article><article class="guide-card"><img src="/lounge-view.jpg" alt="View from the Jeffs Bay lounge" loading="lazy"><div class="guide-card-copy"><h3>Until next time</h3><p>Checkout, leaving a review and keeping in touch when you return home.</p><a href="/guide/departure/">Departure information <span aria-hidden="true">→</span></a></div></article></div></div></section><section class="guide-section tint"><div class="wrap"><div class="guide-section-head"><h2>Stay a little closer to the coast</h2><p>Join the Jeffs Bay Guest Club for occasional coastal inspiration, updates from the house and a first look at what's new.</p></div><div class="guide-links"><a class="guide-button" href="/join.html">Join the Guest Club <span aria-hidden="true">→</span></a><a href="https://www.instagram.com/jeffs.bay/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/jeffsbay" target="_blank" rel="noopener">Facebook</a></div></div></section><section class="guide-section "><div class="wrap"><div class="guide-contact"><div><h2>Need a hand?</h2><p>If anything isn't quite right, or you need help planning your stay, just get in touch with James.</p></div><div class="guide-links"><a class="guide-button sand" href="https://wa.me/message/CZRC6M2XGX4YD1" target="_blank" rel="noopener">Message on WhatsApp <span aria-hidden="true">↗</span></a><a href="mailto:stay@jeffsbay.com">Email us</a></div></div></div></section>
+<section class="guide-home-hero"><img src="/lounge-view.jpg" alt="A view from the Jeffs Bay living room towards the coast" fetchpriority="high"><div class="wrap"><div class="guide-home-copy"><div class="guide-hero-line" aria-hidden="true"></div><h1>Welcome to Jeffs Bay.</h1><p>Everything you need for a relaxed stay, from your first arrival to your last morning by the sea.</p></div></div></section>
+<section class="guide-journey" aria-label="Your stay"><div class="wrap guide-stage-grid">
+<a class="guide-stage-card" href="/guide/arrival/"><img src="/location.jpg" alt="Aerial view of the Westward Ho! coastline and Jeffs Bay" loading="lazy"><div class="guide-stage-body"><h2>Before you arrive</h2><p>Getting here, check-in, what to bring and what's provided.</p><span class="guide-stage-arrow" aria-hidden="true">→</span></div></a>
+<a class="guide-stage-card" href="/guide/house/"><img src="/kitchen.jpg" alt="Jeffs Bay kitchen" loading="lazy"><div class="guide-stage-body"><h2>During your stay</h2><p>The house, useful information and local inspiration.</p><span class="guide-stage-arrow" aria-hidden="true">→</span></div></a>
+<a class="guide-stage-card" href="/guide/departure/"><img src="/beach-walk.jpg" alt="The beach at Westward Ho!" loading="lazy"><div class="guide-stage-body"><h2>Before you leave</h2><p>Checkout, your feedback and a fond farewell.</p><span class="guide-stage-arrow" aria-hidden="true">→</span></div></a>
+</div></section>
 </main>
 <script>
 (function(){
-  function reveal(){
-    if(!location.hash)return;
-    var target;
-    try{target=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){return;}
-    if(target && target.tagName==='DETAILS'){target.open=true;target.scrollIntoView({block:'start'});}
-  }
-  window.addEventListener('hashchange',reveal);window.addEventListener('DOMContentLoaded',reveal);
+ function reveal(){
+  if(!location.hash)return;
+  var target;
+  try{target=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){return;}
+  if(target && target.tagName==='DETAILS'){target.open=true;target.scrollIntoView({block:'start'});}
+ }
+ window.addEventListener('hashchange',reveal);window.addEventListener('DOMContentLoaded',reveal);
 })();
 </script>
