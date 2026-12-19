@@ -5,22 +5,11 @@
       <img src="/jeffs-bay-logo.jpg" alt="Jeffs Bay">
       <span>Guest Guide</span>
     </a>
-    <nav class="guide-stage-nav" id="guide-stage-nav" aria-label="Guest guide">
-      <a href="/guide/arrival/" {% if page.guide_section == 'arrival' %}aria-current="page"{% endif %}>Before you arrive</a>
+    <nav class="guide-stage-nav" aria-label="Guest guide stages">
+      <a href="/guide/" {% if page.guide_section == 'arrival' %}aria-current="page"{% endif %}>Before arrival</a>
       <a href="/guide/house/" {% if page.guide_section == 'house' %}aria-current="page"{% endif %}>During your stay</a>
-      <a href="/guide/departure/" {% if page.guide_section == 'departure' %}aria-current="page"{% endif %}>Before you leave</a>
+      <a href="/guide/departure/" {% if page.guide_section == 'departure' %}aria-current="page"{% endif %}>Before departure</a>
     </nav>
-    <div class="guide-header-actions">
-      <a class="guide-website" href="/" target="_blank" rel="noopener" aria-label="Main website (opens in a new tab)"><span class="guide-website-desktop">Main website</span><span class="guide-website-mobile">Main site</span> <span aria-hidden="true">↗</span></a>
-      <details class="guide-menu">
-        <summary aria-label="Guest guide menu"><span class="guide-menu-icon" aria-hidden="true"></span></summary>
-        <nav aria-label="Guest guide mobile">
-          <a href="/guide/" {% if page.guide_section == 'overview' %}aria-current="page"{% endif %}>Guest guide home</a>
-          <a href="/guide/arrival/" {% if page.guide_section == 'arrival' %}aria-current="page"{% endif %}>Before you arrive</a>
-      <a href="/guide/house/" {% if page.guide_section == 'house' %}aria-current="page"{% endif %}>During your stay</a>
-      <a href="/guide/departure/" {% if page.guide_section == 'departure' %}aria-current="page"{% endif %}>Before you leave</a>
-        </nav>
-      </details>
-    </div>
+    <a class="guide-website" href="/" target="_blank" rel="noopener" aria-label="Main website (opens in a new tab)"><span class="guide-website-desktop">Main website</span><span class="guide-website-mobile">Main site</span> <span aria-hidden="true">↗</span></a>
   </div>
 </header>
