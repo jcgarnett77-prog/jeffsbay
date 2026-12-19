@@ -185,3 +185,12 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 }
 @media(max-width:365px){.guide-brand span{display:none}.guide-top{gap:12px}.guide-header-actions{gap:16px}.guide-stage-card{grid-template-columns:85px minmax(0,1fr)}.guide-stage-body h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.guide-stage-card{transition:none}}
+
+/* Share action in the pre-arrival checklist. */
+.guide-share-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.guide-share-button{font-family:inherit;cursor:pointer}
+.guide-share-button:focus-visible,.guide-share-url:focus-visible{outline:3px solid var(--teal-deep);outline-offset:3px}
+.guide-share-status{font-size:14px;color:var(--teal-deep);font-weight:600}
+.guide-share-button[hidden]{display:none}
+.guide-share-url{width:100%;max-width:350px;min-width:0;border:1px solid var(--line);border-radius:3px;padding:10px 12px;background:var(--paper);font:inherit;color:var(--ink)}
+.guide-share-url[hidden]{display:none}
