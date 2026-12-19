@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="{{ page.theme_color | default: '#408d93' }}">
   <meta name="description" content="{{ page.description }}">
+  {% if page.guest_guide %}<meta name="robots" content="noindex, follow">{% endif %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jeffs Bay">
   <meta property="og:locale" content="en_GB">
@@ -50,7 +51,11 @@
   </style>
 </head>
 <body>
+  {% if page.guest_guide %}
+  {% include guide-header.html %}
+  {% else %}
   {% include header.html %}
+  {% endif %}
   {{ content }}
   {% include footer.html %}
 </body>
