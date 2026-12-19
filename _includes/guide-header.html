@@ -3,13 +3,31 @@
   <div class="wrap guide-top">
     <a class="guide-brand" href="/guide/" aria-label="Jeffs Bay Guest Guide home">
       <img src="/jeffs-bay-logo.jpg" alt="Jeffs Bay">
-      <span>Guest Guide</span>
+      <span>Guest guide</span>
     </a>
     <nav class="guide-stage-nav" aria-label="Guest guide stages">
       <a href="/guide/" {% if page.guide_section == 'arrival' %}aria-current="page"{% endif %}>Before arrival</a>
       <a href="/guide/house/" {% if page.guide_section == 'house' %}aria-current="page"{% endif %}>During your stay</a>
       <a href="/guide/departure/" {% if page.guide_section == 'departure' %}aria-current="page"{% endif %}>Before departure</a>
     </nav>
-    <a class="guide-website" href="/" target="_blank" rel="noopener" aria-label="Main website (opens in a new tab)"><span class="guide-website-desktop">Main website</span><span class="guide-website-mobile">Main site</span> <span aria-hidden="true">↗</span></a>
+    <div class="guide-header-actions">
+      <button class="guide-search-trigger" id="guide-search-trigger" type="button" aria-label="Search guest guide" aria-haspopup="dialog" aria-controls="guide-search-dialog" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 4.7 4.7"/></svg><span>Search</span></button>
+      <a class="guide-website" href="/" target="_blank" rel="noopener" aria-label="Main website (opens in a new tab)"><span class="guide-website-desktop">Main website</span><span class="guide-website-mobile">Main site</span> <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </header>
+<dialog class="guide-search-dialog" id="guide-search-dialog" aria-labelledby="guide-search-heading">
+  <div class="guide-search-panel">
+    <div class="guide-search-heading">
+      <h2 id="guide-search-heading">Search the guide</h2>
+      <button type="button" class="guide-search-close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <label class="guide-search-field" for="guide-search-input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 4.7 4.7"/></svg>
+      <input type="search" id="guide-search-input" placeholder="e.g. Wi-Fi, heating, parking" aria-label="Search all guide sections" autocomplete="off" enterkeyhint="search" autofocus>
+    </label>
+    <p class="guide-search-status" id="guide-search-status" role="status" aria-live="polite">Find information across all three stages.</p>
+    <ul class="guide-search-results" id="guide-search-results" aria-label="Search results" hidden></ul>
+  </div>
+</dialog>
+<script src="/assets/js/guide-search.js" defer></script>
