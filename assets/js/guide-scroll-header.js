@@ -13,6 +13,7 @@
     window.clearTimeout(timer);
     timer = 0;
     header.classList.remove("guide-scroll-compact");
+    document.documentElement.classList.remove("guide-scroll-active");
   }
 
   function measure() {
@@ -44,6 +45,7 @@
       return;
     }
     header.classList.add("guide-scroll-compact");
+    document.documentElement.classList.add("guide-scroll-active");
     window.clearTimeout(timer);
     timer = window.setTimeout(show, 480);
   }

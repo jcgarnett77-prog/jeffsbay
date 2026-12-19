@@ -238,3 +238,12 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 @media(max-width:950px) and (prefers-reduced-motion:reduce){
   .guide-header{transition:none}
 }
+
+/* Match the compact header: hide the floating contact action during active scrolling. */
+@media(max-width:950px){
+  .guide-contact-trigger{transition:background .15s,box-shadow .15s,opacity .2s ease,transform .2s ease,visibility 0s}
+  .guide-scroll-active .guide-contact-trigger:not(:focus-visible){opacity:0;transform:translateY(14px);visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+}
+@media(max-width:950px) and (prefers-reduced-motion:reduce){
+  .guide-contact-trigger,.guide-scroll-active .guide-contact-trigger:not(:focus-visible){transition:none}
+}
