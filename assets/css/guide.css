@@ -229,3 +229,12 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
   .guide-search-panel{padding:16px}
   .guide-search-heading h2{font-size:25px}
 }
+
+/* On compact screens, leave only the stage pills in view while the guest scrolls. */
+@media(max-width:950px){
+  .guide-header{transition:top .2s ease}
+  .guide-header.guide-scroll-compact{top:calc(0px - var(--guide-scroll-offset,0px))}
+}
+@media(max-width:950px) and (prefers-reduced-motion:reduce){
+  .guide-header{transition:none}
+}
