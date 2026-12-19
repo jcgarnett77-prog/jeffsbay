@@ -17,3 +17,51 @@
     <div class="guest-footer-bottom"><span>JEFF'S BAY <span aria-hidden="true">·</span> Westward Ho! <span aria-hidden="true">·</span> North Devon</span><a href="/privacy.html">Privacy policy</a></div>
   </div>
 </footer>
+<!-- Guest-guide-only persistent contact action. -->
+<a class="guide-contact-trigger" id="guide-contact-trigger" href="https://wa.me/message/CZRC6M2XGX4YD1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.5-.7L4 20.5l1.3-4.4A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke-width="2.7"/></svg><span>Contact James</span></a>
+<dialog class="guide-contact-dialog" id="guide-contact-dialog" aria-labelledby="guide-contact-title">
+  <div class="guide-contact-panel">
+    <div class="guide-contact-heading">
+      <h2 id="guide-contact-title">Contact James</h2>
+      <button type="button" class="guide-contact-close" aria-label="Close contact options" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="guide-contact-intro">Need a hand with something at Jeffs Bay? I'm happy to help.</p>
+    <div class="guide-contact-actions">
+      <a class="guide-contact-action guide-contact-primary" href="https://wa.me/message/CZRC6M2XGX4YD1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.5-.7L4 20.5l1.3-4.4A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke-width="2.7"/></svg><span>Message on WhatsApp</span><span class="guide-contact-arrow" aria-hidden="true">↗</span></a>
+
+
+    </div>
+    <p class="guide-contact-note">For booking or access instruction queries, please contact <a href="https://www.holidaycottages.co.uk/" target="_blank" rel="noopener">Holidaycottages.co.uk</a>.</p>
+  </div>
+</dialog>
+<script>
+(function () {
+  var trigger = document.getElementById('guide-contact-trigger');
+  var dialog = document.getElementById('guide-contact-dialog');
+  if (!trigger || !dialog || typeof dialog.showModal !== 'function') return;
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', dialog.id);
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.addEventListener('click', function (event) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (!dialog.open) {
+      dialog.showModal();
+      trigger.setAttribute('aria-expanded', 'true');
+      document.documentElement.classList.add('guide-contact-open');
+    }
+  });
+  dialog.querySelector('.guide-contact-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', function () {
+    trigger.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('guide-contact-open');
+    trigger.focus({preventScroll:true});
+  });
+  dialog.querySelectorAll('.guide-contact-action').forEach(function (link) {
+    link.addEventListener('click', function () { dialog.close(); });
+  });
+}());
+</script>
