@@ -120,18 +120,16 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 .guide-review-links{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 .guide-review-links a{font-size:14px;font-weight:600}
 
-/* Guide-only footer. Contact, guest club and social channels without duplicate navigation. */
+/* Guide-only footer. Guest club and social links; contact lives in the floating panel. */
 .guest-footer{background:var(--teal-dark);color:#e1ece9;padding:40px 0 22px}
-.guest-footer-main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(35px,6vw,90px);padding-bottom:31px}
+.guest-footer-main{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,5vw,70px);padding-bottom:26px}
+.guest-footer-actions{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .guest-footer h2{font:400 25px/1.25 Georgia,"Times New Roman",serif;color:white;letter-spacing:-.02em;margin:0 0 9px}
-.guest-footer p{font:15px/1.6 Arial,Helvetica,sans-serif;margin:0 0 16px;max-width:450px}
+.guest-footer p{font:15px/1.6 Arial,Helvetica,sans-serif;margin:0;max-width:500px}
 .guest-footer a{color:#e3ecea;text-decoration:none;text-underline-offset:4px;font-size:14px}
 .guest-footer a:hover{text-decoration:underline;color:white}
-.guest-footer-button{display:inline-flex;align-items:center;gap:7px;background:#e5c99b;color:var(--ink)!important;padding:10px 15px;font-weight:600;border-radius:3px;min-height:44px}
-.guest-footer-button:hover{background:#f0d7ab;text-decoration:none!important}
-.guest-footer-email{display:inline-flex;min-height:44px;align-items:center;margin-left:17px}
 .guest-footer-join{display:inline-flex;min-height:38px;align-items:center;gap:8px;color:#e5c99b!important;font-weight:600}
-.guest-footer-social{display:flex;gap:20px;margin-top:12px}
+.guest-footer-social{display:flex;gap:20px;flex-wrap:wrap}
 .guest-footer-social a{min-height:36px;display:inline-flex;align-items:center}
 .guest-footer-bottom{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff30;padding-top:16px;font-size:12px;color:#e0eae8}
 .guest-footer-bottom a{font-size:12px}
@@ -179,8 +177,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
   .guide-feature img{min-height:170px;aspect-ratio:16/8;max-height:220px}
   .guide-feature{gap:0}.guide-feature div{padding:20px}
   .guide-feedback{padding:20px}
-  .guest-footer{padding:30px 0 20px}.guest-footer-main{grid-template-columns:1fr;gap:27px;padding-bottom:23px}
-  .guest-footer-main>div+div{border-top:1px solid #ffffff30;padding-top:25px}
+  .guest-footer{padding:30px 0 20px}.guest-footer-main{grid-template-columns:1fr;gap:10px;padding-bottom:20px}
   .guest-footer h2{font-size:24px}.guest-footer-bottom{flex-direction:column}
 }
 @media(max-width:365px){.guide-brand span{display:none}.guide-top{gap:12px}.guide-header-actions{gap:16px}.guide-stage-card{grid-template-columns:85px minmax(0,1fr)}.guide-stage-body h2{font-size:22px}}
