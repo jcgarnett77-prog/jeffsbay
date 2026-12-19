@@ -56,7 +56,7 @@
   }
   function readableText(node) {
     var clone = node.cloneNode(true);
-    clone.querySelectorAll("script, style, noscript, button, input").forEach(function (el) { el.remove(); });
+    clone.querySelectorAll("script, style, noscript, button, input, [hidden]").forEach(function (el) { el.remove(); });
     clone.querySelectorAll("br").forEach(function (el) { el.replaceWith(clone.ownerDocument.createTextNode(" ")); });
     clone.querySelectorAll("p, li, h2, h3, h4, address, summary, div, ol, ul").forEach(function (el) {
       el.appendChild(clone.ownerDocument.createTextNode(" "));

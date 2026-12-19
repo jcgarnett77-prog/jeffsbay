@@ -243,3 +243,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 @media(max-width:950px) and (prefers-reduced-motion:reduce), (hover:none) and (pointer:coarse) and (max-width:1200px) and (prefers-reduced-motion:reduce){
   .guide-contact-trigger,.guide-scroll-active .guide-contact-trigger{transition:none}
 }
+
+/* Optional native checkout list, offered only on Apple devices. */
+.guide-apple-reminders[hidden]{display:none}
+.guide-apple-reminders{margin:0 0 16px}
+.guide-apple-reminders a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:var(--teal-deep);text-decoration:underline;text-underline-offset:4px}
+.guide-apple-reminders svg{width:19px;height:19px;flex:0 0 19px}
+.guide-apple-reminders a:hover{color:var(--teal-dark)}
