@@ -447,7 +447,7 @@ section{padding:88px 0}
 
 /* LOCATION */
 
-.location{background:var(--sand-pale)}
+.location{background:var(--sand-pale);padding:54px 0}
 
 .location-layout{
   display:grid;
@@ -762,6 +762,8 @@ section{padding:88px 0}
     background:var(--sand);
     border-radius:4px;
   }
+
+  .location{padding:40px 0}
 
   .location-layout{
     grid-template-columns:minmax(0,1fr);
