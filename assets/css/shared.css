@@ -15,10 +15,10 @@
 }
 .site-header .brand img{display:block;width:100%;height:auto;object-fit:contain}
 .site-header .navlinks{
-  display:flex;align-items:center;gap:34px;margin-left:auto;font-size:15px;letter-spacing:.045em;white-space:nowrap;
+  display:flex;align-items:center;gap:34px;margin-left:auto;font-size:16px;letter-spacing:.045em;white-space:nowrap;
 }
 .site-header .navlinks a{
-  position:relative;display:inline-block;color:#fff;text-decoration:none;
+  position:relative;display:inline-block;color:#fff;text-decoration:none;font-size:inherit;
   text-shadow:0 1px 7px rgba(0,0,0,.35);transition:color .25s ease,opacity .25s ease;
 }
 .site-header .navlinks a:hover{opacity:.75}
@@ -126,7 +126,9 @@
 @media(min-width:761px) and (max-width:1000px){
   .site-header .brand{width:165px;flex-basis:165px}
   .site-header.scrolled .brand{width:135px;flex-basis:135px}
-  .site-header .navlinks{gap:25px;font-size:14px}
+  .site-header .navlinks{gap:18px;font-size:15px}
+  .site-header .nav{gap:18px}
+  .site-header .nav-cta{margin-left:8px}
 }
 @media(max-width:760px){
   .site-header .wrap{width:min(100% - 34px,600px);margin:auto}
@@ -134,9 +136,9 @@
   .site-header.scrolled .nav{min-height:70px}
   .site-header .brand{width:112px;flex:0 0 112px;margin:0}
   .site-header.scrolled .brand{width:100px;flex-basis:100px}
-  .site-header .navlinks{width:auto;justify-content:flex-end;gap:12px;font-size:12px;letter-spacing:0;white-space:nowrap}
+  .site-header .navlinks{width:auto;justify-content:flex-end;gap:12px;font-size:13px;letter-spacing:0;white-space:nowrap}
   .site-header .nav-cta{display:none}
-  .site-header .navlinks a{font-size:12px}
+  .site-header .navlinks a{font-size:13px}
   .site-header .nav-desktop{display:none}
   .site-header .nav-mobile{display:inline}
   .site-header .navlinks a.active:after{bottom:-7px}
@@ -160,7 +162,7 @@
   .site-header.scrolled .brand{width:90px;flex-basis:90px}
   .site-header .nav{gap:8px}
   .site-header .navlinks{gap:6px}
-  .site-header .navlinks a{font-size:10px;letter-spacing:-.02em}
+  .site-header .navlinks a{font-size:12px;letter-spacing:-.02em}
   .footer-main{gap:18px}
   .footer-heading{font-size:12px}
 }
