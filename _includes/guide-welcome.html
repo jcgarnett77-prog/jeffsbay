@@ -1,0 +1,15 @@
+<dialog class="guide-welcome-dialog" id="guide-welcome-dialog" aria-labelledby="guide-welcome-title" aria-describedby="guide-welcome-copy">
+  <div class="guide-welcome-card">
+    <div class="guide-welcome-photo" aria-hidden="true"></div>
+    <button class="guide-welcome-close" id="guide-welcome-close" type="button" aria-label="Close welcome">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="guide-welcome-content">
+      <h2 id="guide-welcome-title">Welcome to Jeffs Bay</h2>
+      <p id="guide-welcome-copy">We're so pleased you've chosen to stay with us. Whether you're still planning your holiday or already by the sea, this guide has everything you need to make the most of your time here.</p>
+      <p class="guide-welcome-signoff">Have a wonderful stay,<br><strong>James</strong></p>
+      <button class="guide-welcome-start" id="guide-welcome-start" type="button" autofocus>Open guest guide <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="/assets/js/guide-welcome.js?v={{ site.time | date: '%s' }}" defer></script>
