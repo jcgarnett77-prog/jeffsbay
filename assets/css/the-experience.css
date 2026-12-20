@@ -570,7 +570,7 @@ h1,h2,h3{
 .pillar-guide .experience-guide-layout{
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,260px);
-  align-items:center;
+  align-items:start;
   gap:30px;
 }
 .pillar-guide .experience-guide-copy{min-width:0}
@@ -758,7 +758,17 @@ h1,h2,h3{
   border-radius:4px;
   background:#9da6a4;
 }
-@media(max-width:860px){
+/* Keep two columns across iPad portrait and landscape; stack only for phones. */
+@media(min-width:700px) and (max-width:920px){
+  .pillar-guide .experience-guide-layout{
+    grid-template-columns:minmax(0,1fr) minmax(0,clamp(226px,29vw,252px));
+    gap:22px;
+  }
+  .pillar-guide .experience-guide-preview{
+    padding:15px 8px;
+  }
+}
+@media(max-width:699px){
   .pillar-guide .experience-guide-layout{
     grid-template-columns:minmax(0,1fr);
     gap:26px;
