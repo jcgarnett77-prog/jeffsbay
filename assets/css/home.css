@@ -452,11 +452,13 @@ section{padding:88px 0}
 .location-layout{
   display:grid;
   grid-template-columns:1fr 1fr;
+  grid-template-areas:"photo copy";
   gap:65px;
   align-items:center;
 }
 
-.location-photo{height:420px}
+.location-photo{height:420px;grid-area:photo}
+.location-copy{grid-area:copy}
 
 .location-copy p{color:#59686a}
 
@@ -762,13 +764,13 @@ section{padding:88px 0}
   }
 
   .location-layout{
-    grid-template-columns:1fr;
-    gap:27px;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"copy" "photo";
+    gap:24px;
   }
 
   .location-photo{
     height:290px;
-    grid-row:1;
   }
 
   /* Hide the large closing CTA on mobile */
