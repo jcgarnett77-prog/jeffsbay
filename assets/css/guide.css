@@ -309,9 +309,5 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 @media(max-width:620px){
   .guide-block.guide-extension{padding:18px 0 22px}
   .guide-extension-card{padding:19px 17px}
-  .guide-extension-actions{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:7px}
-  .guide-extension-card .guide-button{min-width:0;padding:9px 6px;font-size:clamp(12px,3.4vw,14px);white-space:nowrap;gap:5px}
-}
-@media(max-width:365px){
-  .guide-extension-card .guide-button span{display:none}
+  .guide-extension-card .guide-button{padding:10px 15px}
 }
