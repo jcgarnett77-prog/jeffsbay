@@ -263,3 +263,12 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 .guide-save-home-preview p{font-size:13px;color:var(--muted);line-height:1.45;margin:3px 0 0}
 .guide-save-home-steps{padding-left:22px;margin:0 0 8px;font-size:15px;line-height:1.6}
 .guide-save-home-steps li{margin:0 0 10px;padding-left:3px}
+
+.guide-save-share-icon{display:inline-block;width:18px;height:18px;vertical-align:-3px;color:var(--teal-deep)}
+.guide-save-copy{margin:15px 0 3px;padding-top:13px;border-top:1px solid var(--line)}
+.guide-save-copy p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.guide-save-copy button{padding:0;min-height:44px;background:none;border:0;color:var(--teal-deep);font:600 14px/1.4 Arial,Helvetica,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.guide-save-copy button:focus-visible{outline:3px solid var(--teal-deep);outline-offset:3px}
+#guide-save-copy-status{display:block;color:var(--teal-deep);font-size:13px;line-height:1.4}
+#guide-save-copy-url{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);padding:9px;font:16px/1.4 Arial,Helvetica,sans-serif;margin-top:8px}
+#guide-save-copy-url[hidden]{display:none}

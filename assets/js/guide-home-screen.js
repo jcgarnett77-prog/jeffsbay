@@ -6,8 +6,8 @@
   var close = document.getElementById("guide-save-home-close");
   if (!trigger || !dialog || !close || typeof dialog.showModal !== "function") return;
   var ua = navigator.userAgent || "";
-  var appleMobile = /iPhone|iPad|iPod/i.test(ua) ||
-    (/Mac/i.test(navigator.platform || "") && (navigator.maxTouchPoints || 0) > 1);
+  var ipad = /iPad/i.test(ua) || (/Mac/i.test(navigator.platform || "") && (navigator.maxTouchPoints || 0) > 1);
+  var appleMobile = /iPhone|iPod/i.test(ua) || ipad;
   var android = /Android/i.test(ua);
   // Hide the action when the guide is already running as an installed web app.
   function isInstalled() {
@@ -20,6 +20,8 @@
   var appleSteps = document.getElementById("guide-save-home-apple");
   var androidSteps = document.getElementById("guide-save-home-android");
   appleSteps.hidden = !appleMobile;
+  document.getElementById("guide-save-home-ipad").hidden = !ipad;
+  document.getElementById("guide-save-home-iphone").hidden = !appleMobile || ipad;
   androidSteps.hidden = !android;
   trigger.hidden = false;
 
@@ -59,6 +61,24 @@
       instructions();
     }
   });
+
+  var copy = document.getElementById("guide-save-copy-link");
+  var copyStatus = document.getElementById("guide-save-copy-status");
+  var copyUrl = document.getElementById("guide-save-copy-url");
+  function manualCopy() {
+    copyUrl.hidden = false;
+    copyUrl.focus();
+    copyUrl.select();
+    copyStatus.textContent = "Copy this link, then paste it into Safari.";
+  }
+  if (copy && copyStatus && copyUrl) copy.addEventListener("click", function () {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return manualCopy();
+    navigator.clipboard.writeText(copyUrl.value).then(function () {
+      copyUrl.hidden = true;
+      copyStatus.textContent = "Copied. Open Safari and paste the link.";
+    }).catch(manualCopy);
+  });
+
   close.addEventListener("click", function () { dialog.close(); });
   dialog.addEventListener("click", function (event) {
     if (event.target === dialog) dialog.close();
