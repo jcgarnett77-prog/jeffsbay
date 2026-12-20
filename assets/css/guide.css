@@ -261,8 +261,12 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 .guide-save-home-preview img{width:54px;height:54px;border-radius:12px;flex:0 0 54px;border:1px solid var(--line)}
 .guide-save-home-preview strong{font-size:16px;line-height:1.4;font-weight:600}
 .guide-save-home-preview p{font-size:13px;color:var(--muted);line-height:1.45;margin:3px 0 0}
-.guide-save-home-steps{padding-left:22px;margin:0 0 8px;font-size:15px;line-height:1.6}
-.guide-save-home-steps li{margin:0 0 10px;padding-left:3px}
+.guide-save-home-intro{font-size:14px;color:var(--muted);margin:0 0 14px;line-height:1.5}
+.guide-save-home-steps{list-style:none;padding:0;margin:0 0 8px;counter-reset:save-step}
+.guide-save-home-steps li{counter-increment:save-step;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;margin:0 0 17px;padding:0}
+.guide-save-home-steps li::before{content:counter(save-step);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ivory,#f8f7f2);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--teal-deep)}
+.guide-save-step-main{display:block;font-size:15px;line-height:1.45;font-weight:600;padding-top:3px}
+.guide-save-step-hint{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:3px}
 
 .guide-save-share-icon{display:inline-block;width:18px;height:18px;vertical-align:-3px;color:var(--teal-deep)}
 .guide-save-copy{margin:15px 0 3px;padding-top:13px;border-top:1px solid var(--line)}
