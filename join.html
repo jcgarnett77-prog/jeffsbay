@@ -37,15 +37,15 @@ stylesheet: "/assets/css/join.css"
                 <div class="ml-form-formContent">
                   <div class="ml-form-fieldRow">
                     <div class="ml-field-group ml-field-name ml-validate-required">
-                      <label>First name</label>
-                      <input aria-label="name" aria-required="true" type="text" class="form-control" name="fields[name]" autocomplete="given-name">
+                      <label for="guest-club-first-name">First name</label>
+                      <input id="guest-club-first-name" aria-label="name" aria-required="true" required type="text" class="form-control" data-inputmask="" name="fields[name]" placeholder="" autocomplete="given-name">
                     </div>
                   </div>
 
                   <div class="ml-form-fieldRow ml-last-item">
                     <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
-                      <label>Email</label>
-                      <input aria-label="email" aria-required="true" type="email" class="form-control" name="fields[email]" autocomplete="email">
+                      <label for="guest-club-email">Email</label>
+                      <input id="guest-club-email" aria-label="email" aria-required="true" required type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="" autocomplete="email">
                     </div>
                   </div>
                 </div>
@@ -58,7 +58,7 @@ stylesheet: "/assets/css/join.css"
 
                 <div class="ml-form-checkboxRow ml-validate-required">
                   <label class="checkbox">
-                    <input type="checkbox">
+                    <input type="checkbox" required>
                     <div class="label-description">
                       <p>I agree to receive occasional email updates from Jeffs Bay, including seasonal news, new experiences and availability. I can unsubscribe at any time.</p>
                     </div>
@@ -82,12 +82,11 @@ stylesheet: "/assets/css/join.css"
             <div class="ml-form-successBody row-success" style="display:none">
               <div class="ml-form-successContent">
                 <h4>Welcome to the Guest Club</h4>
-                <p><br></p>
-                <p>You're on the list!</p>
-                <p>We'll send you the occasional note from Jeffs Bay, with a little coastal inspiration, seasonal updates and first news of what's happening in North Devon.</p>
-                <p>In the meantime, we hope to welcome you back to the coast soon.</p>
-                <p><strong>The Jeffs Bay team</strong></p>
-                <p><br></p>
+                <p><strong>You're on the list!</strong></p>
+                <p>We'll send you the occasional note from Jeffs Bay, with a little coastal inspiration, seasonal updates and news from the coast.</p>
+                <p>Already stayed with us? If you haven't yet <a href="https://search.google.com/local/writereview?placeid=ChIJHzmODnQ9bEgRvPbkn-jORyg" target="_blank" rel="noopener noreferrer" style="color:var(--deep-teal);text-decoration:underline;">left a review</a>, we'd love to hear about your experience. Your feedback helps others discover Jeffs Bay.</p>
+                <p>We hope to welcome you back to the coast soon.</p>
+                <p>The Jeffs Bay team</p>
               </div>
             </div>
           </div>
