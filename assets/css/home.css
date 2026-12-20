@@ -859,3 +859,58 @@ section{padding:88px 0}
     transition:none;
   }
 }
+
+
+/* HOME — THE EXPERIENCE */
+.home-experience{
+  background:var(--teal-pale);
+  padding:54px 0;
+}
+.home-experience-inner{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+  gap:clamp(30px,5vw,66px);
+  align-items:center;
+}
+.home-experience h2{
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+  font-size:clamp(32px,3.5vw,43px);
+  line-height:1.15;
+  letter-spacing:-.02em;
+  margin:12px 0 0;
+  color:var(--ink);
+}
+.home-experience-copy p{
+  margin:0 0 16px;
+  color:#526365;
+  font-size:15px;
+  line-height:1.8;
+}
+.home-experience-link{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  color:var(--teal-deep);
+  font-size:14px;
+  font-weight:700;
+  line-height:1.5;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.home-experience-link:hover{color:var(--ink)}
+.home-experience-link:focus-visible{
+  outline:2px solid var(--teal-deep);
+  outline-offset:5px;
+}
+@media(max-width:760px){
+  .home-experience{padding:40px 0}
+  .home-experience-inner{
+    grid-template-columns:minmax(0,1fr);
+    gap:17px;
+  }
+  .home-experience h2{
+    font-size:clamp(30px,8.2vw,37px);
+    margin-top:10px;
+  }
+}
