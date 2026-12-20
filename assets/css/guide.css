@@ -250,3 +250,16 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 .guide-apple-reminders a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:var(--teal-deep);text-decoration:underline;text-underline-offset:4px}
 .guide-apple-reminders svg{width:19px;height:19px;flex:0 0 19px}
 .guide-apple-reminders a:hover{color:var(--teal-dark)}
+
+/* A quiet, mobile-only save action in the first stage of the guide. */
+.guide-save-home-trigger{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:7px 0 0;padding:0;background:none;border:0;color:var(--teal-deep);font:600 14px/1.4 Arial,Helvetica,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
+.guide-save-home-trigger[hidden],.guide-save-home-dialog [hidden]{display:none}
+.guide-save-home-trigger svg{width:19px;height:19px;flex:0 0 19px}
+.guide-save-home-trigger:focus-visible{outline:3px solid var(--teal-deep);outline-offset:3px;border-radius:3px}
+.guide-save-home-trigger:hover{color:var(--teal-dark)}
+.guide-save-home-preview{display:flex;align-items:center;gap:13px;margin:9px 0 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.guide-save-home-preview img{width:54px;height:54px;border-radius:12px;flex:0 0 54px;border:1px solid var(--line)}
+.guide-save-home-preview strong{font-size:16px;line-height:1.4;font-weight:600}
+.guide-save-home-preview p{font-size:13px;color:var(--muted);line-height:1.45;margin:3px 0 0}
+.guide-save-home-steps{padding-left:22px;margin:0 0 8px;font-size:15px;line-height:1.6}
+.guide-save-home-steps li{margin:0 0 10px;padding-left:3px}
