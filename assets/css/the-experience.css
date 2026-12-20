@@ -170,55 +170,77 @@ h1,h2,h3{
   letter-spacing:-.025em;
 }
 
-/* INTRO */
+/* INTRO — full-width split photographic hero */
 
 .intro{
-  padding:158px 24px 75px;
-  text-align:center;
+  display:grid;
+  grid-template-columns:minmax(0,46%) minmax(0,54%);
+  align-items:stretch;
+  padding:112px 0 0;
   background:var(--teal-deep);
   color:white;
+  text-align:left;
 }
 
 .intro-inner{
-  max-width:790px;
-  margin:auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+  padding:56px clamp(28px,4vw,64px) 60px max(24px,calc((100vw - 1160px)/2));
 }
 
 .intro .kicker{
   color:#ead5b3;
+  margin:0 0 17px;
 }
 
 .intro h1{
-  font-size:clamp(43px,6vw,68px);
+  font-size:clamp(40px,4.3vw,64px);
   line-height:1.08;
-  margin:0 0 20px;
+  margin:0 0 22px;
   color:white;
+  text-wrap:balance;
 }
 
 .intro h1 span{
   color:#e5c99b;
+  display:block;
 }
 
 .intro .lead{
-  font-size:18px;
-  line-height:1.85;
+  font-size:clamp(16px,1.35vw,18px);
+  line-height:1.75;
   color:#f4f4ed;
-  max-width:690px;
-  margin:0 auto;
+  max-width:510px;
+  margin:0;
 }
 
-.intro p{
-  font-size:15px;
-  color:rgba(255,255,255,.82);
-  max-width:670px;
-  margin:0 auto;
+.intro-visual{
+  position:relative;
+  min-height:clamp(430px,39vw,600px);
+  overflow:hidden;
+  background:#cbd9d5;
 }
 
-.intro-rule{
-  width:55px;
-  height:2px;
-  background:var(--sand);
-  margin:34px auto 0;
+.intro-visual img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:51% 53%;
+}
+
+@media(min-width:761px) and (max-width:1000px){
+  .intro-inner{
+    padding-left:24px;
+    padding-right:24px;
+  }
+  .intro h1{font-size:clamp(34px,4.6vw,46px)}
+  .intro .lead{font-size:16px}
+  .intro-visual{min-height:410px}
 }
 
 /* PILLARS */
@@ -450,15 +472,32 @@ h1,h2,h3{
   }
 
   .intro{
-    padding:122px 20px 54px;
+    grid-template-columns:minmax(0,1fr);
+    padding:82px 0 0;
   }
 
+  .intro-visual{
+    order:-1;
+    min-height:0;
+    aspect-ratio:3/2;
+    max-height:390px;
+  }
+
+  .intro-inner{
+    padding:31px 24px 39px;
+    text-align:left;
+  }
+
+  .intro .kicker{margin-bottom:13px}
+
   .intro h1{
-    font-size:43px;
+    font-size:clamp(36px,8vw,48px);
+    margin-bottom:17px;
   }
 
   .intro .lead{
     font-size:16px;
+    line-height:1.65;
   }
 
   .pillar{
