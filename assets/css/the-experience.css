@@ -173,7 +173,7 @@ h1,h2,h3{
 /* INTRO */
 
 .intro{
-  padding:175px 24px 91px;
+  padding:158px 24px 75px;
   text-align:center;
   background:var(--teal-deep);
   color:white;
@@ -191,7 +191,7 @@ h1,h2,h3{
 .intro h1{
   font-size:clamp(43px,6vw,68px);
   line-height:1.08;
-  margin:21px 0 25px;
+  margin:0 0 20px;
   color:white;
 }
 
@@ -204,7 +204,7 @@ h1,h2,h3{
   line-height:1.85;
   color:#f4f4ed;
   max-width:690px;
-  margin:0 auto 20px;
+  margin:0 auto;
 }
 
 .intro p{
@@ -450,7 +450,7 @@ h1,h2,h3{
   }
 
   .intro{
-    padding:135px 20px 67px;
+    padding:122px 20px 54px;
   }
 
   .intro h1{
@@ -566,7 +566,7 @@ h1,h2,h3{
 
 
 
-/* GUEST GUIDE — safe, non-interactive editorial preview in the Experience page. */
+/* EXPERIENCE — static Guest Guide mock-up */
 .pillar-guide .experience-guide-layout{
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,260px);
@@ -576,217 +576,30 @@ h1,h2,h3{
 .pillar-guide .experience-guide-copy{min-width:0}
 .pillar-guide .experience-guide-preview{
   min-width:0;
-  padding:22px 10px;
-  border-radius:5px;
   background:linear-gradient(150deg,#e8f1ef 0%,#f1e8d9 100%);
-  pointer-events:none;
-  user-select:none;
-}
-.experience-guide-device{
-  position:relative;
-  width:min(100%,238px);
-  margin:0 auto;
-  padding:5px;
-  border:2px solid #607476;
-  border-radius:29px;
-  background:linear-gradient(140deg,#506164,#151f21 40%,#152022 75%,#6f8283);
-  box-shadow:0 13px 25px rgba(35,79,83,.2),0 3px 7px rgba(38,52,56,.15);
-}
-.experience-guide-screen{
-  position:relative;
-  overflow:hidden;
-  border-radius:22px;
-  background:#f8f7f2;
-  color:#263438;
-  font:9px/1.35 Arial,Helvetica,sans-serif;
-}
-.experience-guide-status{
-  height:24px;
-  padding:6px 12px 0;
-  position:relative;
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  font-size:8px;
-  font-weight:700;
-  background:#fff;
-}
-.experience-guide-island{
-  position:absolute;
-  width:49px;
-  height:9px;
-  background:#111b1c;
-  border-radius:9px;
-  top:6px;
-  left:50%;
-  transform:translateX(-50%);
-}
-.experience-guide-header{
-  display:flex;
-  align-items:center;
-  padding:3px 9px 5px;
-  gap:7px;
-  background:#fff;
-}
-.experience-guide-header img{
-  width:50px;
-  height:40px;
-  object-fit:contain;
-}
-.experience-guide-search{
-  display:flex;
-  flex:1;
-  align-items:center;
-  gap:5px;
-  padding:7px 6px;
-  min-width:0;
-  border:1px solid #d4d7d6;
   border-radius:5px;
-  background:#fff;
-  font-size:8.3px;
-  font-weight:700;
-  white-space:nowrap;
+  padding:7px 0;
 }
-.experience-guide-search i{
-  position:relative;
-  display:block;
-  flex:0 0 8px;
-  height:8px;
-  border:1px solid #263438;
-  border-radius:50%;
-}
-.experience-guide-search i:after{
-  content:"";
-  position:absolute;
-  bottom:-3px;right:-2px;
-  width:4px;height:1px;
-  background:#263438;
-  transform:rotate(47deg);
-}
-.experience-guide-tabs{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:3px;
-  padding:2px 7px 8px;
-  background:#fff;
-  border-bottom:1px solid #e8e4db;
-}
-.experience-guide-tabs span{
-  display:grid;
-  place-items:center;
-  border-radius:15px;
-  padding:7px 2px;
-  background:#e8f1ef;
-  color:#234f53;
-  text-align:center;
-  font-size:6.7px;
-  line-height:1.14;
-  font-weight:700;
-  white-space:nowrap;
-}
-.experience-guide-tabs .experience-guide-active{
-  color:#fff;
-  background:#286d73;
-}
-.experience-guide-content{padding:10px 9px 12px}
-.experience-guide-title{
-  font:400 16px/1.2 Georgia,"Times New Roman",serif;
-  margin-bottom:4px;
-}
-.experience-guide-intro{font-size:9px;color:#697477;margin:0 0 8px}
-.experience-guide-feature{
-  overflow:hidden;
-  background:#fffefa;
-  border:1px solid #e8e4db;
-  border-radius:3px;
-  margin-bottom:8px;
-}
-.experience-guide-feature>img{
+.pillar-guide .experience-guide-preview img{
   display:block;
   width:100%;
+  max-width:260px;
   height:auto;
-  aspect-ratio:2/1;
-  object-fit:cover;
+  margin:0 auto;
 }
-.experience-guide-feature-copy{padding:9px 9px 10px}
-.experience-guide-feature-title{
-  font:400 13px/1.22 Georgia,"Times New Roman",serif;
-  margin-bottom:4px;
-}
-.experience-guide-feature-description{
-  font-size:9px;
-  color:#697477;
-  line-height:1.38;
-}
-.experience-guide-feature-link{
-  display:inline-block;
-  margin-top:8px;
-  padding:7px 8px;
-  border-radius:2px;
-  background:#286d73;
-  color:#fff;
-  font-size:8px;
-  font-weight:700;
-}
-.experience-guide-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:8px 7px;
-  border:1px solid #e8e4db;
-  border-radius:3px;
-  margin-top:4px;
-  background:#fffefa;
-  font-size:8.2px;
-  font-weight:700;
-}
-.experience-guide-row span{color:#286d73;font-size:11px}
-.experience-guide-contact{
-  display:table;
-  margin:0 9px 7px auto;
-  border-radius:18px;
-  padding:7px 10px;
-  background:#286d73;
-  color:#fff;
-  font-size:8px;
-  font-weight:700;
-}
-.experience-guide-homebar{
-  width:62px;
-  height:3px;
-  margin:4px auto 5px;
-  border-radius:4px;
-  background:#9da6a4;
-}
-/* Keep two columns across iPad portrait and landscape; stack only for phones. */
 @media(min-width:700px) and (max-width:920px){
   .pillar-guide .experience-guide-layout{
     grid-template-columns:minmax(0,1fr) minmax(0,clamp(226px,29vw,252px));
     gap:22px;
-  }
-  .pillar-guide .experience-guide-preview{
-    padding:15px 8px;
   }
 }
 @media(max-width:699px){
   .pillar-guide .experience-guide-layout{
     grid-template-columns:minmax(0,1fr);
     gap:26px;
-    align-items:start;
   }
   .pillar-guide .experience-guide-preview{
     width:min(100%,290px);
     margin:0 auto;
-    padding:18px 9px;
-  }
-}
-@media(max-width:380px){
-  .experience-guide-tabs span{
-    white-space:normal;
-    font-size:6.4px;
-  }
-  .experience-guide-search{
-    white-space:normal;
-    font-size:8px;
   }
 }
