@@ -5,7 +5,7 @@
   --ink:#263438; --muted:#616e6f; --line:#e4e1d8; --soft:#e8f1ef;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:104px}
+html{scroll-behavior:smooth;scroll-padding-top:114px}
 body{margin:0;color:var(--ink);background:var(--ivory);font:16px/1.7 Arial,Helvetica,sans-serif}
 img{display:block;width:100%;height:auto}
 a{color:var(--teal-deep);text-underline-offset:4px}
@@ -16,16 +16,16 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 
 /* A compact, always-visible guest guide header. */
 .guide-header{position:sticky;top:0;z-index:80;background:#fff;border-bottom:1px solid var(--line)}
-.guide-top{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,540px) minmax(190px,1fr);align-items:center;gap:22px;min-height:86px;padding-block:8px}
+.guide-top{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,540px) minmax(190px,1fr);align-items:center;gap:22px;min-height:96px;padding-block:10px}
 .guide-brand{display:flex;align-items:center;text-decoration:none;color:var(--ink);min-width:0;justify-self:start}
-.guide-brand img{width:108px;height:auto;max-height:70px;object-fit:contain}
+.guide-brand img{width:112px;height:auto;max-height:74px;object-fit:contain}
 .guide-stage-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;justify-self:center;width:min(100%,540px);min-width:0}
 .guide-stage-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border:1px solid transparent;border-radius:24px;background:var(--soft);color:var(--teal-dark);text-decoration:none;font-size:14px;font-weight:600;line-height:1.2;text-align:center;transition:background .15s,color .15s}
 .guide-stage-nav a:hover{background:#dbe9e5;color:var(--teal-dark)}
 .guide-stage-nav a[aria-current="page"]{background:var(--teal-deep);color:white;border-color:var(--teal-deep)}
 .guide-stage-nav a:focus-visible{outline-offset:2px}
 .guide-header-actions{display:flex;align-items:center;justify-content:flex-end;min-width:0;width:100%}
-.guide-search-trigger{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;width:min(100%,230px);min-width:0;min-height:44px;padding:10px 13px;background:#fff;color:var(--ink);border:1px solid #d4d7d6;border-radius:7px;font:600 14px/1.2 Arial,Helvetica,sans-serif;cursor:pointer;text-align:left;white-space:nowrap;transition:border-color .15s,background .15s}
+.guide-search-trigger{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;width:min(100%,230px);min-width:0;min-height:48px;padding:11px 13px;background:#fff;color:var(--ink);border:1px solid #d4d7d6;border-radius:7px;font:600 14px/1.2 Arial,Helvetica,sans-serif;cursor:pointer;text-align:left;white-space:nowrap;transition:border-color .15s,background .15s}
 .guide-search-trigger[hidden]{display:none}
 .guide-search-trigger:hover{border-color:#a5adab;background:#fff;color:var(--ink)}
 .guide-search-trigger svg{color:var(--ink)}
@@ -112,21 +112,21 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
   .guide-top{gap:15px}.guide-stage-nav a{font-size:13px;padding-inline:8px}
 }
 @media(max-width:950px), (hover:none) and (pointer:coarse) and (max-width:1200px){
-  html{scroll-padding-top:145px}
+  html{scroll-padding-top:158px}
   .wrap,.guide-content,.guide-page-intro .wrap{width:calc(100% - 48px)}
-  .guide-top{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:7px;min-height:0;padding:7px 0 10px}
-  .guide-brand{grid-column:1;grid-row:1}.guide-brand img{width:100px;max-height:64px}
+  .guide-top{grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(66px,auto) auto;column-gap:14px;row-gap:7px;min-height:0;padding:10px 0 10px}
+  .guide-brand{grid-column:1;grid-row:1}.guide-brand img{width:104px;max-height:66px}
   .guide-header-actions{grid-column:2;grid-row:1}
-  .guide-search-trigger{width:100%;min-height:44px;max-width:420px}
+  .guide-search-trigger{width:100%;min-height:48px;max-width:420px}
   .guide-stage-nav{grid-column:1/-1;grid-row:2;justify-self:stretch;width:100%}
   .guide-stage-nav a{min-height:44px;font-size:14px;padding:7px 9px}
   .guide-page-intro{padding:29px 0 24px}
 }
 @media(max-width:620px){
-  html{scroll-padding-top:137px}
+  html{scroll-padding-top:151px}
   .wrap,.guide-content,.guide-page-intro .wrap{width:calc(100% - 36px)}
-  .guide-top{column-gap:12px;row-gap:6px;padding:7px 0 9px}
-  .guide-brand img{width:90px;max-height:60px}
+  .guide-top{grid-template-rows:minmax(62px,auto) auto;column-gap:12px;row-gap:6px;padding:10px 0 9px}
+  .guide-brand img{width:96px;max-height:62px}
   .guide-search-trigger{font-size:14px;padding:10px 12px}
   .guide-stage-nav{gap:5px}
   .guide-stage-nav a{font-size:12.5px;min-height:44px;padding:7px 5px;white-space:normal}
