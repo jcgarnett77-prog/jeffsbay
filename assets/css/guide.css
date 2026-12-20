@@ -297,3 +297,18 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 .guide-welcome-start:focus-visible,.guide-welcome-close:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
 @media(max-width:480px){.guide-welcome-content{padding:24px 23px 26px}.guide-welcome-photo{aspect-ratio:2.05 / 1}}
 @media(max-height:540px){.guide-welcome-photo{aspect-ratio:auto;height:100px}.guide-welcome-content{padding:18px 24px 21px}.guide-welcome-content .guide-welcome-signoff{margin:10px 0 14px}}
+
+/* A gentle invitation to stay a little longer, above the departure checklist. */
+.guide-block.guide-extension{padding:22px 0 25px}
+.guide-extension-card{background:#f5ede0;border:1px solid #e7d9c2;border-radius:8px;padding:26px 28px}
+.guide-extension-card h2{font-size:clamp(27px,3.2vw,34px);margin:0 0 12px;color:var(--teal-dark)}
+.guide-extension-card p{max-width:700px;margin:0 0 10px}
+.guide-extension-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:17px 0 10px}
+.guide-extension-card .guide-button{border-radius:5px}
+.guide-extension-card .guide-extension-note{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+@media(max-width:620px){
+  .guide-block.guide-extension{padding:18px 0 22px}
+  .guide-extension-card{padding:19px 17px}
+  .guide-extension-actions{gap:8px}
+  .guide-extension-card .guide-button{padding:9px 12px}
+}

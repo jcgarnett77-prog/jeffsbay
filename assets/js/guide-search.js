@@ -31,6 +31,7 @@
     packing: "packing what to bring essentials",
     linen: "hair dryer hairdryer beds towels bedding pillows",
     checkout: "checkout check out leaving departure leave keys",
+    "extend-stay": "extend extension extra night additional night stay longer availability extend holiday booking extra days one more night",
     feedback: "review reviews guest book feedback google",
     checklist: "share guide before setting off arrival checklist",
     motorists: "petrol fuel garage mechanics public charging",
