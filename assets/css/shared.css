@@ -44,12 +44,60 @@
 .site-header.scrolled .navlinks a{color:var(--ink,#263438);text-shadow:none}
 .site-header.scrolled .navlinks a:hover{color:var(--teal-deep,#286d73)}
 .footer{background:#234f53;color:#e0eae8;padding:30px 0 22px;font-size:14px}
-.footer-guest-club{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:22px 0 26px;margin-bottom:28px;border-bottom:1px solid rgba(255,255,255,.18)}
-.footer-guest-copy{max-width:720px}
-.footer-guest-copy strong{display:block;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:600;line-height:1.35;margin-bottom:5px}
-.footer-guest-copy p{color:#e0eae8;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;margin:0}
-.footer-guest-link{display:inline-flex;align-items:center;gap:9px;flex:0 0 auto;padding:0;background:none;color:#e5c99b!important;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
-.footer-guest-link:hover{color:#fff!important;text-decoration:underline;text-underline-offset:4px}
+.footer-guest-club{
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  overflow:hidden;
+  background:#f7efdf;
+  border-radius:4px;
+  margin-bottom:34px;
+}
+.footer-guest-copy{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  min-width:0;
+  padding:30px clamp(24px,3.5vw,44px);
+}
+.footer-guest-copy h2{
+  color:#263438;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(27px,3vw,36px);
+  font-weight:400;
+  line-height:1.18;
+  letter-spacing:-.02em;
+  margin:0 0 12px;
+}
+.footer-guest-copy p{
+  color:#526365;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:15px;
+  line-height:1.65;
+  margin:0 0 18px;
+  max-width:465px;
+}
+.footer .footer-guest-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#286d73;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.5;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.footer .footer-guest-link:hover{color:#263438}
+.footer .footer-guest-link:focus-visible{
+  outline:2px solid #286d73;
+  outline-offset:5px;
+}
+.footer-guest-art{
+  min-height:208px;
+  background:#d9b878 url("/assets/images/guest-club-coastal-art.webp") center 64% / cover no-repeat;
+}
 .footer-main{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:4px 0 28px}
 .footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
 .footer-heading{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
@@ -79,10 +127,11 @@
   .site-header .nav-desktop{display:none}
   .site-header .nav-mobile{display:inline}
   .site-header .navlinks a.active:after{bottom:-7px}
-  .footer-guest-club{display:block;padding:20px 0 22px;margin-bottom:22px}
-  .footer-guest-copy strong{font-size:20px}
-  .footer-guest-copy p{font-size:15px}
-  .footer-guest-link{margin-top:13px;font-size:14px}
+  .footer-guest-club{grid-template-columns:minmax(0,1fr);margin-bottom:28px}
+  .footer-guest-copy{padding:24px 22px}
+  .footer-guest-copy h2{font-size:clamp(26px,6.8vw,30px);margin-bottom:10px}
+  .footer-guest-copy p{font-size:14px;margin-bottom:14px}
+  .footer-guest-art{min-height:112px;background-position:center 64%}
   .footer-main{grid-template-columns:1fr 1fr;gap:24px;padding-bottom:22px}
   .footer-column{gap:12px}
   .footer-bottom{align-items:flex-start;flex-direction:column;gap:9px}
