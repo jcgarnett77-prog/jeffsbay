@@ -643,7 +643,17 @@ h1,h2,h3{
       linear-gradient(0deg,rgba(20,43,45,.69) 0%,rgba(20,43,45,.45) 38%,rgba(20,43,45,.12) 58%,transparent 78%),
       linear-gradient(180deg,rgba(20,43,45,.47),transparent 25%);
   }
-  .hero p{max-width:100%}
+  /* Keep the overlay together in the quiet foreground below the card. */
+  .hero-content{padding-bottom:36px}
+  .hero .eyebrow{line-height:1.4}
+  .hero h1{
+    font-size:clamp(40px,10.2vw,48px);
+    margin:13px 0 14px;
+  }
+  .hero p{
+    max-width:100%;
+    line-height:1.65;
+  }
 }
 @media(min-width:561px) and (max-width:760px){
   .hero h1{font-size:40px;max-width:55vw}
