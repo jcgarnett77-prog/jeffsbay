@@ -607,8 +607,7 @@ h1,h2,h3{
 .pillar-guide .experience-guide-copy{min-width:0}
 .pillar-guide .experience-guide-preview{
   min-width:0;
-  background:linear-gradient(150deg,#e8f1ef 0%,#f1e8d9 100%);
-  border-radius:5px;
+  background:transparent;
   padding:7px 0;
 }
 .pillar-guide .experience-guide-preview img{
