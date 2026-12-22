@@ -43,8 +43,8 @@ body {
   position:relative;
   z-index:1;
   width:min(1160px,calc(100% - 48px));
-  max-width:1160px;
-  margin:0 auto;
+  max-width:690px;
+  margin:auto;
   padding:155px 0 76px;
   text-align:left;
   color:#fff;
@@ -189,7 +189,7 @@ body {
   .banner { min-height:560px; padding:0; background-position:center 55%; }
   .hero-content {
     width:min(100% - 34px,600px);
-    margin:0 auto;
+    margin:auto;
     padding:145px 0 48px;
   }
   .hero-content h1 { font-size:clamp(43px,10vw,54px); }
@@ -197,6 +197,9 @@ body {
   .hero-kicker { font-size:10px; letter-spacing:.16em; }
   .signup-section { padding:38px 16px 55px; }
   .signup-card { padding:28px 22px 25px; }
+}
+@media(max-width:380px) {
+  .hero-content { width:calc(100% - 26px); }
 }
 @media(max-width:480px) {
   #mlb2-49693947 .g-recaptcha { transform:scale(.78); transform-origin:0 0; }
