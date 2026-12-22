@@ -33,10 +33,15 @@ body {
   align-items:flex-end;
   justify-content:flex-start;
   padding:0;
-  background:
-    linear-gradient(90deg,rgba(23,49,51,.62),rgba(23,49,51,.12) 78%),
-    linear-gradient(0deg,rgba(23,49,51,.2),transparent 58%),
-    url("/coastal-hero.jpg") center 55% / cover no-repeat;
+  background-color:#285358;
+  background-image:
+    linear-gradient(90deg,rgba(20,43,45,.72) 0%,rgba(20,43,45,.58) 35%,rgba(20,43,45,.32) 62%,rgba(20,43,45,.04) 100%),
+    linear-gradient(0deg,rgba(20,43,45,.24),transparent 62%),
+    linear-gradient(180deg,rgba(20,43,45,.66),rgba(20,43,45,.52) 14%,transparent 34%),
+    url("/assets/images/guest-club-hero.webp");
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
 }
 
 .hero-content {
@@ -48,6 +53,7 @@ body {
   padding:155px 0 76px;
   text-align:left;
   color:#fff;
+  text-shadow:0 1px 8px rgba(20,43,45,.32);
 }
 
 .hero-kicker {
@@ -197,6 +203,16 @@ body {
   .hero-kicker { font-size:10px; letter-spacing:.16em; }
   .signup-section { padding:38px 16px 55px; }
   .signup-card { padding:28px 22px 25px; }
+}
+/* Use the original card artwork for true portrait screens. */
+@media(max-width:560px) {
+  .banner {
+    background-image:
+      linear-gradient(0deg,rgba(20,43,45,.74) 0%,rgba(20,43,45,.63) 42%,rgba(20,43,45,.54) 65%,rgba(20,43,45,.15) 85%,transparent 100%),
+      linear-gradient(180deg,rgba(20,43,45,.66),rgba(20,43,45,.50) 13%,transparent 34%),
+      url("/assets/images/guest-club-coastal-art.webp");
+    background-position:center 58%;
+  }
 }
 @media(max-width:380px) {
   .hero-content { width:calc(100% - 26px); }
