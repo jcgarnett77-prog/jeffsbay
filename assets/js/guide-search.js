@@ -12,6 +12,7 @@
     { path: "/guide/", label: "Before arrival" },
     { path: "/guide/house/", label: "During your stay" },
     { path: "/guide/explore/", label: "During your stay · Local guide", local: true },
+    { path: "/guide/experiences/", label: "During your stay · Concierge", concierge: true },
     { path: "/guide/departure/", label: "Before departure" }
   ];
   var aliases = {
@@ -26,21 +27,32 @@
     damage: "damage breakage broken accidents",
     guests: "extra additional guests visitors occupancy",
     dogs: "dogs pets dog friendly",
-    food: "restaurants pubs eating out dinner lunch takeaway food fish chips",
+    food: "food drink restaurants restaurant pubs pub cafés cafe coffee breakfast eating out dining dinner lunch takeaway fish chips",
     "more-food": "restaurants pubs eating out dinner lunch",
     takeaways: "takeaway takeaways delivery fish chips pizza chinese indian kebab",
     beach: "beach sea tide tides swimming surf safety dog walks",
     activities: "rainy day indoor outdoor activities sport attractions",
     shopping: "supermarket groceries food shops butcher",
-    "check-in": "arrival checkin access checking in parking car address directions postcode travel navigate maps route satnav",
     packing: "packing what to bring essentials",
     linen: "hair dryer hairdryer beds towels bedding pillows",
-    checkout: "checkout check out leaving departure leave keys",
+    checkout: "checkout check out leaving departure leave keys checklist reminders apple reminder tasks towel bath mat",
     "extend-stay": "extend extension extra night additional night stay longer availability extend holiday booking extra days one more night",
     feedback: "review reviews guest book feedback google",
     checklist: "share guide before setting off arrival checklist",
     motorists: "petrol fuel garage mechanics public charging",
-    transport: "buses bus train taxi rail station"
+    transport: "buses bus train taxi rail station",
+    "guide-save-home-trigger": "save guide home screen install app shortcut iphone ipad android safari chrome",
+    "guide-apple-reminders": "apple reminders reminder app checklist checkout tasks iphone ipad",
+    concierge: "concierge curated personalised experiences activities arrange book",
+    "experience-surf": "surf lessons surfing surf school wetsuit board",
+    "experience-skern": "skern adventure outdoor high ropes highropes climbing zipline zip line zip wire archery activities combination",
+    "experience-massage": "massage spa wellness treatment relaxation",
+    "experience-chef": "chef private chef dining meal catering celebration",
+    reporting: "contact james whatsapp message owner help problem issue repair",
+    "check-in": "arrival checkin access checking in parking 3 three cars address directions postcode travel navigate maps route satnav",
+    "days-out": "things to do experiences family attractions activities rainy days",
+    coast: "places to explore coast beach coastal walks",
+    villages: "places to explore villages towns harbour harbor locations"
   };
   var entries = [];
   var cache = new Map();
@@ -58,13 +70,16 @@
       .replace(/\bcheck[\s-]+(in|out)\b/g, "check$1")
       .replace(/\bhair[\s-]*dryer\b/g, "hairdryer")
       .replace(/\bwhats[\s-]*app\b/g, "whatsapp")
+      .replace(/[’\x27]/g, "")
+      .replace(/\bzip[\s-]*lin(?:e|es|ing)\b/g, "zipline")
+      .replace(/\b(\d{1,2})\s*(am|pm)\b/g, "$1$2")
       .replace(/[^\p{L}\p{N}]+/gu, " "));
   }
   function readableText(node) {
     var clone = node.cloneNode(true);
     clone.querySelectorAll("script, style, noscript, button, input, [hidden]").forEach(function (el) { el.remove(); });
     clone.querySelectorAll("br").forEach(function (el) { el.replaceWith(clone.ownerDocument.createTextNode(" ")); });
-    clone.querySelectorAll("p, li, h2, h3, h4, address, summary, div, ol, ul").forEach(function (el) {
+    clone.querySelectorAll("p, li, h1, h2, h3, h4, address, summary, div, ol, ul, a, span, strong, label, article, figcaption").forEach(function (el) {
       el.appendChild(clone.ownerDocument.createTextNode(" "));
     });
     return tidy(clone.textContent);
@@ -83,10 +98,26 @@
       na: normalize(aliases[node.id] || "")
     });
   }
+  function stageSelector(stage) {
+    return stage.concierge ? ".guide-concierge-card[id]" : stage.local ? "section[id]" : ".guide-block[id]";
+  }
+  function canSaveGuide() {
+    var ua = navigator.userAgent || "";
+    var ipad = /iPad/i.test(ua) || (/Mac/i.test(navigator.platform || "") && (navigator.maxTouchPoints || 0) > 1);
+    var installed = navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    return !installed && (ipad || /iPhone|iPod|Android/i.test(ua));
+  }
   function indexStage(stage, doc) {
     var main = doc.querySelector("#guide-main");
     if (!main) throw new Error("Guide content unavailable");
-    main.querySelectorAll(stage.local ? "section[id]" : ".guide-block[id]").forEach(function (section) {
+    if (stage.concierge) {
+      main.querySelectorAll(stageSelector(stage)).forEach(function (card) {
+        var heading = card.querySelector("h3");
+        if (heading) makeEntry(stage, card, tidy(heading.textContent), card, "Jeffs Bay Concierge");
+      });
+      return;
+    }
+    main.querySelectorAll(stageSelector(stage)).forEach(function (section) {
       var h2 = section.querySelector("h2");
       if (!h2) return;
       var title = tidy(h2.textContent);
@@ -98,7 +129,25 @@
         if (!summary) return;
         makeEntry(stage, details, tidy(summary.textContent), details.querySelector(".guide-detail") || details, title);
       });
+      if (stage.local) {
+        section.querySelectorAll("article[id]").forEach(function (card) {
+          var heading = card.querySelector("h3");
+          if (heading) makeEntry(stage, card, tidy(heading.textContent), card, title);
+        });
+        section.querySelectorAll("li[id^='local-food-']").forEach(function (item) {
+          var names = Array.from(item.querySelectorAll("a:not(.local-guest-map)")).map(function (a) { return tidy(a.textContent); });
+          if (names.length) makeEntry(stage, item, names.join(" / "), item, "Food & drink");
+        });
+      }
     });
+    // These device-specific controls are outside standard guide blocks or hidden in fetched HTML.
+    var save = doc.getElementById("guide-save-home-trigger");
+    if (save && canSaveGuide()) makeEntry(stage, save, "Save guide to your home screen", save, "Before arrival");
+    var reminders = doc.getElementById("guide-apple-reminders");
+    var apple = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent || "") || /^(Mac|iPhone|iPad|iPod)/i.test(navigator.platform || "");
+    if (reminders && apple && !/Android|Windows Phone|Windows NT/i.test(navigator.userAgent || "")) {
+      makeEntry(stage, reminders, "Add checkout checklist to Apple Reminders", reminders, "Before departure");
+    }
   }
   function currentPath() {
     var path = location.pathname.replace(/index\.html$/, "");
@@ -120,7 +169,7 @@
           return response.text();
         }).then(function (html) { return new DOMParser().parseFromString(html, "text/html"); });
       return docPromise.then(function (doc) {
-        if (!doc.querySelector(stage.local ? "#guide-main section[id]" : "#guide-main .guide-block[id]")) throw new Error("Guide unavailable");
+        if (!doc.querySelector("#guide-main " + stageSelector(stage))) throw new Error("Guide unavailable");
         cache.set(stage.path, doc);
         return doc;
       });
