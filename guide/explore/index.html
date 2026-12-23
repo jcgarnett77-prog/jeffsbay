@@ -36,9 +36,9 @@ guide_section: house
   var nav=main.querySelector(".category-nav");
   var sections=Array.from(main.children).filter(function(el){return el.tagName==="SECTION"&&el.id;});
   var groups={
-    food:{title:"Food & drink",description:"Discover our favourite restaurants, pubs and local produce, from Westward Ho! to neighbouring villages.",ids:["food"]},
-    activities:{title:"Things to do",description:"Find outdoor adventures, family attractions and ideas for days out, whatever the weather.",ids:["days-out"]},
-    places:{title:"Places to explore",description:"Discover our local seaside village, the coastline and North Devon's beautiful harbour villages.",ids:["westward-ho","coast","villages","dogs"]}
+    food:{title:"Food & drink",description:"From fish and chips by the sea to waterside dining and local produce, discover some of our favourite places to eat.",ids:["food"]},
+    activities:{title:"Things to do",description:"From outdoor adventures and family attractions to gardens and rainy-day ideas, find something to enjoy whatever the weather.",ids:["days-out"]},
+    places:{title:"Places to explore",description:"Start in Westward Ho!, our Victorian seaside village. Enjoy the beach and promenade overlooking Bideford Bay, independent shops, cafés, pubs, restaurants, takeaways, surf schools and equipment hire, all an easy walk from Jeffs Bay. Discover the coastline and nearby harbour villages from here.",ids:["westward-ho","coast","villages","dogs"]}
   };
   function getKey(){
     try{return decodeURIComponent(location.hash.slice(1));}catch(e){return "";}
@@ -60,6 +60,7 @@ guide_section: house
     var group=groups[groupKey];
     if(nav)nav.hidden=true;
     overview.hidden=!!group;
+    main.classList.toggle("guide-topic-view",!!group);
     sections.forEach(function(el){el.hidden=!group||group.ids.indexOf(el.id)===-1;});
     title.textContent=group?group.title:"Explore North Devon";
     intro.textContent=group?group.description:"Find your favourite places and things to do near Jeffs Bay.";
