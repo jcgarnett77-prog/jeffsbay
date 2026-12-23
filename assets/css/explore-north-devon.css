@@ -561,34 +561,90 @@ section{padding:82px 0}
   margin:0;
 }
 
-/* Dogs and food */
-
-.practical-section{background:var(--paper)}
-
-.practical-grid{
+/* Dogs and food — editorial local guide */
+.dogs-section{background:var(--paper)}
+.dog-feature{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(30px,5vw,66px);
+  margin-bottom:40px;
 }
-
-.practical-card{
-  background:var(--ivory);
-  padding:32px;
-  border:1px solid var(--line);
-}
-
-.practical-card h3{
+.dog-feature-photo{margin:0;overflow:hidden;border-radius:4px}
+.dog-feature-photo img{height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center}
+.dog-feature-copy h2{
   font-family:Georgia,serif;
-  font-size:27px;
+  font-size:clamp(34px,4vw,49px);
+  line-height:1.1;
+  font-weight:400;
+  color:var(--ink);
+  margin:12px 0 18px;
+}
+.dog-feature-copy p,.local-detail p{
+  font-size:14px;
+  line-height:1.75;
+  color:#59686a;
+  margin:0 0 13px;
+}
+.dog-feature-copy p:last-child,.local-detail p:last-child{margin-bottom:0}
+.local-detail-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.local-detail{
+  background:var(--ivory);
+  border:1px solid var(--line);
+  padding:25px;
+}
+.local-detail h3{
+  font-family:Georgia,serif;
+  font-size:26px;
+  line-height:1.2;
   font-weight:400;
   color:var(--teal-deep);
-  margin:10px 0;
+  margin:0 0 12px;
 }
-
-.practical-card p{
-  color:#59686a;
-  font-size:14px;
-  margin:0 0 13px;
+.beach-season{margin:0 0 15px}
+.beach-season div{padding:9px 0;border-top:1px solid var(--line)}
+.beach-season dt{font-weight:700;font-size:13px;color:var(--teal-deep)}
+.beach-season dd{margin:1px 0 0;color:#59686a;font-size:13px;line-height:1.6}
+.local-detail-link,.food-list a{
+  font-size:13px;
+  color:var(--teal-deep);
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.local-detail-link{display:inline-block;margin-top:4px}
+.local-detail-link:hover,.food-list a:hover{color:var(--ink)}
+.food-section{background:var(--teal-pale)}
+.food-card{background:var(--paper)}
+.food-list{margin:16px 0 0;padding:0;list-style:none}
+.food-list li{padding:12px 0;border-top:1px solid var(--line)}
+.food-list li:last-child{padding-bottom:0}
+.food-list a{display:inline-block;font-size:14px}
+.food-list span{display:block;margin:3px 0 0;color:#59686a;font-size:13px;line-height:1.6}
+.local-note{
+  max-width:820px;
+  margin:23px auto 0;
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+  line-height:1.7;
+}
+@media(max-width:1000px) and (min-width:761px){
+  .local-detail{padding:20px}
+  .local-detail h3{font-size:23px}
+}
+@media(max-width:760px){
+  .dog-feature{grid-template-columns:1fr;gap:23px;margin-bottom:28px}
+  .dog-feature-photo img{aspect-ratio:4/3}
+  .dog-feature-copy h2{font-size:clamp(34px,8vw,43px)}
+  .local-detail-grid{grid-template-columns:1fr;gap:14px}
+  .local-detail{padding:22px}
+  .local-detail h3{font-size:25px}
+  .local-note{text-align:left;margin-top:19px}
 }
 
 /* Booking panel */
@@ -831,13 +887,10 @@ section{padding:82px 0}
 
   .village-card p{font-size:12px}
 
-  .days-grid,
-  .practical-grid{
+  .days-grid{
     grid-template-columns:1fr;
     gap:18px;
   }
-
-  .practical-card{padding:24px}
 
   .cta{padding:58px 18px}
 
