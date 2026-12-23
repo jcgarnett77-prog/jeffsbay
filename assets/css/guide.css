@@ -313,11 +313,11 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 }
 
 /* Guest concierge: one compact entry and a separate experiences screen. */
-.guide-block.guide-concierge-driver{padding:22px 0 25px}
+.guide-block.guide-concierge-driver{padding:34px 0 25px}
 .guide-concierge-entry{display:grid;grid-template-columns:clamp(150px,30%,260px) minmax(0,1fr);align-items:stretch;background:var(--paper);border:1px solid var(--line);border-radius:7px;overflow:hidden;color:var(--ink);text-decoration:none}
 .guide-concierge-entry img{display:block;width:100%;height:100%;object-fit:cover;min-height:124px}
 .guide-concierge-entry-copy{padding:20px 23px;align-self:center}
-.guide-concierge-entry .guide-concierge-entry-copy h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 7px;line-height:1.15}
+.guide-concierge-entry .guide-concierge-entry-copy :is(h2,h3){font-size:clamp(22px,2.8vw,30px);margin:0 0 7px;line-height:1.15}
 .guide-concierge-entry-copy p{font-size:15px;line-height:1.5;color:var(--muted);margin:0 0 8px}
 .guide-concierge-entry-link{font-size:14px;font-weight:600;color:var(--teal-deep)}
 .guide-concierge-entry:hover{border-color:var(--teal)}
@@ -356,11 +356,11 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
  .guide-concierge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
- .guide-block.guide-concierge-driver{padding:16px 0 19px}
+ .guide-block.guide-concierge-driver{padding:26px 0 19px}
  .guide-concierge-entry{grid-template-columns:34% minmax(0,1fr)}
  .guide-concierge-entry img{min-height:0}
  .guide-concierge-entry-copy{padding:13px 12px}
- .guide-concierge-entry .guide-concierge-entry-copy h2{font-size:21px;margin-bottom:5px}
+ .guide-concierge-entry .guide-concierge-entry-copy :is(h2,h3){font-size:21px;margin-bottom:5px}
  .guide-concierge-entry-copy p{font-size:12.5px;line-height:1.45;margin-bottom:6px}
  .guide-concierge-entry-link{font-size:13px}
  .guide-concierge-back{margin-bottom:12px}
