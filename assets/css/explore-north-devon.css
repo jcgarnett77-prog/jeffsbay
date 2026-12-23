@@ -503,8 +503,9 @@ section{padding:82px 0}
 
 .village-card img{height:190px}
 
-/* Keep Bideford's useful information without a broken or inaccurate photograph. */
-.village-card--text{display:flex;align-items:center;background:var(--teal-pale)}
+/* Keep the Bideford card aligned until an authentic photograph is available. */
+.village-placeholder{position:relative;height:190px;background:var(--teal-pale);overflow:hidden}
+.village-placeholder::before{content:"";position:absolute;inset:0;background:url("/assets/images/footer-tidal-lines.webp") center bottom / 130% auto no-repeat;opacity:.55;pointer-events:none}
 
 .village-copy{padding:20px 19px 23px}
 
@@ -822,7 +823,7 @@ section{padding:82px 0}
     gap:11px;
   }
 
-  .village-card img{height:150px}
+  .village-card img,.village-placeholder{height:150px}
 
   .village-copy{padding:16px 14px 19px}
 
