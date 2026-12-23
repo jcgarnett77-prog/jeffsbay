@@ -12,6 +12,12 @@
 .guide-topic-card:hover .guide-topic-title{text-decoration:underline;text-underline-offset:3px}
 .guide-local-overview{width:min(1000px,calc(100% - 64px));margin:24px auto 8px}
 .guide-local-page > [hidden]{display:none!important}
+/* The concierge is a single full-width driver, using the same card style. */
+@media(min-width:761px){
+  .guide-topic-card.guide-topic-wide{grid-template-columns:clamp(150px,30%,260px) minmax(0,1fr) 30px;grid-template-rows:1fr;min-height:124px}
+  .guide-topic-wide .guide-topic-image{grid-column:auto;aspect-ratio:auto;align-self:stretch;min-height:124px}
+  .guide-topic-wide .guide-topic-copy{align-self:center}
+}
 /* Compact photo-led rows on phones and narrow tablets. */
 @media(max-width:760px){
   .guide-topic-grid{grid-template-columns:minmax(0,1fr);gap:9px}
