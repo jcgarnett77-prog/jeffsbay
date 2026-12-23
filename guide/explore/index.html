@@ -26,9 +26,16 @@ guide_section: house
 
 <script>
 (function(){
-  var key=location.hash.slice(1);
-  if(["shopping","transport","beach","activities","the-view"].indexOf(key)!==-1){
-    location.replace("/guide/house/#"+key);
+  function reveal(){
+    var id;
+    try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}
+    if(["shopping","transport","the-view","artwork","motorists"].indexOf(id)!==-1){
+      location.replace("/guide/house/#"+id);return;
+    }
+    var target=document.getElementById(id);
+    if(target&&target.tagName==="DETAILS"){target.open=true;target.scrollIntoView({block:"start"});}
   }
+  window.addEventListener("hashchange",reveal);
+  reveal();
 })();
 </script>

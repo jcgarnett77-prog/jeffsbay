@@ -11,6 +11,7 @@
   var stages = [
     { path: "/guide/", label: "Before arrival" },
     { path: "/guide/house/", label: "During your stay" },
+    { path: "/guide/explore/", label: "During your stay · Local guide", local: true },
     { path: "/guide/departure/", label: "Before departure" }
   ];
   var aliases = {
@@ -26,6 +27,10 @@
     guests: "extra additional guests visitors occupancy",
     dogs: "dogs pets dog friendly",
     food: "restaurants pubs eating out dinner lunch takeaway food fish chips",
+    "more-food": "restaurants pubs eating out dinner lunch",
+    takeaways: "takeaway takeaways delivery fish chips pizza chinese indian kebab",
+    beach: "beach sea tide tides swimming surf safety dog walks",
+    activities: "rainy day indoor outdoor activities sport attractions",
     shopping: "supermarket groceries food shops butcher",
     "check-in": "arrival checkin access checking in parking car address directions postcode travel navigate maps route satnav",
     packing: "packing what to bring essentials",
@@ -81,7 +86,7 @@
   function indexStage(stage, doc) {
     var main = doc.querySelector("#guide-main");
     if (!main) throw new Error("Guide content unavailable");
-    main.querySelectorAll(".guide-block[id]").forEach(function (section) {
+    main.querySelectorAll(stage.local ? "section[id]" : ".guide-block[id]").forEach(function (section) {
       var h2 = section.querySelector("h2");
       if (!h2) return;
       var title = tidy(h2.textContent);
@@ -115,7 +120,7 @@
           return response.text();
         }).then(function (html) { return new DOMParser().parseFromString(html, "text/html"); });
       return docPromise.then(function (doc) {
-        if (!doc.querySelector("#guide-main .guide-block[id]")) throw new Error("Guide unavailable");
+        if (!doc.querySelector(stage.local ? "#guide-main section[id]" : "#guide-main .guide-block[id]")) throw new Error("Guide unavailable");
         cache.set(stage.path, doc);
         return doc;
       });
