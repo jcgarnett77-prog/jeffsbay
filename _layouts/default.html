@@ -57,14 +57,16 @@
 </head>
 <body>
   {% if page.guest_guide %}
-  {% include guide-header.html %}
+    {% unless page.guide_contained %}{% include guide-header.html %}{% endunless %}
   {% else %}
   {% include header.html %}
   {% endif %}
   {{ content }}
   {% if page.guest_guide %}
-  {% include guide-footer.html %}
-  {% include guide-welcome.html %}
+    {% unless page.guide_contained %}
+      {% include guide-footer.html %}
+      {% include guide-welcome.html %}
+    {% endunless %}
   {% else %}
   {% include footer.html %}
   {% endif %}
