@@ -1005,3 +1005,13 @@ html:has(.guide-local-page){scroll-padding-top:16px}
 .guide-local-page .local-guest-map-row{display:flex;flex-wrap:wrap;gap:7px 15px;margin-top:8px}
 
 .guide-local-page .food-list .local-guest-map span{display:inline;margin:0;font-size:inherit;line-height:inherit;color:inherit}
+
+/* Focused guest-guide views: the page heading and introduction replace
+   the first marketing-style section heading. Keep later place headings. */
+.guide-local-page.guide-topic-view #food > .wrap > .section-heading,
+.guide-local-page.guide-topic-view #days-out > .wrap > .section-heading,
+.guide-local-page.guide-topic-view #westward-ho > .wrap > .westward-heading{display:none}
+.guide-local-page.guide-topic-view > :is(#food,#days-out,#westward-ho){padding-top:24px}
+@media(max-width:760px){
+  .guide-local-page.guide-topic-view > :is(#food,#days-out,#westward-ho){padding-top:18px}
+}
