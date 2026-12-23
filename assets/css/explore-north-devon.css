@@ -956,3 +956,32 @@ section{padding:82px 0}
   .brand,
   .main-nav a{transition:none}
 }
+
+/* Contained local-guide view: all location content is shared with the public page. */
+body:has(.guide-local-page){padding-bottom:0}
+html:has(.guide-local-page){scroll-padding-top:16px}
+.guide-local-page .guide-local-intro{padding:32px 0 30px;background:var(--paper);border-bottom:1px solid var(--line)}
+.guide-local-page .guide-local-intro .wrap,.guide-local-page .guide-local-end{width:min(1000px,calc(100% - 64px))}
+.guide-local-back{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin-bottom:19px;font-size:14px;font-weight:600;text-decoration:none;color:var(--teal-deep)}
+.guide-local-back:hover{text-decoration:underline;text-underline-offset:3px}
+.guide-local-page h1{font:400 clamp(38px,4.5vw,56px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.025em;color:var(--ink);margin:0 0 11px}
+.guide-local-page h1::after{content:"";display:block;width:42px;height:2px;margin-top:17px;background:var(--sand)}
+.guide-local-intro p{font-size:17px;line-height:1.65;max-width:680px;color:var(--muted);margin:0}
+.guide-local-page>.category-nav .category-inner{justify-content:center;flex-wrap:wrap;overflow:visible;padding-block:5px}
+.guide-local-page>.category-nav a{font-size:13px;letter-spacing:0;text-transform:none;padding:11px 15px;min-height:44px}
+.guide-local-page>section:not(.guide-local-intro){padding-block:48px}
+.guide-local-page .guide-local-end{padding-block:22px 30px}
+.guide-local-page .guide-local-end .guide-local-back{margin:0}
+@media(max-width:760px){
+ .guide-local-page .guide-local-intro{padding:23px 0 20px}
+ .guide-local-page .guide-local-intro .wrap,.guide-local-page .guide-local-end{width:calc(100% - 36px)}
+ .guide-local-back{margin-bottom:12px}
+ .guide-local-page h1{font-size:35px;margin-bottom:12px}
+ .guide-local-page h1::after{margin-top:13px}
+ .guide-local-intro p{font-size:15.5px}
+ .guide-local-page>.category-nav .category-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-block:6px}
+ .guide-local-page>.category-nav a{text-align:center;white-space:normal;font-size:12px;padding:10px 4px;display:flex;align-items:center;justify-content:center}
+ .guide-local-page>section:not(.guide-local-intro){padding-block:32px}
+ .guide-local-page .westward-heading h2,.guide-local-page .section-heading h2{font-size:34px}
+ .guide-local-page .section-heading{margin-bottom:25px}
+}

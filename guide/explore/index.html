@@ -1,4 +1,25 @@
-<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://www.jeffsbay.com/guide/house/"><meta http-equiv="refresh" content="0; url=/guide/house/#explore"><title>Jeffs Bay Guest Guide</title><script>
-(function(){var keys=["explore","shopping","transport","beach","activities","the-view"],map={},key=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(map,key))key=map[key];if(keys.indexOf(key)===-1)key="explore";location.replace("/guide/house/#"+key);})();
-</script></head><body><p>This information has moved to the <a href="/guide/house/#explore">Jeffs Bay Guest Guide</a>.</p></body></html>
+---
+layout: default
+title: "Explore North Devon | Jeffs Bay Guest Guide"
+description: "A local guide to Westward Ho!, the North Devon coast, villages, days out, food and drink and exploring with dogs."
+theme_color: "#f8f7f2"
+stylesheet: "/assets/css/explore-north-devon.css"
+og_image: "/assets/images/optimised/beach-walk-1920.webp"
+og_image_alt: "Westward Ho! beach"
+guest_guide: true
+guide_contained: true
+guide_section: house
+---
+<main class="guide-local-page" id="guide-main">
+  <section class="guide-local-intro">
+    <div class="wrap">
+      <a class="guide-local-back" href="/guide/house/#explore"><span aria-hidden="true">←</span> Back to guest guide</a>
+      <h1>Explore North Devon</h1>
+      <p>Find your favourite places, from beaches and coastal walks to beautiful harbour villages and days out.</p>
+    </div>
+  </section>
+  {% include explore-content.html %}
+  <div class="wrap guide-local-end">
+    <a class="guide-local-back" href="/guide/house/#explore"><span aria-hidden="true">←</span> Back to guest guide</a>
+  </div>
+</main>
