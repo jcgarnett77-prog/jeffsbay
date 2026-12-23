@@ -14,10 +14,13 @@ guide_section: house
   <section class="guide-local-intro">
     <div class="wrap">
       <a class="guide-local-back" href="/guide/house/#explore"><span aria-hidden="true">←</span> Back to guest guide</a>
-      <h1>Explore North Devon</h1>
-      <p>Find your favourite places, from beaches and coastal walks to beautiful harbour villages and days out.</p>
+      <h1 id="local-title">Explore North Devon</h1>
+      <p id="local-intro">Find your favourite places and things to do near Jeffs Bay.</p>
     </div>
   </section>
+  <div class="guide-local-overview" id="local-overview">
+    {% include guide-explore-drivers.html %}
+  </div>
   {% include explore-content.html %}
   <div class="wrap guide-local-end">
     <a class="guide-local-back" href="/guide/house/#explore"><span aria-hidden="true">←</span> Back to guest guide</a>
@@ -26,14 +29,45 @@ guide_section: house
 
 <script>
 (function(){
+  var main=document.getElementById("guide-main");
+  var title=document.getElementById("local-title");
+  var intro=document.getElementById("local-intro");
+  var overview=document.getElementById("local-overview");
+  var nav=main.querySelector(".category-nav");
+  var sections=Array.from(main.children).filter(function(el){return el.tagName==="SECTION"&&el.id;});
+  var groups={
+    food:{title:"Food & drink",description:"Discover our favourite restaurants, pubs and local produce, from Westward Ho! to neighbouring villages.",ids:["food"]},
+    activities:{title:"Things to do",description:"Find outdoor adventures, family attractions and ideas for days out, whatever the weather.",ids:["days-out"]},
+    places:{title:"Places to explore",description:"Discover our local seaside village, the coastline and North Devon's beautiful harbour villages.",ids:["westward-ho","coast","villages","dogs"]}
+  };
+  function getKey(){
+    try{return decodeURIComponent(location.hash.slice(1));}catch(e){return "";}
+  }
   function reveal(){
-    var id;
-    try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}
+    var id=getKey();
     if(["shopping","transport","the-view","artwork","motorists"].indexOf(id)!==-1){
       location.replace("/guide/house/#"+id);return;
     }
-    var target=document.getElementById(id);
-    if(target&&target.tagName==="DETAILS"){target.open=true;target.scrollIntoView({block:"start"});}
+    var target=id?document.getElementById(id):null;
+    var section=target?target.closest("section[id]"):null;
+    var groupKey=Object.keys(groups).find(function(key){
+      return section&&groups[key].ids.indexOf(section.id)!==-1;
+    });
+    if(!groupKey){
+      var selected=new URLSearchParams(location.search).get("topic");
+      if(Object.prototype.hasOwnProperty.call(groups,selected))groupKey=selected;
+    }
+    var group=groups[groupKey];
+    if(nav)nav.hidden=true;
+    overview.hidden=!!group;
+    sections.forEach(function(el){el.hidden=!group||group.ids.indexOf(el.id)===-1;});
+    title.textContent=group?group.title:"Explore North Devon";
+    intro.textContent=group?group.description:"Find your favourite places and things to do near Jeffs Bay.";
+    document.title=(group?group.title:"Explore North Devon")+" | Jeffs Bay Guest Guide";
+    if(target&&group&&section&&group.ids.indexOf(section.id)!==-1){
+      if(target.tagName==="DETAILS")target.open=true;
+      requestAnimationFrame(function(){target.scrollIntoView({block:"start",behavior:"instant"});});
+    }
   }
   window.addEventListener("hashchange",reveal);
   reveal();
