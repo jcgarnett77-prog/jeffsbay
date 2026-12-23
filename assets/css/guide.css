@@ -311,3 +311,72 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
   .guide-extension-card{padding:19px 17px}
   .guide-extension-card .guide-button{padding:10px 15px}
 }
+
+/* Guest concierge: one compact entry and a separate experiences screen. */
+.guide-block.guide-concierge-driver{padding:22px 0 25px}
+.guide-concierge-entry{display:grid;grid-template-columns:clamp(150px,30%,260px) minmax(0,1fr);align-items:stretch;background:var(--paper);border:1px solid var(--line);border-radius:7px;overflow:hidden;color:var(--ink);text-decoration:none}
+.guide-concierge-entry img{display:block;width:100%;height:100%;object-fit:cover;min-height:124px}
+.guide-concierge-entry-copy{padding:20px 23px;align-self:center}
+.guide-concierge-entry .guide-concierge-entry-copy h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 7px;line-height:1.15}
+.guide-concierge-entry-copy p{font-size:15px;line-height:1.5;color:var(--muted);margin:0 0 8px}
+.guide-concierge-entry-link{font-size:14px;font-weight:600;color:var(--teal-deep)}
+.guide-concierge-entry:hover{border-color:var(--teal)}
+.guide-concierge-entry:hover .guide-concierge-entry-link{text-decoration:underline;text-underline-offset:3px}
+.guide-concierge-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;text-decoration:none;color:var(--teal-deep);margin-bottom:19px;min-height:36px}
+.guide-concierge-back:hover{text-decoration:underline}
+.guide-concierge-page .guide-content{max-width:1000px}
+.guide-concierge-page .guide-concierge-choices{border-bottom:0;padding-bottom:22px}
+.guide-concierge-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.guide-concierge-card{min-width:0;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:7px;overflow:hidden;cursor:pointer}
+.guide-concierge-card:has(input:checked){border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.guide-concierge-card img{aspect-ratio:1.5;width:100%;object-fit:cover}
+.guide-concierge-card-content{display:flex;flex-direction:column;flex:1;padding:16px 15px 7px;min-width:0}
+.guide-concierge-card .guide-concierge-card-content h3{font-size:clamp(20px,2.1vw,25px);margin:0 0 7px;line-height:1.15}
+.guide-concierge-card .guide-concierge-provider{font-size:12px;font-weight:600;color:var(--teal-deep);margin:0 0 7px;line-height:1.35}
+.guide-concierge-card-content p:not(.guide-concierge-provider){font-size:14px;line-height:1.52;color:var(--muted);margin:0 0 13px;flex:1}
+.guide-concierge-select{display:flex;align-items:center;gap:7px;min-height:44px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--teal-deep);cursor:pointer}
+.guide-concierge-select input{accent-color:var(--teal-deep);margin:0;flex:0 0 17px;width:17px;height:17px}
+.guide-concierge-actions{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:24px;gap:10px}
+.guide-concierge-actions .guide-button{border-radius:5px;min-width:255px}
+.guide-concierge-actions p{font-size:13px;color:var(--muted);line-height:1.5;max-width:600px;margin:0}
+.guide-concierge-actions .guide-concierge-caption{font-size:11px}
+body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
+.guide-concierge-dialog:not([open]){display:none}
+.guide-concierge-dialog{width:min(460px,calc(100% - 30px));max-height:calc(100% - 36px);padding:23px;margin:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 10px 48px #23343830;overflow:auto}
+.guide-concierge-dialog::backdrop{background:#26343866}
+.guide-concierge-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.guide-concierge-dialog-heading h2{font:400 29px/1.15 Georgia,"Times New Roman",serif;margin:0}
+.guide-concierge-dialog p{font-size:14px;line-height:1.5;color:var(--muted);margin:12px 0}
+.guide-concierge-message-label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.guide-concierge-dialog textarea{display:block;width:100%;min-height:115px;resize:vertical;border:1px solid #adbfbb;border-radius:5px;padding:10px;font:16px/1.5 Arial,Helvetica,sans-serif;color:var(--ink);background:white}
+.guide-concierge-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+.guide-concierge-dialog-actions .guide-button{border-radius:5px;padding:10px 8px;cursor:pointer;font-family:inherit}
+.guide-concierge-dialog .guide-concierge-status:empty{display:none}
+@media(max-width:840px){
+ .guide-concierge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .guide-block.guide-concierge-driver{padding:16px 0 19px}
+ .guide-concierge-entry{grid-template-columns:34% minmax(0,1fr)}
+ .guide-concierge-entry img{min-height:0}
+ .guide-concierge-entry-copy{padding:13px 12px}
+ .guide-concierge-entry .guide-concierge-entry-copy h2{font-size:21px;margin-bottom:5px}
+ .guide-concierge-entry-copy p{font-size:12.5px;line-height:1.45;margin-bottom:6px}
+ .guide-concierge-entry-link{font-size:13px}
+ .guide-concierge-back{margin-bottom:12px}
+ .guide-concierge-grid{gap:10px}
+ .guide-concierge-card img{aspect-ratio:1.35}
+ .guide-concierge-card-content{padding:11px 10px 3px}
+ .guide-concierge-card .guide-concierge-card-content h3{font-size:20px;margin-bottom:5px}
+ .guide-concierge-card .guide-concierge-provider{font-size:11.5px}
+ .guide-concierge-card-content p:not(.guide-concierge-provider){font-size:13px;line-height:1.4;margin-bottom:9px}
+ .guide-concierge-select{font-size:11.5px;gap:5px}
+ .guide-concierge-actions .guide-button{width:100%;min-width:0}
+ .guide-concierge-dialog{padding:18px}
+ .guide-concierge-dialog-actions .guide-button{font-size:13px}
+}
+@media(max-width:350px){
+ .guide-concierge-grid{gap:8px}
+ .guide-concierge-card-content{padding:9px 8px 3px}
+ .guide-concierge-card .guide-concierge-card-content h3{font-size:18px}
+}

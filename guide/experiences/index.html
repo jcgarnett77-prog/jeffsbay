@@ -1,0 +1,124 @@
+---
+layout: default
+title: "Jeffs Bay Concierge | Jeffs Bay Guest Guide"
+description: "Discover local adventures and experiences to enjoy during your stay at Jeffs Bay."
+theme_color: "#f8f7f2"
+stylesheet: "/assets/css/guide.css"
+og_image: "/assets/images/concierge/concierge.jpg"
+og_image_alt: "Illustrative images of four holiday experiences"
+guest_guide: true
+guide_section: house
+---
+<main class="guide-main guide-concierge-page" id="guide-main">
+  <section class="guide-page-intro">
+    <div class="wrap">
+      <a class="guide-concierge-back" href="/guide/house/#concierge"><span aria-hidden="true">←</span> Back to during your stay</a>
+      <h1>Jeffs Bay Concierge</h1>
+      <p>A little adventure, a little indulgence. Discover experiences I can help you arrange, both here and around the coast.</p>
+    </div>
+  </section>
+  <div class="guide-content">
+    <section class="guide-block guide-concierge-choices" id="experiences">
+      <h2>Make more of your stay</h2>
+      <p class="guide-intro">Choose the experiences that interest you and I'll look into the options for your party.</p>
+      <div class="guide-concierge-grid">
+        <article class="guide-concierge-card">
+          <img src="/assets/images/concierge/surf.jpg" width="760" height="378" decoding="async" alt="Illustrative photograph of surfers heading into the waves">
+          <div class="guide-concierge-card-content">
+            <h3>Surf lessons</h3>
+            <p class="guide-concierge-provider">North Devon Surf School</p>
+            <p>Find your feet in the waves with lessons just around the corner in Westward Ho!</p>
+            <label class="guide-concierge-select"><input type="checkbox" value="surf lessons with North Devon Surf School" aria-label="Add surf lessons to enquiry"><span>Add to enquiry</span></label>
+          </div>
+        </article>
+        <article class="guide-concierge-card">
+          <img src="/assets/images/concierge/adventure.jpg" width="760" height="378" decoding="async" alt="Illustrative photograph of outdoor climbing">
+          <div class="guide-concierge-card-content">
+            <h3>Outdoor adventures</h3>
+            <p class="guide-concierge-provider">Skern Adventure</p>
+            <p>Take on a new challenge together at one of Skern Adventure's activity centres.</p>
+            <label class="guide-concierge-select"><input type="checkbox" value="activities at Skern Adventure" aria-label="Add outdoor adventures to enquiry"><span>Add to enquiry</span></label>
+          </div>
+        </article>
+        <article class="guide-concierge-card">
+          <img src="/assets/images/concierge/massage.jpg" width="760" height="381" loading="lazy" decoding="async" alt="Illustrative photograph of a massage treatment setup">
+          <div class="guide-concierge-card-content">
+            <h3>Massage</h3>
+            <p class="guide-concierge-provider">At Jeffs Bay</p>
+            <p>Take a moment to unwind with a treatment in the comfort of your holiday home.</p>
+            <label class="guide-concierge-select"><input type="checkbox" value="an in-house massage" aria-label="Add massage to enquiry"><span>Add to enquiry</span></label>
+          </div>
+        </article>
+        <article class="guide-concierge-card">
+          <img src="/assets/images/concierge/chef.jpg" width="760" height="381" loading="lazy" decoding="async" alt="Illustrative photograph of a chef preparing a meal">
+          <div class="guide-concierge-card-content">
+            <h3>Private chef</h3>
+            <p class="guide-concierge-provider">At Jeffs Bay</p>
+            <p>Celebrate a special occasion or enjoy a relaxed evening with a meal prepared for you.</p>
+            <label class="guide-concierge-select"><input type="checkbox" value="a private chef" aria-label="Add private chef to enquiry"><span>Add to enquiry</span></label>
+          </div>
+        </article>
+      </div>
+      <div class="guide-concierge-actions">
+        <a class="guide-button guide-concierge-enquire" id="concierge-enquire" href="https://wa.me/message/CZRC6M2XGX4YD1" target="_blank" rel="noopener"><span>Enquire via WhatsApp</span> <span aria-hidden="true">↗</span></a>
+        <p>All experiences are by arrangement and subject to availability. I'll confirm options and pricing with you before you commit.</p>
+        <p class="guide-concierge-caption">Images are illustrative.</p>
+      </div>
+    </section>
+    <a class="guide-concierge-back" href="/guide/house/#concierge"><span aria-hidden="true">←</span> Back to during your stay</a>
+  </div>
+</main>
+<dialog class="guide-concierge-dialog" id="concierge-dialog" aria-labelledby="concierge-dialog-title">
+  <div class="guide-concierge-dialog-heading">
+    <h2 id="concierge-dialog-title">Your enquiry</h2>
+    <button class="guide-contact-close" type="button" aria-label="Close enquiry">✕</button>
+  </div>
+  <p>Copy your message, then open WhatsApp and paste it into your chat with James.</p>
+  <label class="guide-concierge-message-label" for="concierge-message">Your message</label>
+  <textarea id="concierge-message" rows="5"></textarea>
+  <div class="guide-concierge-dialog-actions">
+    <button type="button" class="guide-button outline" id="concierge-copy">Copy message</button>
+    <a class="guide-button" href="https://wa.me/message/CZRC6M2XGX4YD1" target="_blank" rel="noopener">Open WhatsApp <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="guide-concierge-status" role="status" id="concierge-status" aria-live="polite"></p>
+</dialog>
+<script>
+(function(){
+  var choices=Array.from(document.querySelectorAll('.guide-concierge-card input[type="checkbox"]'));
+  var link=document.getElementById('concierge-enquire');
+  var dialog=document.getElementById('concierge-dialog');
+  var message=document.getElementById('concierge-message');
+  var copy=document.getElementById('concierge-copy');
+  var status=document.getElementById('concierge-status');
+  if(!link||!dialog||!message||!copy||!status)return;
+  function selections(){return choices.filter(function(c){return c.checked;}).map(function(c){return c.value;});}
+  function update(){
+    choices.forEach(function(c){c.nextElementSibling.textContent=c.checked?'Added to enquiry':'Add to enquiry';});
+    var count=selections().length;
+    link.firstElementChild.textContent='Enquire via WhatsApp'+(count?' ('+count+')':'');
+  }
+  function draft(){
+    var selected=selections();
+    var list=selected.length>1?selected.slice(0,-1).join(', ')+' and '+selected[selected.length-1]:selected[0];
+    return 'Hi James! We’d love to find out more about '+(list||'the experiences you can help arrange')+' during our stay at Jeffs Bay. Could you let us know the options and availability? Thanks!';
+  }
+  choices.forEach(function(c){c.addEventListener('change',update);c.closest('.guide-concierge-card').addEventListener('click',function(e){if(e.target.closest('label,input,a,button'))return;c.click();});});
+  update();
+  if(typeof dialog.showModal!=='function')return;
+  link.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    message.value=draft();
+    status.textContent='';
+    dialog.showModal();
+  });
+  copy.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(message.value).then(function(){status.textContent='Message copied. Open WhatsApp and paste it into your chat.';},function(){message.focus();message.select();status.textContent='Select and copy the message above, then open WhatsApp.';});
+    }else{message.focus();message.select();status.textContent='Select and copy the message above, then open WhatsApp.';}
+  });
+  dialog.querySelector('.guide-contact-close').addEventListener('click',function(){dialog.close();});
+  dialog.addEventListener('click',function(e){if(e.target===dialog){var r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+  dialog.addEventListener('close',function(){link.focus({preventScroll:true});});
+}());
+</script>
