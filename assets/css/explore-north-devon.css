@@ -503,6 +503,9 @@ section{padding:82px 0}
 
 .village-card img{height:190px}
 
+/* Keep Bideford's useful information without a broken or inaccurate photograph. */
+.village-card--text{display:flex;align-items:center;background:var(--teal-pale)}
+
 .village-copy{padding:20px 19px 23px}
 
 .village-number{

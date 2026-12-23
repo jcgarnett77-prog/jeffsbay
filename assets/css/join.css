@@ -27,6 +27,7 @@ body {
 
 /* GUEST CLUB HERO — follows the homepage's left-aligned composition */
 .banner {
+  --coastal-image:url("/assets/images/optimised/coastal-hero-1600.webp");
   min-height:620px;
   position:relative;
   display:flex;
@@ -36,7 +37,7 @@ body {
   background:
     linear-gradient(90deg,rgba(23,49,51,.62),rgba(23,49,51,.12) 78%),
     linear-gradient(0deg,rgba(23,49,51,.2),transparent 58%),
-    url("/coastal-hero.jpg") center 55% / cover no-repeat;
+    var(--coastal-image) center 55% / cover no-repeat;
 }
 
 .hero-content {
@@ -187,7 +188,7 @@ body {
 }
 
 @media(max-width:760px) {
-  .banner { min-height:560px; padding:0; background-position:center 55%; }
+  .banner { --coastal-image:url("/assets/images/optimised/coastal-hero-960.webp"); min-height:560px; padding:0; background-position:center 55%; }
   .hero-content {
     width:min(100% - 34px,600px);
     margin:auto;
