@@ -23,3 +23,12 @@ guide_section: house
     <a class="guide-local-back" href="/guide/house/#explore"><span aria-hidden="true">←</span> Back to guest guide</a>
   </div>
 </main>
+
+<script>
+(function(){
+  var key=location.hash.slice(1);
+  if(["shopping","transport","beach","activities","the-view"].indexOf(key)!==-1){
+    location.replace("/guide/house/#"+key);
+  }
+})();
+</script>
