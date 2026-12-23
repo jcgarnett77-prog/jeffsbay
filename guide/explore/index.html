@@ -65,7 +65,11 @@ guide_section: house
     intro.textContent=group?group.description:"Find your favourite places and things to do near Jeffs Bay.";
     document.title=(group?group.title:"Explore North Devon")+" | Jeffs Bay Guest Guide";
     if(target&&group&&section&&group.ids.indexOf(section.id)!==-1){
-      if(target.tagName==="DETAILS")target.open=true;
+      var detail=target.closest("details");
+      while(detail){
+        detail.open=true;
+        detail=detail.parentElement.closest("details");
+      }
       requestAnimationFrame(function(){target.scrollIntoView({block:"start",behavior:"instant"});});
     }
   }
