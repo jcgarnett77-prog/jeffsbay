@@ -1015,3 +1015,21 @@ html:has(.guide-local-page){scroll-padding-top:16px}
 @media(max-width:760px){
   .guide-local-page.guide-topic-view > :is(#food,#days-out,#westward-ho){padding-top:18px}
 }
+
+/* A warmer, branded food and drink view without a second heading. */
+.guide-local-page[data-guide-topic="food"]{background:var(--teal-pale);min-height:100vh}
+.guide-local-page[data-guide-topic="food"] .guide-local-intro{
+  background:linear-gradient(115deg,#d6e8e4 0%,#e7efeb 64%,#f1e8d9 100%);
+  border-bottom:1px solid #cadcd7
+}
+.guide-local-page[data-guide-topic="food"] h1{color:var(--teal-deep)}
+.guide-local-page[data-guide-topic="food"] .guide-local-intro p{color:#425e60}
+.guide-local-page[data-guide-topic="food"] #food > .wrap{width:min(1000px,calc(100% - 64px))}
+.guide-local-page[data-guide-topic="food"] .food-card{
+  background:var(--paper);border:1px solid #cfdcd7;border-top:3px solid var(--sand);
+  border-radius:7px
+}
+.guide-local-page[data-guide-topic="food"] .local-guest-extra{border-color:#cfdcd7}
+@media(max-width:760px){
+  .guide-local-page[data-guide-topic="food"] #food > .wrap{width:calc(100% - 36px)}
+}
