@@ -61,6 +61,7 @@ guide_section: house
     if(nav)nav.hidden=true;
     overview.hidden=!!group;
     main.classList.toggle("guide-topic-view",!!group);
+    main.dataset.guideTopic=groupKey||"";
     sections.forEach(function(el){el.hidden=!group||group.ids.indexOf(el.id)===-1;});
     title.textContent=group?group.title:"Explore North Devon";
     intro.textContent=group?group.description:"Find your favourite places and things to do near Jeffs Bay.";
