@@ -962,29 +962,51 @@ section{padding:88px 0}
 .life-follow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;flex-shrink:0}
 .life-back{margin-top:40px}
 .life-page{background:var(--ivory)}
+/* Roomier editorial cards on smaller screens. Explicit flex widths prevent
+   horizontal grid tracks from collapsing on mobile Safari. */
+@media(min-width:761px) and (max-width:1000px){
+  .life-grid-archive{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+  .life-grid-preview{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:0 0 14px}
+  .life-grid-preview .life-card{flex:0 0 calc(50% - 10px);min-width:0;scroll-snap-align:start}
+}
 @media(max-width:760px){
-  .life-section{padding:40px 0}
-  .life-head{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:22px}
-  .life-head h2{font-size:clamp(30px,8.2vw,37px)}
-  .life-head p{font-size:14px}
-  .life-all{justify-self:start;margin:0}
-  .life-grid-preview{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,82%);gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--sand) transparent;padding:5px 17px 14px 5px;margin: -5px -17px 0 -5px;scroll-padding-left:5px}
-  .life-grid-preview .life-card{scroll-snap-align:start}
-  .life-grid-preview .life-card-content{padding-top:12px}
-  .life-card h3{font-size:23px}
-  .life-card p{font-size:14px}
-  .life-grid-archive{grid-template-columns:1fr;gap:30px}
-  .life-grid-archive .life-card{scroll-margin-top:90px;padding-bottom:24px}
-  .life-page .life-hero{min-height:350px}
-  .life-page .life-hero .hero-content{padding:126px 0 38px}
+  .life-section{padding:48px 0 44px}
+  .life-head{display:flex;flex-direction:column;align-items:flex-start;gap:17px;margin-bottom:27px}
+  .life-head h2{font-size:clamp(30px,8.2vw,37px);margin-bottom:11px}
+  .life-head p{font-size:15px;line-height:1.7}
+  .life-all{margin:0}
+  .life-grid-preview{
+    display:flex;align-items:flex-start;gap:16px;
+    overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:var(--sand) transparent;
+    margin-right:-17px;padding:0 17px 16px 0;
+  }
+  .life-grid-preview .life-card{
+    flex:0 0 calc(100% - 20px);width:calc(100% - 20px);
+    min-width:0;scroll-snap-align:start;
+  }
+  .life-grid-preview .life-card-content{padding-top:16px}
+  .life-card-image{aspect-ratio:4/3}
+  .life-card-content{padding:16px 0 0}
+  .life-card-meta{font-size:12px;line-height:1.55}
+  .life-card h3{font-size:25px;line-height:1.22;margin:8px 0 10px}
+  .life-card p{font-size:15px;line-height:1.7;margin-bottom:14px}
+  .life-card-arrow{font-size:14px}
+  .life-grid-archive{grid-template-columns:minmax(0,1fr);gap:32px}
+  .life-grid-archive .life-card{scroll-margin-top:90px;padding-bottom:28px}
+  .life-page .life-hero{min-height:420px}
+  .life-page .life-hero .hero-content{padding:135px 0 46px}
   .life-page .life-hero .hero-photo img{object-position:58% 54%}
-  .life-page .life-hero h1{font-size:clamp(39px,10vw,49px)}
-  .life-follow{gap:18px}
-  .life-back{margin-top:26px}
+  .life-page .life-hero h1{font-size:clamp(39px,10vw,49px);margin:16px 0}
+  .life-page .life-hero p{font-size:15px;line-height:1.65}
+  .life-follow{gap:20px}
+  .life-back{margin-top:32px}
   body:has(.life-page){padding-bottom:0}
+}
+@media(max-width:380px){
+  .life-grid-preview{margin-right:-13px;padding-right:13px}
 }
 @media(prefers-reduced-motion:reduce){
   .life-card-image img{transition:none}
 }
-
-@media(max-width:380px){.life-grid-preview{margin-right:-13px;padding-right:13px}}
