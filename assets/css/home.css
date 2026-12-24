@@ -930,3 +930,61 @@ section{padding:88px 0}
       linear-gradient(180deg,rgba(20,43,45,.66),rgba(20,43,45,.50) 13%,transparent 34%);
   }
 }
+
+/* LIFE ON THE COAST — curated stories, shared by the homepage and journal */
+.life-section{background:var(--ivory);padding:58px 0 62px}
+.life-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:28px}
+.life-head h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(32px,3.5vw,43px);line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin:0 0 9px}
+.life-head p{font-size:15px;line-height:1.65;color:#526365;margin:0}
+.life-all{white-space:nowrap;flex-shrink:0;margin-bottom:3px}
+.life-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.life-card{min-width:0;scroll-margin-top:110px}
+.life-card-link{display:block;text-decoration:none;color:inherit}
+.life-card-image{margin:0;overflow:hidden;border-radius:4px;aspect-ratio:4/3;background:var(--sand-pale)}
+.life-card-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.life-card-link:hover .life-card-image img{transform:scale(1.025)}
+.life-card-link:focus-visible{outline:2px solid var(--teal-deep);outline-offset:5px;border-radius:4px}
+.life-card-content{padding:14px 0 0}
+.life-card-meta{font-size:11px;color:var(--teal-deep);font-weight:700;line-height:1.5;letter-spacing:.035em}
+.life-card-meta span{margin:0 3px;color:var(--sand)}
+.life-card h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(21px,2.2vw,26px);line-height:1.2;color:var(--ink);letter-spacing:-.015em;margin:7px 0 8px}
+.life-card p{font-size:14px;line-height:1.65;color:#526365;margin:0 0 11px}
+.life-card-arrow{font-size:13px;line-height:1.5;font-weight:700;color:var(--teal-deep);text-decoration:underline;text-underline-offset:4px}
+.life-card-link:hover .life-card-arrow{color:var(--ink)}
+.life-page .life-hero{min-height:420px}
+.life-page .life-hero .hero-photo img{object-position:50% 53%}
+.life-page .life-hero .hero-content{max-width:none;padding:145px 0 60px}
+.life-page .life-hero h1{font-size:clamp(43px,5.4vw,68px)}
+.life-page .life-hero p{margin-bottom:0}
+.life-archive{padding-top:56px;padding-bottom:54px}
+.life-grid-archive{row-gap:40px}
+.life-grid-archive .life-card{border-bottom:1px solid var(--line);padding-bottom:22px}
+.life-follow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;flex-shrink:0}
+.life-back{margin-top:40px}
+.life-page{background:var(--ivory)}
+@media(max-width:760px){
+  .life-section{padding:40px 0}
+  .life-head{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:22px}
+  .life-head h2{font-size:clamp(30px,8.2vw,37px)}
+  .life-head p{font-size:14px}
+  .life-all{justify-self:start;margin:0}
+  .life-grid-preview{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,82%);gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--sand) transparent;padding:5px 17px 14px 5px;margin: -5px -17px 0 -5px;scroll-padding-left:5px}
+  .life-grid-preview .life-card{scroll-snap-align:start}
+  .life-grid-preview .life-card-content{padding-top:12px}
+  .life-card h3{font-size:23px}
+  .life-card p{font-size:14px}
+  .life-grid-archive{grid-template-columns:1fr;gap:30px}
+  .life-grid-archive .life-card{scroll-margin-top:90px;padding-bottom:24px}
+  .life-page .life-hero{min-height:350px}
+  .life-page .life-hero .hero-content{padding:126px 0 38px}
+  .life-page .life-hero .hero-photo img{object-position:58% 54%}
+  .life-page .life-hero h1{font-size:clamp(39px,10vw,49px)}
+  .life-follow{gap:18px}
+  .life-back{margin-top:26px}
+  body:has(.life-page){padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .life-card-image img{transition:none}
+}
+
+@media(max-width:380px){.life-grid-preview{margin-right:-13px;padding-right:13px}}

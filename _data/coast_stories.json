@@ -1,0 +1,44 @@
+[
+  {
+    "id": "festive-welcome",
+    "category": "At Jeffs Bay",
+    "date": "23 December 2026",
+    "title": "Ready for our festive guests",
+    "image": "/assets/images/coast/festive-welcome.webp",
+    "alt": "A personal Jeffs Bay welcome card and a bottle of festive fizz on the kitchen island",
+    "position": "50% 48%",
+    "summary": "From the beach to the finishing touches, a little look behind the scenes before our Christmas guests arrive.",
+    "body": "The beach is just steps away, the house is ready for Christmas, and a personal welcome card and a little festive fizz are waiting on the kitchen island. We shared a walkthrough of Jeffs Bay to show the small details that make arriving feel special.",
+    "link": "https://www.instagram.com/jeffs.bay/",
+    "link_label": "Find our festive reel on Instagram",
+    "external": true
+  },
+  {
+    "id": "winter-in-westward-ho",
+    "category": "Around the coast",
+    "date": "December 2026",
+    "title": "Christmas by the sea",
+    "image": "/assets/images/optimised/westward-ho-shops-960.webp",
+    "alt": "Colourful Westward Ho! shops and the village Christmas tree beside the green",
+    "position": "center",
+    "summary": "A moment from the village, just a short stroll from Jeffs Bay.",
+    "body": "There is something lovely about the coast in winter: crisp sea air, colourful village shops and quiet moments to enjoy the view. The Christmas tree on the green is a reminder that Westward Ho! has a charm of its own beyond the summer months.",
+    "link": "/explore-north-devon.html",
+    "link_label": "Explore Westward Ho! and beyond",
+    "external": false
+  },
+  {
+    "id": "clovelly-at-christmas",
+    "category": "Days out",
+    "date": "December 2026",
+    "title": "A festive wander through Clovelly",
+    "image": "/assets/images/optimised/clovelly-960.webp",
+    "alt": "A daytime view of Clovelly's historic harbour and hillside cottages",
+    "position": "50% 56%",
+    "summary": "A favourite North Devon village, with a little extra magic over Christmas.",
+    "body": "A recent evening walk through Clovelly, with its cobbled streets and Christmas lights, was a lovely reminder of what makes North Devon special throughout the year. We shared a short reel of the lights on Instagram; this daytime view shows the village's beautiful harbour.",
+    "link": "https://www.instagram.com/jeffs.bay/",
+    "link_label": "Find our Clovelly reel on Instagram",
+    "external": true
+  }
+]

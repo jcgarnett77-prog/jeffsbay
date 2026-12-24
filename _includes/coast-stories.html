@@ -1,0 +1,29 @@
+{% assign coast_stories = site.data.coast_stories %}
+{% if include.preview %}
+  {% assign coast_stories = coast_stories | slice: 0, 3 %}
+{% endif %}
+<div class="life-grid{% if include.preview %} life-grid-preview{% else %} life-grid-archive{% endif %}">
+  {% for story in coast_stories %}
+    <article class="life-card"{% unless include.preview %} id="{{ story.id }}"{% endunless %}>
+      {% if include.preview %}
+      <a class="life-card-link" href="/life-on-the-coast.html#{{ story.id }}">
+      {% endif %}
+        <figure class="life-card-image">
+          <img src="{{ story.image }}" alt="{{ story.alt | escape }}" loading="lazy" decoding="async" style="object-position:{{ story.position | default: 'center' }}">
+        </figure>
+        <div class="life-card-content">
+          <div class="life-card-meta">{{ story.category }} <span aria-hidden="true">·</span> {{ story.date }}</div>
+          <h3>{{ story.title }}</h3>
+          <p>{% if include.preview %}{{ story.summary }}{% else %}{{ story.body }}{% endif %}</p>
+          {% if include.preview %}
+          <span class="life-card-arrow" aria-hidden="true">Read more →</span>
+          {% else %}
+          {% if story.link %}
+          <a class="home-experience-link" href="{{ story.link }}"{% if story.external %} target="_blank" rel="noopener"{% endif %}>{{ story.link_label }} <span aria-hidden="true">{% if story.external %}↗{% else %}→{% endif %}</span></a>
+          {% endif %}
+          {% endif %}
+        </div>
+      {% if include.preview %}</a>{% endif %}
+    </article>
+  {% endfor %}
+</div>
