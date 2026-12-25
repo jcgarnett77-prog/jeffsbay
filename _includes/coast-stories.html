@@ -1,37 +1,14 @@
-{% assign coast_stories = site.data.coast_stories %}
-{% if include.preview %}
-  {% assign coast_stories = coast_stories | slice: 0, 3 %}
-{% endif %}
-<div class="life-grid{% if include.preview %} life-grid-preview{% else %} life-grid-archive{% endif %}">
+{% assign coast_stories = site.data.coast_stories | slice: 0, 5 %}
+<div class="life-grid" role="region" aria-label="Latest moments from Jeffs Bay" tabindex="0">
   {% for story in coast_stories %}
-    <article class="life-card"{% unless include.preview %} id="{{ story.id }}"{% endunless %}>
-      {% if include.preview %}
-      {% if story.external and story.link %}
-      <a class="life-card-link" href="{{ story.link }}" target="_blank" rel="noopener">
-      {% else %}
-      <a class="life-card-link" href="/life-on-the-coast.html#{{ story.id }}">
-      {% endif %}
-      {% endif %}
-        <figure class="life-card-image{% if story.portrait %} life-card-image-portrait{% endif %}{% if story.tone %} tone-{{ story.tone }}{% endif %}">
-          <img src="{{ story.image }}" alt="{{ story.alt | escape }}" loading="lazy" decoding="async" style="object-position:{{ story.position | default: 'center' }}">
-        </figure>
-        <div class="life-card-content">
-          <div class="life-card-meta">{{ story.category }} <span aria-hidden="true">·</span> {{ story.date }}</div>
-          <h3>{{ story.title }}</h3>
-          <p>{% if include.preview %}{{ story.summary }}{% else %}{{ story.body }}{% endif %}</p>
-          {% if include.preview %}
-          {% if story.external and story.link %}
-          <span class="life-card-arrow">{% if story.link contains '/reel/' %}Watch reel{% else %}View post{% endif %} <span aria-hidden="true">↗</span></span>
-          {% else %}
-          <span class="life-card-arrow" aria-hidden="true">Read more →</span>
-          {% endif %}
-          {% else %}
-          {% if story.link %}
-          <a class="home-experience-link" href="{{ story.link }}"{% if story.external %} target="_blank" rel="noopener"{% endif %}>{{ story.link_label }} <span aria-hidden="true">{% if story.external %}↗{% else %}→{% endif %}</span></a>
-          {% endif %}
-          {% endif %}
-        </div>
-      {% if include.preview %}</a>{% endif %}
+    <article class="life-card">
+      <figure class="life-card-image{% if story.portrait %} life-card-image-portrait{% endif %}{% if story.tone %} tone-{{ story.tone }}{% endif %}">
+        <img src="{{ story.image }}" alt="{{ story.alt | escape }}" loading="lazy" decoding="async" style="object-position:{{ story.position | default: 'center' }}">
+      </figure>
+      <div class="life-card-content">
+        <h3>{{ story.title }}</h3>
+        <p>{{ story.summary }}</p>
+      </div>
     </article>
   {% endfor %}
 </div>

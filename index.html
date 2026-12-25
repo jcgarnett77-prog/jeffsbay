@@ -5,7 +5,7 @@ description: "Enjoy a stylish seafront holiday home in Westward Ho!, North Devon
 theme_color: "#408d93"
 og_image: "/lounge.jpg"
 og_image_alt: "The light-filled lounge at Jeffs Bay, a seafront holiday home in Westward Ho!, North Devon"
-stylesheet: "/assets/css/home.css?v=20261225-coast-smaller"
+stylesheet: "/assets/css/home.css?v=20261225-coast-social"
 ---
 <main id="top">
 
@@ -207,11 +207,25 @@ stylesheet: "/assets/css/home.css?v=20261225-coast-smaller"
     <div class="life-head">
       <div>
         <h2 id="life-home-title">Life on the coast.</h2>
-        <p>Little moments, local discoveries and what's new at Jeffs Bay.</p>
+        <p>A little inspiration from Jeffs Bay and beyond. Follow us for more coastal moments, local discoveries and news.</p>
       </div>
-      <a class="home-experience-link life-all" href="/life-on-the-coast.html">View all updates <span aria-hidden="true">→</span></a>
+      <div class="life-follow" aria-label="Follow Jeffs Bay on social media">
+        <a class="life-social-link" href="https://www.instagram.com/jeffs.bay/" target="_blank" rel="noopener" aria-label="Follow Jeffs Bay on Instagram">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <defs><radialGradient id="life-ig-gradient" cx="28%" cy="102%" r="113%"><stop offset="0" stop-color="#ffdf80"/><stop offset=".35" stop-color="#f77737"/><stop offset=".6" stop-color="#e1306c"/><stop offset=".83" stop-color="#c13584"/><stop offset="1" stop-color="#515bd4"/></radialGradient></defs>
+            <rect width="24" height="24" rx="6" fill="url(#life-ig-gradient)"/><rect x="4.8" y="4.8" width="14.4" height="14.4" rx="4.1" fill="none" stroke="#fff" stroke-width="1.75"/><circle cx="12" cy="12" r="3.7" fill="none" stroke="#fff" stroke-width="1.75"/><circle cx="16.7" cy="7.4" r="1.1" fill="#fff"/>
+          </svg>
+          Instagram
+        </a>
+        <a class="life-social-link" href="https://www.facebook.com/jeffsbay" target="_blank" rel="noopener" aria-label="Follow Jeffs Bay on Facebook">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="12" fill="#0866ff"/><path fill="#fff" d="M13.94 23.84v-8.38h2.79l.53-3.46h-3.32V9.75c0-.95.47-1.87 1.95-1.87h1.52V4.93s-1.38-.24-2.7-.24c-2.75 0-4.55 1.66-4.55 4.68V12H7.1v3.46h3.06v8.38a12.14 12.14 0 0 0 3.78 0Z"/>
+          </svg>
+          Facebook
+        </a>
+      </div>
     </div>
-    {% include coast-stories.html preview=true %}
+    {% include coast-stories.html %}
   </div>
 </section>
 
