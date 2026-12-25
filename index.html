@@ -6,6 +6,7 @@ theme_color: "#408d93"
 og_image: "/lounge.jpg"
 og_image_alt: "The light-filled lounge at Jeffs Bay, a seafront holiday home in Westward Ho!, North Devon"
 stylesheet: "/assets/css/home.css?v=20261225-coast-social"
+show_social_showcase: false
 ---
 <main id="top">
 
@@ -202,6 +203,7 @@ stylesheet: "/assets/css/home.css?v=20261225-coast-social"
 
 
 
+{% if page.show_social_showcase %}
 <section class="life-section" id="life-on-the-coast" aria-labelledby="life-home-title">
   <div class="wrap">
     <div class="life-head">
@@ -228,6 +230,7 @@ stylesheet: "/assets/css/home.css?v=20261225-coast-social"
     {% include coast-stories.html %}
   </div>
 </section>
+{% endif %}
 
 <section class="cta">
 
