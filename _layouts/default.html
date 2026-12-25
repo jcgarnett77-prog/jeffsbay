@@ -53,7 +53,11 @@
   })();
   </script>
   <link rel="stylesheet" href="{{ page.stylesheet }}{% if page.guest_guide %}?v={{ site.time | date: '%s' }}{% endif %}">
-  <link rel="stylesheet" href="/assets/css/shared.css?v=20261225-navlogo1">
+  <link rel="stylesheet" href="/assets/css/shared.css?v={% if page.guest_guide %}{{ site.time | date: '%s' }}{% else %}20261225-navlogo1{% endif %}">
+  {% if page.guest_guide %}
+  <link rel="stylesheet" href="/assets/css/guide-offline.css?v={{ site.time | date: '%s' }}">
+  <script src="/assets/js/guide-offline.js?v={{ site.time | date: '%s' }}" defer></script>
+  {% endif %}
   <style>
     .footer-brand { letter-spacing: .14em; color: #fff; }
   </style>
@@ -64,6 +68,7 @@
   {% else %}
   {% include header.html %}
   {% endif %}
+  {% if page.guest_guide %}<p id="guide-offline-banner" class="guide-offline-banner" role="status" hidden>You’re offline. WhatsApp, maps and booking links need an internet connection.</p>{% endif %}
   {{ content }}
   {% if page.guest_guide %}
     {% unless page.guide_contained %}

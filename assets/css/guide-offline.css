@@ -1,0 +1,5 @@
+/* Only loaded by the guest guide. */
+.guide-offline-banner[hidden],.guide-offline-status[hidden]{display:none}
+.guide-offline-banner{margin:0;padding:10px 18px;background:#eef5f3;color:#234f53;font:500 13px/1.5 Arial,Helvetica,sans-serif;text-align:center;border-bottom:1px solid #dce9e4}
+.guide-page-intro .guide-offline-status{margin:5px 0 0;color:#697477;font:500 13px/1.5 Arial,Helvetica,sans-serif}
+.guide-page-intro .guide-offline-status[data-ready="true"]{color:#286d73}
