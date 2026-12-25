@@ -14,20 +14,6 @@
     "external": true
   },
   {
-    "id": "winter-in-westward-ho",
-    "category": "Around the coast",
-    "date": "December 2026",
-    "title": "Christmas by the sea",
-    "image": "/assets/images/optimised/westward-ho-shops-960.webp",
-    "alt": "Colourful Westward Ho! shops and the village Christmas tree beside the green",
-    "position": "center",
-    "summary": "Colourful village shops, a Christmas tree on the green and a little festive cheer, just a short stroll from Jeffs Bay.",
-    "body": "Colourful shops, a Christmas tree on the green and crisp sea air make Westward Ho! a lovely place to explore in winter, just steps from Jeffs Bay.",
-    "link": "/explore-north-devon.html",
-    "link_label": "Explore Westward Ho! and beyond",
-    "external": false
-  },
-  {
     "id": "clovelly-at-christmas",
     "category": "Days out",
     "date": "December 2026",
