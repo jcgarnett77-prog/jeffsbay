@@ -14,6 +14,9 @@
   transition:width .4s cubic-bezier(.22,.61,.36,1),flex-basis .4s cubic-bezier(.22,.61,.36,1);
 }
 .site-header .brand img{display:block;width:100%;height:auto;object-fit:contain}
+.site-header .brand .brand-logo-scrolled{display:none}
+.site-header.scrolled .brand .brand-logo-default{display:none}
+.site-header.scrolled .brand .brand-logo-scrolled{display:block}
 .site-header .navlinks{
   display:flex;align-items:center;gap:34px;margin-left:auto;font-size:16px;letter-spacing:.045em;white-space:nowrap;
 }
