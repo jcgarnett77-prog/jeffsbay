@@ -27,7 +27,7 @@
 .site-header .navlinks a:hover{opacity:.75}
 .site-header .nav-cta{
   display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:28px;
-  padding:13px 19px;border-radius:3px;background:var(--teal,#408d93);
+  padding:13px 19px;border-radius:3px;background:#347b81;
   color:#fff;font-size:13px;font-weight:700;letter-spacing:.025em;
   text-decoration:none;white-space:nowrap;transition:background .25s ease,transform .25s ease;
 }
@@ -169,3 +169,10 @@
   .footer-main{gap:18px}
   .footer-heading{font-size:12px}
 }
+
+/* Keyboard-only accessibility improvements; hidden during normal browsing. */
+.site-skip{position:fixed;z-index:1001;left:16px;top:12px;padding:9px 16px;background:#fff;color:#263438;border-radius:3px;font-weight:700;transform:translateY(-200%)}
+.site-skip:focus{transform:none;outline:3px solid #286d73;outline-offset:3px}
+.site-header a:focus-visible,.footer a:focus-visible{outline:3px solid #286d73;outline-offset:3px;box-shadow:0 0 0 2px #fff}
+/* Slightly deepen the standard teal button for accessible white text. */
+.btn{background:#347b81;border-color:#347b81}
