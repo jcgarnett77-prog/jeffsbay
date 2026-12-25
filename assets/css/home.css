@@ -966,8 +966,8 @@ section{padding:88px 0}
 .life-card-link:hover .life-card-arrow{color:var(--ink)}
 .life-page .life-hero{min-height:420px}
 .life-page .life-hero .hero-photo img{object-position:50% 53%}
-.life-page .life-hero .hero-content{max-width:none;padding:145px 0 60px}
-.life-page .life-hero h1{font-size:clamp(43px,5.4vw,68px)}
+.life-page .life-hero .hero-content{max-width:690px;padding:155px 0 60px}
+.life-page .life-hero h1{font-size:clamp(44px,6vw,72px)}
 .life-page .life-hero p{margin-bottom:0}
 .life-archive{padding-top:56px;padding-bottom:54px}
 .life-grid-archive{row-gap:40px}
@@ -1009,10 +1009,10 @@ section{padding:88px 0}
   .life-grid-archive{grid-template-columns:minmax(0,1fr);gap:32px}
   .life-grid-archive .life-card{scroll-margin-top:90px;padding-bottom:28px}
   .life-page .life-hero{min-height:420px}
-  .life-page .life-hero .hero-content{padding:135px 0 46px}
+  .life-page .life-hero .hero-content{padding:145px 0 48px}
   .life-page .life-hero .hero-photo img{object-position:58% 54%}
-  .life-page .life-hero h1{font-size:clamp(39px,10vw,49px);margin:16px 0}
-  .life-page .life-hero p{font-size:15px;line-height:1.65}
+  .life-page .life-hero h1{font-size:clamp(40px,10.2vw,48px);margin:13px 0 14px}
+  .life-page .life-hero p{font-size:14px;line-height:1.65}
   .life-follow{gap:20px}
   .life-back{margin-top:32px}
   body:has(.life-page){padding-bottom:0}
