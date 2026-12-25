@@ -8,7 +8,7 @@
       {% if include.preview %}
       <a class="life-card-link" href="/life-on-the-coast.html#{{ story.id }}">
       {% endif %}
-        <figure class="life-card-image">
+        <figure class="life-card-image{% if story.portrait %} life-card-image-portrait{% endif %}"{% if story.portrait %} style="--story-image:url('{{ story.image }}')"{% endif %}>
           <img src="{{ story.image }}" alt="{{ story.alt | escape }}" loading="lazy" decoding="async" style="object-position:{{ story.position | default: 'center' }}">
         </figure>
         <div class="life-card-content">

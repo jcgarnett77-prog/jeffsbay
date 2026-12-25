@@ -34,11 +34,12 @@
     "title": "Clovelly at Christmas",
     "image": "/assets/images/coast/clovelly-christmas.webp",
     "alt": "Clovelly's cobbled village street lit by colourful Christmas lights at night",
-    "position": "50% 38%",
+    "position": "50% 42%",
     "summary": "An evening wander through the historic village’s cobbled streets, brought to life by twinkling Christmas lights.",
     "body": "Clovelly’s cobbled streets look especially magical by night with colourful Christmas lights. This moment is from the festive reel we shared on Instagram.",
     "link": "https://www.instagram.com/jeffs.bay/",
     "link_label": "Find our Clovelly reel on Instagram",
-    "external": true
+    "external": true,
+    "portrait": true
   }
 ]
