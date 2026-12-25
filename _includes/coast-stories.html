@@ -6,7 +6,11 @@
   {% for story in coast_stories %}
     <article class="life-card"{% unless include.preview %} id="{{ story.id }}"{% endunless %}>
       {% if include.preview %}
+      {% if story.external and story.link %}
+      <a class="life-card-link" href="{{ story.link }}" target="_blank" rel="noopener">
+      {% else %}
       <a class="life-card-link" href="/life-on-the-coast.html#{{ story.id }}">
+      {% endif %}
       {% endif %}
         <figure class="life-card-image{% if story.portrait %} life-card-image-portrait{% endif %}{% if story.tone %} tone-{{ story.tone }}{% endif %}">
           <img src="{{ story.image }}" alt="{{ story.alt | escape }}" loading="lazy" decoding="async" style="object-position:{{ story.position | default: 'center' }}">
@@ -16,7 +20,11 @@
           <h3>{{ story.title }}</h3>
           <p>{% if include.preview %}{{ story.summary }}{% else %}{{ story.body }}{% endif %}</p>
           {% if include.preview %}
+          {% if story.external and story.link %}
+          <span class="life-card-arrow">{% if story.link contains '/reel/' %}Watch reel{% else %}View post{% endif %} <span aria-hidden="true">↗</span></span>
+          {% else %}
           <span class="life-card-arrow" aria-hidden="true">Read more →</span>
+          {% endif %}
           {% else %}
           {% if story.link %}
           <a class="home-experience-link" href="{{ story.link }}"{% if story.external %} target="_blank" rel="noopener"{% endif %}>{{ story.link_label }} <span aria-hidden="true">{% if story.external %}↗{% else %}→{% endif %}</span></a>
