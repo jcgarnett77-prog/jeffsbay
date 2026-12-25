@@ -1019,16 +1019,16 @@ section{padding:88px 0}
 /* Keep the section heading aligned with the main site container.
    Limit only the card columns, not the surrounding content. */
 @media(min-width:1001px){
-  .life-grid{grid-template-columns:repeat(3,minmax(0,320px));justify-content:start}
+  .life-grid{grid-template-columns:repeat(3,minmax(0,280px));justify-content:start}
 }
 @media(min-width:761px) and (max-width:1000px){
-  .life-grid-archive{grid-template-columns:repeat(2,minmax(0,320px));justify-content:start}
-  .life-grid-preview .life-card{flex:0 0 min(320px,calc(50% - 10px))}
+  .life-grid-archive{grid-template-columns:repeat(2,minmax(0,280px));justify-content:start}
+  .life-grid-preview .life-card{flex:0 0 min(280px,calc(50% - 10px))}
 }
 @media(max-width:760px){
   .life-grid-preview .life-card{
-    flex:0 0 min(300px,calc(100% - 20px));
-    width:min(300px,calc(100% - 20px));
+    flex:0 0 min(265px,calc(100% - 20px));
+    width:min(265px,calc(100% - 20px));
   }
-  .life-grid-archive .life-card{width:100%;max-width:320px;margin-inline:0}
+  .life-grid-archive .life-card{width:100%;max-width:280px;margin-inline:0}
 }
