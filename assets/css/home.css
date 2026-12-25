@@ -943,17 +943,25 @@ section{padding:88px 0}
 .life-card-image{margin:0;overflow:hidden;border-radius:4px;aspect-ratio:4/3;background:var(--sand-pale)}
 .life-card-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .life-card-link:hover .life-card-image img{transform:scale(1.025)}
-/* Preserve the vertical reel composition without enlarging it to fill a landscape card. */
-.life-card-image-portrait{position:relative;isolation:isolate;background:#161b20}
+/* Matching editorial covers for portrait reels: real photography on the
+   Jeffs Bay coastal palette, with subtle brand artwork and no blurred crop. */
+.life-card-image-portrait{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(130deg,#234f53 0%,#32676b 100%);
+  border:1px solid rgba(35,79,83,.15);
+}
 .life-card-image-portrait::before{
-  content:"";position:absolute;inset:-18px;
-  background-image:var(--story-image);background-position:50% 42%;background-size:cover;
-  filter:blur(18px);opacity:.44;z-index:0;
+  content:"";position:absolute;inset:0;
+  background:url("/assets/images/footer-tidal-lines.webp") center bottom / 130% auto no-repeat;
+  opacity:.32;z-index:0;pointer-events:none;
 }
 .life-card-image-portrait img{
-  position:relative;z-index:1;width:57%;height:100%;margin:0 auto;
-  object-fit:cover;box-shadow:0 0 20px rgba(0,0,0,.3);
+  position:relative;z-index:1;flex:0 0 54%;width:54%;height:94%;margin:0;
+  object-fit:cover;border-radius:3px;border:1px solid rgba(229,201,155,.36);
+  box-shadow:0 6px 24px rgba(14,34,37,.25);
 }
+.life-card-image-portrait.tone-warm img{filter:brightness(1.08) contrast(1.025) saturate(.96)}
+.life-card-image-portrait.tone-night img{filter:brightness(1.16) contrast(1.025) saturate(1.07)}
 .life-card-link:hover .life-card-image-portrait img{transform:none}
 
 .life-card-link:focus-visible{outline:2px solid var(--teal-deep);outline-offset:5px;border-radius:4px}

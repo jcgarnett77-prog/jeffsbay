@@ -6,12 +6,14 @@
     "title": "A festive welcome",
     "image": "/assets/images/coast/festive-welcome.webp",
     "alt": "A personal Jeffs Bay welcome card and a bottle of festive fizz on the kitchen island",
-    "position": "50% 48%",
+    "position": "50% 45%",
     "summary": "From the beach to the finishing touches, take a little look behind the scenes as we prepare for our festive guests.",
     "body": "The house is ready for Christmas, with a personal welcome card and a little festive fizz. Our reel shares the finishing touches awaiting our guests.",
     "link": "https://www.instagram.com/reel/DhTLDz8IQtQ/",
     "link_label": "Watch the festive reel on Instagram",
-    "external": true
+    "external": true,
+    "portrait": true,
+    "tone": "warm"
   },
   {
     "id": "clovelly-at-christmas",
@@ -26,6 +28,7 @@
     "link": "https://www.instagram.com/reel/Dg8XLb9oaQR/",
     "link_label": "Watch the Clovelly reel on Instagram",
     "external": true,
-    "portrait": true
+    "portrait": true,
+    "tone": "night"
   }
 ]
