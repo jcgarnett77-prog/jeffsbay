@@ -5,7 +5,7 @@ description: "Dog-friendly seafront holiday home in Westward Ho!, North Devon. S
 theme_color: "#408d93"
 og_image: "/lounge.jpg"
 og_image_alt: "The light-filled lounge at Jeffs Bay, a seafront holiday home in Westward Ho!, North Devon"
-stylesheet: "/assets/css/home.css?v=20261226-floorplans"
+stylesheet: "/assets/css/home.css?v=20261226-walkthrough"
 show_social_showcase: false
 ---
 <main id="top" tabindex="-1">
@@ -89,10 +89,23 @@ show_social_showcase: false
       <img src="/assets/images/optimised/rear-house-960.webp" srcset="/assets/images/optimised/rear-house-480.webp 480w, /assets/images/optimised/rear-house-960.webp 960w" sizes="(max-width: 760px) min(50vw, 295px), (max-width: 1200px) 31vw, 378px" alt="Rear of Jeffs Bay holiday home" width="960" height="638" loading="lazy" decoding="async">
     </div>
     <p class="gallery-caption">Two bedrooms can be arranged with twin beds on request.</p>
-    <p class="gallery-caption"><a class="home-experience-link" href="https://www.instagram.com/reel/DhTLDz8IQtQ/" target="_blank" rel="noopener">Watch the property walkthrough <span aria-hidden="true">↗</span></a></p>
+    <p class="gallery-caption"><a class="home-experience-link walkthrough-trigger" href="/assets/video/jeffs-bay-walkthrough.mp4" id="walkthrough-trigger"><span class="walkthrough-play" aria-hidden="true">▶</span> Watch the property walkthrough</a></p>
 
   </div>
 </section>
+
+<dialog class="walkthrough-dialog" id="walkthrough-dialog" aria-labelledby="walkthrough-title">
+  <div class="walkthrough-top">
+    <h2 id="walkthrough-title">Take a look around</h2>
+    <button class="walkthrough-close" type="button" aria-label="Close walkthrough" autofocus>×</button>
+  </div>
+  <div class="walkthrough-player">
+    <video id="property-walkthrough-video" controls playsinline preload="none" width="512" height="910" poster="/assets/images/walkthrough-poster.webp" aria-label="Jeffs Bay property walkthrough">
+      <source src="/assets/video/jeffs-bay-walkthrough.mp4" type="video/mp4">
+      <a href="/assets/video/jeffs-bay-walkthrough.mp4">Watch the property walkthrough</a>
+    </video>
+  </div>
+</dialog>
 
 <section class="reviews" aria-labelledby="reviews-title">
   <div class="wrap">
@@ -339,5 +352,35 @@ show_social_showcase: false
 
   }
 
+})();
+</script>
+
+<script>
+(function(){
+  const trigger = document.getElementById('walkthrough-trigger');
+  const dialog = document.getElementById('walkthrough-dialog');
+  const video = document.getElementById('property-walkthrough-video');
+  if (!trigger || !dialog || !video || typeof dialog.showModal !== 'function') return;
+
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', dialog.id);
+  trigger.addEventListener('click', function(event){
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+    video.play().catch(function(){});
+  });
+  dialog.querySelector('.walkthrough-close').addEventListener('click', function(){
+    dialog.close();
+  });
+  dialog.addEventListener('click', function(event){
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', function(){
+    video.pause();
+    trigger.focus({preventScroll:true});
+  });
 })();
 </script>
