@@ -5,7 +5,7 @@ description: "Dog-friendly seafront holiday home in Westward Ho!, North Devon. S
 theme_color: "#408d93"
 og_image: "/lounge.jpg"
 og_image_alt: "The light-filled lounge at Jeffs Bay, a seafront holiday home in Westward Ho!, North Devon"
-stylesheet: "/assets/css/home.css?v=20261225-coast-social"
+stylesheet: "/assets/css/home.css?v=20261226-floorplans"
 show_social_showcase: false
 ---
 <main id="top" tabindex="-1">
@@ -160,6 +160,49 @@ show_social_showcase: false
       <div class="amenity">Table tennis</div>
     </div>
 
+  </div>
+</section>
+
+
+<section class="floorplan-section" id="floorplans" aria-labelledby="floorplan-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="floorplan-title">Explore the floor plans.</h2>
+      <p>Our reverse-level layout puts all four bedrooms downstairs, with the living spaces and balconies upstairs.</p>
+    </div>
+
+    <fieldset class="floorplan-viewer">
+      <legend class="floorplan-visually-hidden">Choose a floor plan</legend>
+      <input class="floorplan-choice" type="radio" name="floorplan" id="floorplan-downstairs" aria-controls="floorplan-downstairs-panel" checked>
+      <input class="floorplan-choice" type="radio" name="floorplan" id="floorplan-upstairs" aria-controls="floorplan-upstairs-panel">
+      <div class="floorplan-switch">
+        <label for="floorplan-downstairs">Downstairs</label>
+        <label for="floorplan-upstairs">Upstairs</label>
+      </div>
+
+      <div class="floorplan-grid">
+        <figure class="floorplan-panel floorplan-panel--downstairs" id="floorplan-downstairs-panel">
+          <figcaption>
+            <span class="floorplan-heading">Downstairs</span>
+            <span class="floorplan-summary">Four bedrooms, three bathrooms, garage and utility</span>
+          </figcaption>
+          <a class="floorplan-zoom" href="/assets/images/floorplan-downstairs.webp" target="_blank" rel="noopener" aria-label="View the downstairs floor plan full size (opens in a new tab)">
+            <img src="/assets/images/floorplan-downstairs.webp" width="650" height="912" loading="lazy" decoding="async" alt="Ground floor plan showing four bedrooms, two en-suite shower rooms, family bathroom, garage and utility, hallway and stairs.">
+            <span class="floorplan-zoom-label">View larger plan <span aria-hidden="true">↗</span></span>
+          </a>
+        </figure>
+        <figure class="floorplan-panel floorplan-panel--upstairs" id="floorplan-upstairs-panel">
+          <figcaption>
+            <span class="floorplan-heading">Upstairs</span>
+            <span class="floorplan-summary">Kitchen, lounge, dining, snug and two balconies</span>
+          </figcaption>
+          <a class="floorplan-zoom" href="/assets/images/floorplan-upstairs.webp" target="_blank" rel="noopener" aria-label="View the upstairs floor plan full size (opens in a new tab)">
+            <img src="/assets/images/floorplan-upstairs.webp" width="650" height="912" loading="lazy" decoding="async" alt="First-floor plan showing the lounge, snug, dining area, kitchen, stairs and balconies.">
+            <span class="floorplan-zoom-label">View larger plan <span aria-hidden="true">↗</span></span>
+          </a>
+        </figure>
+      </div>
+    </fieldset>
   </div>
 </section>
 
