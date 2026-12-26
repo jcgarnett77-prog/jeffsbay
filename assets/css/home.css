@@ -1110,7 +1110,7 @@ section{padding:88px 0}
   .floorplan-heading{display:none}
   .floorplan-summary{margin:0 6px;min-height:2.8em;display:flex;align-items:center;justify-content:center}
   .floorplan-panel figcaption{margin-bottom:5px}
-  .floorplan-zoom-label{min-height:44px}
+  .floorplan-zoom-label{display:none}
 }
 
 
