@@ -11,7 +11,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ page.description | escape }}">
-  <meta property="og:url" content="https://www.jeffsbay.com{{ page.url | replace: 'index.html', '' }}">
+  <meta property="og:url" content="https://www.jeffsbay.com{{ page.url | replace: 'index.html', '' | remove: '.html' }}">
   <meta property="og:image" content="https://www.jeffsbay.com{{ page.og_image | default: '/coastal-hero.jpg' }}">
   <meta property="og:image:alt" content="{{ page.og_image_alt | default: 'Jeffs Bay seafront holiday home in Westward Ho!, North Devon' | escape }}">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="{{ page.description | escape }}">
   <meta name="twitter:image" content="https://www.jeffsbay.com{{ page.og_image | default: '/coastal-hero.jpg' }}">
   <title>{{ page.title | escape }}</title>
-  <link rel="canonical" href="https://www.jeffsbay.com{{ page.url | replace: 'index.html', '' }}">
+  <link rel="canonical" href="https://www.jeffsbay.com{{ page.url | replace: 'index.html', '' | remove: '.html' }}">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
