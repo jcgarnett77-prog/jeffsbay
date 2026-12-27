@@ -44,7 +44,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-    if (localStorage.getItem(key) !== '1') {
+    if (location.hostname === 'www.jeffsbay.com' && localStorage.getItem(key) !== '1') {
       const script = document.createElement('script');
       script.async = true;
       script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KWHBZ5LL';
