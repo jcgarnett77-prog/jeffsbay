@@ -1,2 +1,16 @@
-/*
+# Keep Cloudflare's deployment URLs out of search engines.
+https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# Keep guest-only and operational pages out of search engines.
+/guide/*
+  X-Robots-Tag: noindex, follow
+
+/review-creator/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+
+/go/*
+  X-Robots-Tag: noindex, follow
