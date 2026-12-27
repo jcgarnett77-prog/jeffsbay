@@ -3,3 +3,6 @@ url: https://www.jeffsbay.com
 markdown: kramdown
 exclude:
   - README.md
+
+include:
+  - _headers
