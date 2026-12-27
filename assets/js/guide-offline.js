@@ -1,16 +1,9 @@
 /* Register the offline guide without adding a separate app or changing public pages. */
 (function () {
   "use strict";
-  var status = document.getElementById("guide-offline-status");
   var banner = document.getElementById("guide-offline-banner");
   var registration;
   var preparation;
-  function showStatus(text, ready) {
-    if (!status) return;
-    status.textContent = text;
-    status.dataset.ready = ready ? "true" : "false";
-    status.hidden = false;
-  }
   function connectionChanged() {
     if (banner) banner.hidden = navigator.onLine !== false;
   }
@@ -40,26 +33,17 @@
         registration = await navigator.serviceWorker.register("/guide/sw.js", {
           scope: "/guide/", updateViaCache: "none"
         }).catch(function () { return navigator.serviceWorker.getRegistration("/guide/"); });
-        if (!registration) {
-          showStatus("Offline access isn't ready. Reopen the guide while connected.", false);
-          return;
-        }
+        if (!registration) return;
         var worker = registration.active;
         if (!worker) {
-          showStatus("Preparing offline access…", false);
           worker = (await Promise.race([
             navigator.serviceWorker.ready,
             new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 25000); })
           ]))?.active;
         }
-        if (worker && await queryStatus(worker)) {
-          showStatus("Guide ready for offline use", true);
-        } else {
-          showStatus("Offline access isn't ready yet. Keep the guide open while connected.", false);
-        }
-      } catch (_) {
-        showStatus("Offline access isn't ready. Reopen the guide while connected.", false);
-      }
+        // Keep the cache verification and repair process silent.
+        if (worker) await queryStatus(worker);
+      } catch (_) { /* Offline setup will retry when connectivity returns. */ }
     })().finally(function () { preparation = null; });
     return preparation;
   }
