@@ -114,7 +114,7 @@
   outline:2px solid #e5c99b;
   outline-offset:5px;
 }
-.footer-main{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:4px 0 28px}
+.footer-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding:4px 0 28px}
 .footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
 .footer-heading{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
 .footer a{color:#e0eae8;text-decoration:none;transition:color .2s ease}
@@ -154,7 +154,9 @@
   .footer-guest-copy h2{font-size:clamp(26px,6.8vw,30px);margin-bottom:8px}
   .footer-guest-copy p{font-size:14px}
   .footer-branded .footer-guest-link{padding:10px 15px}
-  .footer-main{grid-template-columns:1fr 1fr;gap:24px;padding-bottom:22px}
+  .footer-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-bottom:22px}
+  .footer-main .footer-contact{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px 24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+  .footer-main .footer-contact .footer-heading{grid-column:1/-1;margin-bottom:0}
   .footer-column{gap:12px}
   .footer-bottom{align-items:flex-start;flex-direction:column;gap:9px}
   .site-header,.site-header .nav,.site-header .brand,.site-header .navlinks a{transition:none}
