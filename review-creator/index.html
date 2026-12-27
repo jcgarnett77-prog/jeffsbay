@@ -34,8 +34,8 @@ small{color:var(--muted)}
 <div class="row"><div><label for="rating">Rating</label><select id="rating"><option value="0">No star rating (guestbook)</option><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
 <div><label for="format">Image format</label><select id="format"><option value="portrait">Social · 3:4</option><option value="landscape">Google · 4:3</option></select></div></div>
 <p class="status" id="status" role="status"></p>
-<div class="controls"><button id="download" type="submit" disabled>Download PNG</button><button id="share" type="button" class="secondary" hidden disabled>Share PNG</button><button id="reset" type="button" class="secondary">Clear all</button></div>
-<small>Nothing you enter is uploaded or published. Download or share the finished PNG yourself.</small></form><div class="preview"><canvas id="preview" width="1080" height="1440" aria-label="Preview of the coastal review design"></canvas></div></div>
+<div class="controls"><button id="share" type="button" disabled>Save to Photos</button><button id="download" type="submit" class="secondary" disabled>Download PNG</button><button id="reset" type="button" class="secondary">Clear all</button></div>
+<small>On iPhone or iPad, tap Save to Photos and choose Save Image from the share sheet. If an image opens instead, touch and hold it to add it to Photos. Nothing you enter is uploaded or published.</small></form><div class="preview"><canvas id="preview" width="1080" height="1440" aria-label="Preview of the coastal review design"></canvas></div></div>
 </main>
 <script>
 const palette={ink:"#234a4d", gold:"#997238", muted:"#4f6461"};
@@ -116,7 +116,7 @@ const urls={"motif":"data:image/webp;base64,UklGRvRNAgBXRUJQVlA4TOdNAgAvS0SJEI3A
 const fields=['quote','author','date','source','rating'];
 const get=id=>document.getElementById(id);
 const canvas=get('preview');
-let art=null, exportBlob=null, exportTimer=null, revision=0;
+let art=null, exportBlob=null, exportTimer=null, revision=0, shareUnavailable=false;
 const filename=()=>'In Their Words - Sand - '+(get('format').value==='portrait'?'Social':'Google Business')+'.png';
 function shareFile(){return new File([exportBlob],filename(),{type:"image/png"});}
 function canShareFile(){try{return !!(exportBlob&&navigator.share&&navigator.canShare&&navigator.canShare({files:[shareFile()]}));}catch(e){return false;}}
@@ -134,7 +134,7 @@ function update(){
    if(current!==revision)return;
    if(!blob){get('status').textContent='Could not create the PNG. Try reloading the page.';return;}
    exportBlob=blob;get('download').disabled=false;
-   get('share').hidden=!canShareFile();get('share').disabled=!canShareFile();
+   get('share').disabled=false;
  },'image/png'),180);
 }
 const load=src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;});
@@ -153,8 +153,17 @@ get('editor').addEventListener('submit',e=>{
  const url=URL.createObjectURL(exportBlob),a=document.createElement('a');
  a.href=url;a.download=filename();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 });
+function openImagePreview(){
+ if(!exportBlob)return;
+ const url=URL.createObjectURL(exportBlob);
+ const preview=window.open(url,'_blank');
+ if(!preview){URL.revokeObjectURL(url);get('status').textContent='Unable to open the image. Try Download PNG instead.';return;}
+ setTimeout(()=>URL.revokeObjectURL(url),300000);
+}
 get('share').addEventListener('click',async()=>{
- if(!canShareFile())return;
- try{await navigator.share({files:[shareFile()]});}catch(e){if(e.name!=='AbortError')get('status').textContent='Sharing was unavailable. Try Download PNG instead.';}
+ if(!exportBlob)return;
+ if(shareUnavailable||!canShareFile()){openImagePreview();return;}
+ try{await navigator.share({files:[shareFile()]});}
+ catch(e){if(e.name!=='AbortError'){shareUnavailable=true;get('status').textContent='Sharing was unavailable. Tap Save to Photos again to open the image, then touch and hold it.';}}
 });
 </script></body></html>
