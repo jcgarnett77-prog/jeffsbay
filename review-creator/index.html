@@ -77,18 +77,19 @@ function drawReview(canvas, assets, data, format){
   ctx.fillStyle="#eadbc3";ctx.fillRect(0,0,w,h);
   const motifHeight=portrait?530:305;
   ctx.save();ctx.globalCompositeOperation="multiply";ctx.drawImage(assets.motif,0,h-motifHeight,w,motifHeight);ctx.drawImage(assets.motif,0,h-motifHeight,w,motifHeight);ctx.restore();
-  const pad=portrait?92:84;
-  const logoWidth=portrait?182:166,logoHeight=logoWidth*assets.logo.height/assets.logo.width;
-  ctx.save();ctx.globalCompositeOperation="darken";ctx.drawImage(assets.logo,w-pad-logoWidth,portrait?76:52,logoWidth,logoHeight);ctx.restore();
+  // Landscape content stays within both common centered square and widescreen crops.
+  const pad=portrait?92:195;
+  const logoWidth=portrait?182:150,logoHeight=logoWidth*assets.logo.height/assets.logo.width;
+  ctx.save();ctx.globalCompositeOperation="darken";ctx.drawImage(assets.logo,w-pad-logoWidth,portrait?76:145,logoWidth,logoHeight);ctx.restore();
   ctx.fillStyle=palette.ink;
-  ctx.font=(portrait?33:28)+'px "JB Sans"';spaced(ctx,"IN THEIR WORDS",pad,portrait?135:100,3.8);
-  const sy=portrait?319:207;
+  ctx.font=(portrait?33:28)+'px "JB Sans"';spaced(ctx,"IN THEIR WORDS",pad,portrait?135:181,3.8);
+  const sy=portrait?319:260;
   const hasRating=Number(data.rating)>0;
   if(hasRating)for(let i=0;i<5;i++)star(ctx,pad+15+i*40,sy,15,i<Number(data.rating));
   let q=data.quote.trim().replace(/^["“”]+|["“”]+$/g,"");
-  const quoteTop=portrait?(hasRating?425:340):(hasRating?300:245), quoteWidth=w-2*pad;
-  const maxBottom=portrait?925:610;
-  let fontSize=portrait?62:46, rows=[], lineHeight=0, valid=true;
+  const quoteTop=portrait?(hasRating?425:340):(hasRating?370:330), quoteWidth=w-2*pad;
+  const maxBottom=portrait?925:725;
+  let fontSize=portrait?62:44, rows=[], lineHeight=0, valid=true;
   for(;fontSize>=(portrait?35:30);fontSize--){
     ctx.font=fontSize+'px "JB Editorial"';
     rows=lines(ctx,"“"+q+"”",quoteWidth);
