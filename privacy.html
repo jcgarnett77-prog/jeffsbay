@@ -46,7 +46,30 @@ stylesheet: "/assets/css/privacy.css"
     <p>Our website and third-party services may use cookies or similar technologies. Google reCAPTCHA is used on the Guest Club signup form to help prevent abuse. We may also use website analytics to understand how visitors use the site.</p>
 
     <h3>Guest guide analytics</h3>
-    <p>Google Analytics measurement in the digital guest guide is currently paused. The guide remains available online and offline without an analytics preference prompt. Previously collected aggregate reporting statistics may remain in our private business reports as described below. Analytics on our public marketing website is separate.</p>
+    <p>Google Analytics is not used in the digital guest guide. To improve the guide, we use anonymous aggregate statistics when enabled: counts of pages and section headings viewed, details opened, search success or failure, and actions such as opening maps or sharing the guide. A heading count is not proof that it was read. We count each type of action at most once per page load. We do not send names, booking references, search text, message content, full URLs, or a visitor identifier in these requests. We do not link these statistics to guests, bookings or advertising.</p>
+    <p>Cloudflare hosts the guide and database. Our application stores only the date, guide page, fixed action category and total count; Cloudflare may process network and security information as part of operating its service. Weekly aggregate reports may be stored in our private reporting repository and analysed with ChatGPT solely to help improve the guide. The guide is fully usable if you object to these statistics.</p>
+    <p><strong>Your choice:</strong> Turn off guest guide statistics on this browser or device at any time. The choice is saved locally (not an identifying cookie). We also respect recognised browser privacy signals. If you clear browser storage or change device, you can set this choice again. This setting does not change analytics on the separate public marketing website.</p>
+    <p><button type="button" id="guide-stats-optout" disabled style="font:inherit;color:#23494c;background:#fff;border:1px solid #408d93;padding:.6em 1em;border-radius:5px;cursor:pointer">Loading statistics preference…</button></p>
+    <p id="guide-stats-status" role="status" aria-live="polite"></p>
+    <script>
+    (function(){
+      const button=document.getElementById("guide-stats-optout"),status=document.getElementById("guide-stats-status");
+      const key="jeffsbay_guide_stats_optout",legacy="jeffsbay_guide_analytics_v1";
+      try{
+        const blocked=()=>localStorage.getItem(key)==="1"||localStorage.getItem(legacy)==="deny";
+        const signal=()=>navigator.globalPrivacyControl===true||navigator.doNotTrack==="1"||window.doNotTrack==="1";
+        function render(){
+          const off=blocked();
+          button.disabled=false;button.textContent=off?"Allow guide statistics":"Turn off guide statistics";
+          status.textContent=signal()?"Your browser privacy signal prevents guide statistics.":off?"Guide statistics are turned off on this device.":"Guide statistics are not blocked by your device preference.";
+        }
+        button.addEventListener("click",function(){
+          try{if(blocked()){localStorage.removeItem(key);if(localStorage.getItem(legacy)==="deny")localStorage.removeItem(legacy);}else{localStorage.setItem(key,"1");}render();}
+          catch(_){button.disabled=true;status.textContent="Browser storage is unavailable; guide statistics are not collected.";}
+        });render();
+      }catch(_){status.textContent="Browser storage is unavailable; guide statistics are not collected.";}
+    })();
+    </script>
 
     <h2>Jeffs Bay Reporting &ndash; Google data</h2>
     <p>Jeffs Bay uses an internal reporting integration called Jeffs Bay Reporting to understand website performance, search visibility and interest in booking. The property owner authorises read-only access to Jeffs Bay's Google Analytics and Google Search Console properties.</p>

@@ -14,6 +14,7 @@ export async function onRequest({request,env}) {
   if(url.origin!==ORIGIN)return reply({error:"not_found"},404);
   if(!env.GUIDE_COUNTS)return reply({error:"not_configured"},503);
   const prefix="/api/guide-counts";
+  if(url.pathname===prefix+"/status"&&request.method==="GET")return reply({collectionEnabled:env.GUIDE_COUNTER_ENABLED==="1"});
   if(url.pathname===prefix+"/count"&&request.method==="POST"){
    if(env.GUIDE_COUNTER_ENABLED!=="1")return reply({error:"paused"},503);
    if(origin!==ORIGIN)return reply({error:"forbidden"},403);
