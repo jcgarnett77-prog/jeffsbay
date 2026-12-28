@@ -249,9 +249,10 @@
     },1000);
   });
   window.addEventListener("appinstalled",()=>event("guide_install_confirmed"));
-  // Non-modal consent panel remains reachable at the end of the guide.
+  // Discreet, on-demand preferences at the end of the guide; no automatic prompt.
   const panel=document.createElement("aside");
   panel.id="guide-analytics-notice";
+  panel.hidden=true;
   panel.setAttribute("aria-label","Guest guide analytics preferences");
   panel.style.cssText="box-sizing:border-box;max-width:880px;margin:1rem auto;padding:14px 18px;border:1px solid #d6ded9;border-radius:10px;background:#f8f7f2;color:#233b3b;font:inherit;";
   panel.innerHTML='<p style="margin:0 0 8px;font-size:.9rem">Allow optional analytics to help us improve this guide? We count topics viewed and actions taken, not your search text or messages. The guide works either way. <a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" data-choice="allow">Allow analytics</button><button type="button" data-choice="deny">No thanks</button></div>';
@@ -261,14 +262,15 @@
   const control=document.createElement("button");
   control.type="button";control.textContent="Guest guide analytics preferences";
   control.style.cssText="font:inherit;background:none;border:0;color:#345e61;text-decoration:underline;cursor:pointer;padding:8px;";
-  preferences.appendChild(control);document.body.appendChild(preferences);
-  main.parentNode.insertBefore(panel,main);
-  function refresh(){panel.hidden=storage.getItem(KEY)==="allow"||storage.getItem(KEY)==="deny";if(selected()&&storage.getItem(INTERNAL)!=="1")start();else stop();}
+  control.setAttribute("aria-controls",panel.id);
+  control.setAttribute("aria-expanded","false");
+  preferences.appendChild(control);preferences.appendChild(panel);document.body.appendChild(preferences);
+  function refresh(){panel.hidden=true;control.setAttribute("aria-expanded","false");if(selected()&&storage.getItem(INTERNAL)!=="1")start();else stop();}
   panel.addEventListener("click",e=>{
     const b=e.target.closest("button[data-choice]");if(!b)return;
     storage.setItem(KEY,b.dataset.choice);refresh();
   });
-  control.addEventListener("click",()=>{panel.hidden=false;panel.scrollIntoView({block:"center"});panel.querySelector("button").focus({preventScroll:true});});
+  control.addEventListener("click",()=>{panel.hidden=!panel.hidden;control.setAttribute("aria-expanded",String(!panel.hidden));if(!panel.hidden){panel.scrollIntoView({block:"center"});panel.querySelector("button").focus({preventScroll:true});}});
   window.addEventListener("storage",e=>{if(e.key===KEY||e.key===INTERNAL){if(storage.getItem(INTERNAL)==="1")stop();else refresh();}});
   refresh();
 }());
