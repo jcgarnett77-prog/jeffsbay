@@ -27,7 +27,6 @@ const VERSIONED_ASSETS = [
   "/assets/js/guide-scroll-header.js",
   "/assets/js/guide-home-screen.js",
   "/assets/js/guide-welcome.js",
-  "/assets/js/guide-analytics.js",
   "/assets/js/guide-offline.js",
   "/guide/manifest.json"
 ];
