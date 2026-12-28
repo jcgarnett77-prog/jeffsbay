@@ -4,6 +4,8 @@
  */
 (function () {
   "use strict";
+  // Paused: no guide analytics or preference UI until a replacement is verified.
+  return;
   const ID = "G-MN3KF1SW85";
   const KEY = "jeffsbay_guide_analytics_v1";
   const INTERNAL = "jeffsbay_internal";
