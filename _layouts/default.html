@@ -41,6 +41,7 @@
       const query = params.toString();
       history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
     }
+    {% unless page.guest_guide %}
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
@@ -50,6 +51,7 @@
       script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KWHBZ5LL';
       document.head.appendChild(script);
     }
+    {% endunless %}
   })();
   </script>
   <link rel="stylesheet" href="{{ page.stylesheet }}{% if page.guest_guide %}?v={{ site.time | date: '%s' }}{% endif %}">
