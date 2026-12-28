@@ -3,6 +3,8 @@ url: https://www.jeffsbay.com
 markdown: kramdown
 exclude:
   - README.md
+  - functions
 
 include:
   - _headers
+  - _routes.json
