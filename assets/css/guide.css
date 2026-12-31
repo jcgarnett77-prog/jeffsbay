@@ -327,7 +327,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline
 .guide-concierge-page .guide-content{max-width:1000px;padding-bottom:18px}
 .guide-concierge-page .guide-content > .guide-concierge-back{margin-bottom:0}
 .guide-concierge-page .guide-concierge-choices{border-bottom:0;padding-bottom:14px}
-.guide-concierge-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.guide-concierge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .guide-concierge-card{min-width:0;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:7px;overflow:hidden;cursor:pointer}
 .guide-concierge-card:has(input:checked){border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
 .guide-concierge-card img{aspect-ratio:1.5;width:100%;object-fit:cover}

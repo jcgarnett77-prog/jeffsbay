@@ -45,6 +45,7 @@
     "guide-apple-reminders": "apple reminders reminder app checklist checkout tasks iphone ipad",
     concierge: "concierge curated personalised experiences activities arrange book",
     "experience-surf": "surf lessons surfing surf school wetsuit board",
+    "experience-sauna": "onshore saunas sauna wood fired wood-fired wellbeing wellness sea coastal promenade discount guest offer private session",
     "experience-skern": "skern adventure outdoor high ropes highropes climbing zipline zip line zip wire archery activities combination",
     "experience-massage": "massage spa wellness treatment relaxation",
     "experience-chef": "chef private chef dining meal catering celebration",
