@@ -57,6 +57,7 @@
   "feedback": "feedback",
   "experiences": "experiences",
   "experience-surf": "experience_surf",
+  "experience-sauna": "experience_sauna",
   "experience-skern": "experience_skern",
   "experience-massage": "experience_massage",
   "experience-chef": "experience_chef",
