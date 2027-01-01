@@ -441,3 +441,8 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
 .early-arrival-row .guide-button{background:#c9a978;color:#263b3b;font-size:12px;padding:8px 12px;min-height:40px}
 .early-arrival-panel small{display:block;margin-top:10px;color:var(--muted)}
 .early-arrival-panel [hidden]{display:none!important}
+
+/* Keep native Safari date controls inside the early arrival panel. */
+.early-arrival-panel{min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden}
+.early-arrival-panel input[type="date"]{display:block;-webkit-appearance:none;appearance:none;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0;min-height:42px}
+.early-arrival-panel input[type="date"]::-webkit-date-and-time-value{text-align:left;min-width:0}
