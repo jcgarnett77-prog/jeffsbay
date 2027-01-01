@@ -406,3 +406,13 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
 /* Secondary enquiry action: Jeffs Bay warm sand brand colour. */
 .guide-extension-option#extra-night .guide-button{background:#c9a978;color:#263b3b}
 .guide-extension-option#extra-night .guide-button:hover{background:#b99a69;color:#263b3b}
+
+/* Four centred departure choices; headings inherit the accordion's sans-serif. */
+.guide-extension-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.guide-extension-option{text-align:center;padding:20px 12px;align-items:center}
+.guide-main .guide-extension-option h3{font-family:inherit;font-weight:600;font-size:16px;letter-spacing:0;line-height:1.5;color:var(--ink);margin:0 0 10px}
+.guide-extension-option .guide-button{min-width:0;padding:10px 8px}
+.guide-extension-option.is-current{background:#edf3f1;border-color:#a9c4bf}
+.guide-extension-option .current-checkout{margin-top:auto;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--teal-dark);font-size:14px;font-weight:600}
+@media(max-width:1000px){.guide-extension-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.guide-extension-options{grid-template-columns:1fr}}
