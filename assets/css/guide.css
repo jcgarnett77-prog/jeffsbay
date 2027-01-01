@@ -395,7 +395,7 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
  .guide-local-explore .guide-local-heading{font-size:23px;margin:24px 0 12px}
 }
 
-/* Extension choices: equal, compact hospitality cards; no horizontal swipe. */
+/* Extension choices: four equal cards; single locally scrollable row at narrow widths. */
 .guide-extension-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px;align-items:stretch}
 .guide-extension-option{display:flex;flex-direction:column;align-items:stretch;text-align:center;min-width:0;background:var(--paper);border:1px solid #e4dfd5;border-radius:7px;padding:21px 13px 17px;box-sizing:border-box}
 .guide-extension-option .extension-eyebrow{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(23px,2.5vw,29px);line-height:1.15;letter-spacing:-.025em;color:var(--teal-dark);margin:0 0 9px;overflow-wrap:normal}
@@ -404,7 +404,11 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
 .guide-extension-option.is-current{background:#edf2ef;border-color:#d3dfd9}
 .guide-extension-option .current-checkout{margin-top:auto;min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--teal-deep);font-size:13px;line-height:1.4;font-weight:600}
 .guide-extension-option .guide-button{margin-top:auto;align-self:stretch;justify-content:center;min-width:0;min-height:44px;padding:10px 7px;gap:6px;text-align:center;box-sizing:border-box;line-height:1.3}
-@media(max-width:930px){.guide-extension-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:930px){
+ #extend-stay .guide-extension-options{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(166px,clamp(166px,54%,218px));overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:2px;padding:2px 2px 8px;scrollbar-width:thin;scrollbar-color:#b7ab98 transparent}
+ #extend-stay .guide-extension-option{scroll-snap-align:start}
+ #extend-stay .guide-extension-options:focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px;border-radius:4px}
+}
 @media(max-width:620px){
  .guide-extension-options{gap:9px;margin-top:16px}
  .guide-extension-card{padding:19px 12px}
@@ -414,7 +418,7 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
  .guide-main .guide-extension-option p{font-size:13px;margin-bottom:16px}
  .guide-extension-option .guide-button,.guide-extension-option .current-checkout{font-size:13px}
 }
-@media(max-width:374px){.guide-extension-options{grid-template-columns:1fr}.guide-extension-option{padding:19px 16px}}
+
 
 /* Discreet early arrival request inside arrival information */
 .guide-early-arrival{margin:0 0 16px}
@@ -434,30 +438,3 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
 .early-arrival-panel{min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden}
 .early-arrival-panel input[type="date"]{display:block;-webkit-appearance:none;appearance:none;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0;min-height:42px}
 .early-arrival-panel input[type="date"]::-webkit-date-and-time-value{text-align:left;min-width:0}
-
-/* Departure extension: compact optional disclosure, checklist stays primary. */
-#extend-stay.guide-block.guide-extension{padding:16px 0 19px}
-#extend-stay .extension-disclosure{padding:0}
-#extend-stay .extension-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;cursor:pointer;list-style:none}
-#extend-stay .extension-summary::-webkit-details-marker{display:none}
-#extend-stay .extension-summary::after{content:"";width:9px;height:9px;flex:0 0 9px;border-right:1.5px solid var(--teal-dark);border-bottom:1.5px solid var(--teal-dark);transform:rotate(45deg);margin:0 4px 4px 0}
-#extend-stay .extension-disclosure[open]>.extension-summary::after{transform:rotate(225deg);margin-bottom:-4px}
-#extend-stay .extension-summary:focus-visible{outline-offset:-4px;border-radius:7px}
-#extend-stay .extension-summary-copy{display:grid;gap:4px;min-width:0}
-#extend-stay .extension-summary-title{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(24px,2.7vw,30px);line-height:1.2;letter-spacing:-.025em;color:var(--teal-dark);text-transform:none}
-#extend-stay .extension-summary-subtitle{display:block;font-size:14px;line-height:1.45;color:var(--muted)}
-#extend-stay .extension-disclosure>.guide-extension-options{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:0 22px 18px}
-#extend-stay .extension-disclosure .guide-extension-option{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:12px;padding:10px 13px}
-#extend-stay .extension-disclosure .extension-eyebrow{font-size:23px;margin:0;line-height:1.2;letter-spacing:-.025em;text-transform:none}
-#extend-stay .extension-option-copy{min-width:0}
-#extend-stay .extension-option-copy p{font-size:13px;line-height:1.45;margin:4px 0 0;color:var(--muted)}
-#extend-stay .extension-disclosure .guide-button{min-height:44px;min-width:101px;margin:0;align-self:center;padding:9px 12px;font-size:13px;white-space:nowrap}
-@media(max-width:620px){
- #extend-stay.guide-block.guide-extension{padding:12px 0 15px}
- #extend-stay .extension-summary{padding:15px 15px;gap:12px}
- #extend-stay .extension-disclosure>.guide-extension-options{padding:0 12px 12px}
- #extend-stay .extension-disclosure .guide-extension-option{padding:9px 10px;gap:8px}
- #extend-stay .extension-disclosure .extension-eyebrow{font-size:21px}
- #extend-stay .extension-disclosure .guide-button{min-width:88px;padding:9px 8px}
-}
-#extend-stay .extension-disclosure:not([open])>.guide-extension-options{display:none}

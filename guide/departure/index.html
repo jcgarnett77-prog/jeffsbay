@@ -14,31 +14,32 @@ guide_section: departure
   <p style="margin:0"><strong>Fancy staying a little longer?</strong> Check back here in the final 48 hours of your stay for late checkout and extra night availability.</p>
 </section>
 <section class="guide-block guide-extension" id="extend-stay">
-  <details class="guide-extension-card extension-disclosure">
-    <summary class="extension-summary">
-      <span class="extension-summary-copy">
-        <span class="extension-summary-title">Stay a little longer</span>
-        <span class="extension-summary-subtitle">Fancy a later checkout or an extra night?</span>
-      </span>
-    </summary>
-    <div class="guide-extension-options">
+  <div class="guide-extension-card">
+    <h2>Stay a little longer</h2>
+    <p>Not quite ready to head home? Enjoy a leisurely final morning or spend another night by the sea.</p>
+    <div class="guide-extension-options" tabindex="0" role="region" aria-label="Checkout and stay extension options">
+      <div class="guide-extension-option is-current">
+        <span class="extension-eyebrow">10am</span><h3>Standard checkout</h3>
+        <p>Your usual departure time.</p>
+        <div class="current-checkout"><span aria-hidden="true">✓</span> Included in your stay</div>
+      </div>
       <div class="guide-extension-option" id="late-checkout">
-        <span class="extension-eyebrow">12 noon</span>
+        <span class="extension-eyebrow">12 noon</span><h3>A slower morning</h3>
+        <p>Breakfast and one last beach walk.</p>
         <a class="guide-button" id="late-checkout-30" aria-label="Book late checkout until 12 noon for £30" href="https://buy.stripe.com/4gMaEXeoseEG7NA70ScIE01" target="_blank" rel="noopener">Book · £30</a>
       </div>
       <div class="guide-extension-option">
-        <span class="extension-eyebrow">2pm</span>
+        <span class="extension-eyebrow">2pm</span><h3>An unhurried departure</h3>
+        <p>A little more time to enjoy the coast.</p>
         <a class="guide-button" id="late-checkout-50" aria-label="Book late checkout until 2pm for £50" href="https://buy.stripe.com/28EfZheos546ebY84WcIE00" target="_blank" rel="noopener">Book · £50</a>
       </div>
       <div class="guide-extension-option" id="extra-night">
-        <div class="extension-option-copy">
-          <span class="extension-eyebrow">Extra nights</span>
-          <p>Even if only some of your party wish to stay.</p>
-        </div>
+        <span class="extension-eyebrow">Extra nights</span><h3>Stay a little longer</h3>
+        <p>Even if only some of your party wish to stay.</p>
         <a class="guide-button" href="https://wa.me/message/CZRC6M2XGX4YD1" target="_blank" rel="noopener">Enquire</a>
       </div>
     </div>
-  </details>
+  </div>
 </section>
 <section class="guide-block" id="checkout"><h2>Check-out by 10am</h2><p>Please leave before <strong>10am on your departure day</strong>, unless you've agreed another time with James.</p><ul class="guide-checks"><li>Wash and put away used kitchen items, or leave the dishwasher running on a full cycle.</li><li>Sign out of personal accounts on Smart TVs, streaming apps and Xbox.</li><li>Empty all household bins and sort recycling and general waste into the appropriate containers in the wooden store. Please leave everything inside the store, not at the roadside.</li><li>Place used towels and bath mats in the bath.</li><li>Check drawers and other areas for personal belongings, including chargers and anything left in the garden.</li><li>Clear up any dog mess in the gardens.</li><li>Leave the house tidy.</li><li>Close windows and doors and make sure the property is secure.</li><li>If you have a moment, leave us a review in the guest book or on <a href="https://search.google.com/local/writereview?placeid=ChIJHzmODnQ9bEgRvPbkn-jORyg" target="_blank" rel="noopener">Google</a>.</li><li>Check out by 10am.</li></ul><p>Please return any keys or access items as directed in your private arrival instructions.</p><p class="guide-apple-reminders" id="guide-apple-reminders" hidden><a href="https://www.icloud.com/reminders/09fFsNMxcAB6TpDjixj08atEg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 1.8 1.8L9 4.2M3.5 12l1.8 1.8L9 10.2M3.5 18l1.8 1.8L9 16.2M12 6h8M12 12h8M12 18h8"/></svg><span>Save checklist to Apple Reminders</span></a></p><p>Thank you for your help — it makes a real difference to the changeover and to the guests arriving after you.</p></section><section class="guide-block" id="feedback"><h2>Tell us about your stay</h2><div class="guide-feedback"><p>We'd love to hear about your time at Jeffs Bay. Leave a note in our guest book or share your experience on Google.</p><p>You'll also receive a review invitation from Holidaycottages.co.uk shortly after your stay.</p><div class="guide-review-links"><a href="https://search.google.com/local/writereview?placeid=ChIJHzmODnQ9bEgRvPbkn-jORyg" target="_blank" rel="noopener">Leave a Google review ↗</a></div></div></section></div>
 </main>
@@ -48,10 +49,7 @@ guide_section: departure
   if(!location.hash)return;
   var target;
   try{target=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){return;}
-  if(!target)return;
-  if(target.tagName==='DETAILS'){target.open=true;target.scrollIntoView({block:'start'});return;}
-  var disclosure=target.closest('.extension-disclosure');
-  if(disclosure){disclosure.open=true;target.scrollIntoView({block:'start'});}
+  if(target && target.tagName==='DETAILS'){target.open=true;target.scrollIntoView({block:'start'});}
  }
  window.addEventListener('hashchange',reveal);window.addEventListener('DOMContentLoaded',reveal);
 })();
