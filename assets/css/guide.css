@@ -402,3 +402,7 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
 .guide-extension-option p{font-size:14px;line-height:1.55;margin:0 0 20px}
 .guide-extension-option .guide-button{margin-top:auto;align-self:stretch;text-align:center;box-sizing:border-box}
 @media(max-width:700px){.guide-extension-options{grid-template-columns:1fr;gap:12px;margin-top:16px}.guide-extension-option{padding:18px}.guide-extension-option p{margin-bottom:14px}}
+
+/* Secondary enquiry action: Jeffs Bay warm sand brand colour. */
+.guide-extension-option#extra-night .guide-button{background:#c9a978;color:#263b3b}
+.guide-extension-option#extra-night .guide-button:hover{background:#b99a69;color:#263b3b}
