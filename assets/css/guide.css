@@ -424,22 +424,6 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
 .guide-main .guide-extension-option,.guide-main .guide-extension-option h3,.guide-main .guide-extension-option p,.guide-main .guide-extension-option .guide-button,.guide-main .guide-extension-option .current-checkout{font-family:inherit;letter-spacing:normal}
 .guide-main .guide-extension-option p{font-size:inherit;line-height:1.55}
 
-/* Boutique editorial departure cards. */
-.guide-extension-card{background:#f3efe6}
-.guide-extension-options{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;gap:12px;overflow:visible}
-.guide-extension-option{background:#fff;border:1px solid #e6dfd3;box-shadow:0 2px 6px rgba(42,40,32,.035);padding:24px 16px;text-align:left;align-items:stretch}
-.guide-extension-option.is-current{background:#faf8f3;border-color:#e6dfd3;box-shadow:none}
-.guide-extension-option .extension-eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;color:#826b43;margin-bottom:7px}
-.guide-extension-option.is-current .extension-eyebrow{color:#647074}
-.guide-main .guide-extension-option h3{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:400;line-height:1.2;letter-spacing:-.02em;margin:0 0 9px}
-.guide-main .guide-extension-option p{font-size:14px;line-height:1.5;color:#344247;margin:0 0 20px}
-.guide-extension-option .guide-button,.guide-extension-option#extra-night .guide-button{border:1px solid #214e53;border-radius:999px;background:transparent;color:#214e53;justify-content:space-between;text-align:left;font-size:12px;gap:5px;padding:8px 12px;min-height:38px}
-.guide-extension-option .guide-button:hover{background:#edf3f1;color:#214e53}
-.guide-extension-option #late-checkout-50{background:#214e53;color:white}
-.guide-extension-option #late-checkout-50:hover{background:#34777b;color:white}
-.guide-extension-option#extra-night .guide-button{border-color:#c5a86f;color:#705b36}
-.guide-extension-option#extra-night .guide-button:hover{background:#f3efe6;color:#705b36}
-.guide-extension-option .guide-button span{font-size:13px;font-weight:400}
-.guide-extension-option .current-checkout{justify-content:flex-start;font-size:12px;min-height:38px;color:#647074}
-@media(min-width:1200px){.guide-extension-option{padding:24px}}
-@media(max-width:850px){.guide-extension-options{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(82%,280px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;padding:2px 2px 12px;gap:12px}.guide-extension-option{scroll-snap-align:start;padding:24px}}
+/* Preserve four centred cards on tablet; swipe on mobile. */
+@media(min-width:701px){.guide-extension-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.guide-extension-option .guide-button{justify-content:center;gap:9px}
