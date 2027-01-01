@@ -419,3 +419,7 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
   .guide-extension-options{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns: min(82%,280px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;padding:2px 2px 12px;gap:12px;-webkit-overflow-scrolling:touch}
   .guide-extension-option{scroll-snap-align:start;min-width:0}
 }
+
+/* Match the departure checklist's inherited body typography throughout the offer cards. */
+.guide-main .guide-extension-option,.guide-main .guide-extension-option h3,.guide-main .guide-extension-option p,.guide-main .guide-extension-option .guide-button,.guide-main .guide-extension-option .current-checkout{font-family:inherit;letter-spacing:normal}
+.guide-main .guide-extension-option p{font-size:inherit;line-height:1.55}
