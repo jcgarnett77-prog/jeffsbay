@@ -394,3 +394,11 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
  .guide-concierge-entry .guide-driver-image{min-height:110px}
  .guide-local-explore .guide-local-heading{font-size:23px;margin:24px 0 12px}
 }
+
+/* Extension choices: equal cards, aligned actions, responsive to available space. */
+.guide-extension-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.guide-extension-option{display:flex;flex-direction:column;align-items:stretch;min-width:0;background:#fffdf9;border:1px solid #e7d9c2;border-radius:8px;padding:20px 16px;box-sizing:border-box}
+.guide-extension-option h3{font-size:17px;line-height:1.3;color:var(--teal-dark);margin:0 0 10px}
+.guide-extension-option p{font-size:14px;line-height:1.55;margin:0 0 20px}
+.guide-extension-option .guide-button{margin-top:auto;align-self:stretch;text-align:center;box-sizing:border-box}
+@media(max-width:700px){.guide-extension-options{grid-template-columns:1fr;gap:12px;margin-top:16px}.guide-extension-option{padding:18px}.guide-extension-option p{margin-bottom:14px}}
