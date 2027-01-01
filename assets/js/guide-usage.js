@@ -166,6 +166,7 @@
     specific(e.target.checked?"select":"unselect",card.id);
   });
   const actions={
+    "late-checkout-30":"late_checkout_30_click","late-checkout-50":"late_checkout_50_click",
     "guide-search-trigger":"search_open","guide-save-home-trigger":"home_help","guide-save-copy-link":"home_copy",
     "guide-share-button":"share_click","guide-contact-trigger":"contact_open","concierge-enquire":"concierge_start",
     "concierge-copy":"concierge_copy"
