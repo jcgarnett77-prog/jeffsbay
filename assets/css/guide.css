@@ -407,6 +407,10 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
 @media(max-width:930px){
  #extend-stay .guide-extension-options{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(166px,65%);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:2px;padding:2px 2px 8px;scrollbar-width:thin;scrollbar-color:#b7ab98 transparent}
  #extend-stay .guide-extension-option{scroll-snap-align:start}
+ @media(max-width:620px){
+  #extend-stay .guide-extension-options{display:flex;min-width:0;width:100%;box-sizing:border-box}
+  #extend-stay .guide-extension-option{flex:0 0 65%;min-width:0;max-width:none}
+ }
  #extend-stay .guide-extension-options:focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px;border-radius:4px}
 }
 @media(max-width:620px){
