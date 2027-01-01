@@ -190,6 +190,7 @@
     const topic=topicOf(el);
     const host=u.hostname.toLowerCase();
     if(host==="wa.me"||host==="whatsapp.com"||host.endsWith(".whatsapp.com")){
+      if(el.closest("#extend-stay"))event("guide_extra_night_enquiry");
       event(el.closest("#concierge-dialog")?"guide_concierge_whatsapp":"guide_whatsapp_click");return;
     }
     if(host==="search.google.com"&&u.pathname.includes("writereview")){event("guide_review_click");return;}
