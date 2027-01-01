@@ -427,3 +427,17 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
 /* Preserve four centred cards on tablet; swipe on mobile. */
 @media(min-width:701px){.guide-extension-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .guide-extension-option .guide-button{justify-content:center;gap:9px}
+
+/* Discreet early arrival request inside arrival information */
+.guide-early-arrival{margin:0 0 16px}
+.guide-early-arrival summary{cursor:pointer;color:var(--teal-dark);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;list-style:none;display:flex;align-items:center;gap:8px}
+.guide-early-arrival summary::-webkit-details-marker{display:none}
+.guide-early-arrival summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.guide-early-arrival[open] summary::after{transform:rotate(225deg)}
+.early-arrival-panel{background:#f3efe6;border-radius:6px;padding:14px;margin-top:10px;font-size:14px}
+.early-arrival-panel label{display:block;font-size:13px;margin-bottom:5px}
+.early-arrival-panel input{font:inherit;color:inherit;background:white;border:1px solid #ded8cc;border-radius:5px;padding:10px;box-sizing:border-box;width:100%;min-width:0}
+.early-arrival-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid #e0d8ca}
+.early-arrival-row .guide-button{background:#c9a978;color:#263b3b;font-size:12px;padding:8px 12px;min-height:40px}
+.early-arrival-panel small{display:block;margin-top:10px;color:var(--muted)}
+.early-arrival-panel [hidden]{display:none!important}
