@@ -8,7 +8,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:114px}
 body{margin:0;color:var(--ink);background:var(--ivory);font:16px/1.7 Arial,Helvetica,sans-serif}
 img{display:block;width:100%;height:auto}
-a{color:var(--teal-deep);text-underline-offset:4px}
+a,.guide-early-arrival summary{color:var(--teal-deep);text-underline-offset:4px}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline-offset:4px}
 .wrap{width:min(1160px,calc(100% - 64px));margin-inline:auto}
 .guide-skip{position:absolute;left:16px;top:8px;z-index:1000;color:var(--ink);background:white;padding:8px 15px;transform:translateY(-180%)}
@@ -430,9 +430,9 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
 
 /* Discreet early arrival request inside arrival information */
 .guide-early-arrival{margin:0 0 16px}
-.guide-early-arrival summary{cursor:pointer;color:var(--teal-dark);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;list-style:none;display:flex;align-items:center;gap:8px}
+.guide-early-arrival summary{cursor:pointer;font:inherit;text-decoration:underline;list-style:none;display:inline-flex;align-items:center;gap:8px}
 .guide-early-arrival summary::-webkit-details-marker{display:none}
-.guide-early-arrival summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.guide-early-arrival summary::after{content:"";width:6px;height:6px;flex:0 0 6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
 .guide-early-arrival[open] summary::after{transform:rotate(225deg)}
 .early-arrival-panel{background:#f3efe6;border-radius:6px;padding:14px;margin-top:10px;font-size:14px}
 .early-arrival-panel label{display:block;font-size:13px;margin-bottom:5px}
