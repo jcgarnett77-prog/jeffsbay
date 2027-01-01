@@ -434,3 +434,30 @@ body:has(.guide-concierge-page) .guide-contact-trigger{display:none}
 .early-arrival-panel{min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden}
 .early-arrival-panel input[type="date"]{display:block;-webkit-appearance:none;appearance:none;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0;min-height:42px}
 .early-arrival-panel input[type="date"]::-webkit-date-and-time-value{text-align:left;min-width:0}
+
+/* Departure extension: compact optional disclosure, checklist stays primary. */
+#extend-stay.guide-block.guide-extension{padding:16px 0 19px}
+#extend-stay .extension-disclosure{padding:0}
+#extend-stay .extension-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;cursor:pointer;list-style:none}
+#extend-stay .extension-summary::-webkit-details-marker{display:none}
+#extend-stay .extension-summary::after{content:"";width:9px;height:9px;flex:0 0 9px;border-right:1.5px solid var(--teal-dark);border-bottom:1.5px solid var(--teal-dark);transform:rotate(45deg);margin:0 4px 4px 0}
+#extend-stay .extension-disclosure[open]>.extension-summary::after{transform:rotate(225deg);margin-bottom:-4px}
+#extend-stay .extension-summary:focus-visible{outline-offset:-4px;border-radius:7px}
+#extend-stay .extension-summary-copy{display:grid;gap:4px;min-width:0}
+#extend-stay .extension-summary-title{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(24px,2.7vw,30px);line-height:1.2;letter-spacing:-.025em;color:var(--teal-dark);text-transform:none}
+#extend-stay .extension-summary-subtitle{display:block;font-size:14px;line-height:1.45;color:var(--muted)}
+#extend-stay .extension-disclosure>.guide-extension-options{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:0 22px 18px}
+#extend-stay .extension-disclosure .guide-extension-option{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:12px;padding:10px 13px}
+#extend-stay .extension-disclosure .extension-eyebrow{font-size:23px;margin:0;line-height:1.2;letter-spacing:-.025em;text-transform:none}
+#extend-stay .extension-option-copy{min-width:0}
+#extend-stay .extension-option-copy p{font-size:13px;line-height:1.45;margin:4px 0 0;color:var(--muted)}
+#extend-stay .extension-disclosure .guide-button{min-height:44px;min-width:101px;margin:0;align-self:center;padding:9px 12px;font-size:13px;white-space:nowrap}
+@media(max-width:620px){
+ #extend-stay.guide-block.guide-extension{padding:12px 0 15px}
+ #extend-stay .extension-summary{padding:15px 15px;gap:12px}
+ #extend-stay .extension-disclosure>.guide-extension-options{padding:0 12px 12px}
+ #extend-stay .extension-disclosure .guide-extension-option{padding:9px 10px;gap:8px}
+ #extend-stay .extension-disclosure .extension-eyebrow{font-size:21px}
+ #extend-stay .extension-disclosure .guide-button{min-width:88px;padding:9px 8px}
+}
+#extend-stay .extension-disclosure:not([open])>.guide-extension-options{display:none}
