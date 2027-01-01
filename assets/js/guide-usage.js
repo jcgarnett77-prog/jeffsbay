@@ -166,6 +166,7 @@
     specific(e.target.checked?"select":"unselect",card.id);
   });
   const actions={
+    "early-arrival-30":"early_arrival_30_click","early-arrival-60":"early_arrival_60_click",
     "late-checkout-30":"late_checkout_30_click","late-checkout-50":"late_checkout_50_click",
     "guide-search-trigger":"search_open","guide-save-home-trigger":"home_help","guide-save-copy-link":"home_copy",
     "guide-share-button":"share_click","guide-contact-trigger":"contact_open","concierge-enquire":"concierge_start",
@@ -179,7 +180,12 @@
     if(!active)return;
     const el=e.target.closest&&e.target.closest("a,button");
     if(!el)return;
-    if(own(actions,el.id)){event("guide_"+actions[el.id]);return;}
+    if(own(actions,el.id)){
+      if(el.id.startsWith("early-arrival-")&&(el.closest("[hidden]")||!(Number(el.dataset.requestDeadline)>=Date.now())))return;
+      event("guide_"+actions[el.id]);
+      if(el.id==="early-arrival-30"||el.id==="early-arrival-60")event("guide_early_arrival_whatsapp");
+      return;
+    }
     if(el.closest("#guide-apple-reminders")){event("guide_reminders_click");return;}
     if(el.tagName!=="A")return;
     let u;try{u=new URL(el.href,location.href);}catch(_){return;}
