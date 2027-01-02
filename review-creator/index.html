@@ -29,8 +29,8 @@ small{color:var(--muted)}
 <div class="workspace"><form id="editor" autocomplete="off">
 <div><label for="quote">Guest review</label><textarea id="quote" required></textarea><small>Use the guest’s exact words. If a long review needs shortening, select an unaltered excerpt.</small></div>
 <div><label for="author">Guest name (optional)</label><input id="author" maxlength="90"></div>
-<div><label for="date">Review date</label><input id="date" maxlength="60"></div>
-<div><label for="source">Review source</label><input id="source" maxlength="90"></div>
+<div><label for="date">Review date</label><input id="date" type="date"></div>
+<div><label for="source">Review source</label><select id="source"><option value="">Select review source</option><option value="Guestbook">Guestbook</option><option value="Holidaycottages.co.uk">Holidaycottages.co.uk</option><option value="Google">Google</option></select></div>
 <div class="row"><div><label for="rating">Rating</label><select id="rating"><option value="0">No star rating (guestbook)</option><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
 <div><label for="format">Image format</label><select id="format"><option value="portrait">Social · 3:4</option><option value="landscape">Google · 4:3</option></select></div></div>
 <p class="status" id="status" role="status"></p>
@@ -124,6 +124,7 @@ function restore(){for(const id of fields)get(id).value=sample[id];update();}
 function update(){
  if(!art)return;
  const data=Object.fromEntries(fields.map(id=>[id,get(id).value]));
+ if(data.date){const [year,month,day]=data.date.split('-').map(Number);data.date=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(year,month-1,day)));}
  const ok=drawReview(canvas,art,data,get('format').value);
  const current=++revision;
  clearTimeout(exportTimer);exportBlob=null;
