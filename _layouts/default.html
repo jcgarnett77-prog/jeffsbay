@@ -80,6 +80,54 @@
     {% endunless %}
   {% else %}
   {% include footer.html %}
+
+  <style>
+    #jb-booking-handover{box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);border:0;border-radius:18px;padding:32px 26px;background:#f8f7f2;color:#263e40;text-align:center;box-shadow:0 16px 70px #0003;font-family:inherit}
+    #jb-booking-handover::backdrop{background:rgba(19,39,42,.62)}
+    #jb-booking-handover h2{font-size:1.55rem;line-height:1.25;margin:18px 0 12px}
+    #jb-booking-handover p{font-size:1rem;line-height:1.55;margin:12px 0}
+    #jb-booking-handover .jb-brand{color:#408d93;letter-spacing:.16em;text-transform:uppercase;font-weight:600;border-bottom:1px solid #c9a978;padding-bottom:18px}
+    #jb-booking-handover .jb-progress{height:4px;background:#dedbd3;border-radius:4px;overflow:hidden;margin:24px 0 12px}
+    #jb-booking-handover .jb-progress span{display:block;height:100%;background:#408d93;transform-origin:left;animation:jb-booking-progress 3s linear forwards}
+    @keyframes jb-booking-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    #jb-booking-handover a{display:inline-block;color:#28666b;text-decoration:underline;padding:12px}
+    #jb-booking-handover button{border:0;background:transparent;color:#526466;font:inherit;text-decoration:underline;padding:12px;cursor:pointer}
+    @media(prefers-reduced-motion:reduce){#jb-booking-handover .jb-progress span{animation:none}}
+  </style>
+  <dialog id="jb-booking-handover" aria-labelledby="jb-booking-title" aria-describedby="jb-booking-description">
+    <div class="jb-brand">Jeffs Bay</div>
+    <h2 id="jb-booking-title">Your coastal escape awaits</h2>
+    <p id="jb-booking-description">We're taking you to our trusted booking partner, Holidaycottages.co.uk, where you can check live availability, view prices and book your stay securely.</p>
+    <p><strong>Same beautiful property. Secure booking.</strong></p>
+    <div class="jb-progress" aria-hidden="true"><span></span></div>
+    <p role="status">Taking you to Holidaycottages.co.uk…</p>
+    <a id="jb-booking-continue" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay">Continue now</a>
+    <button type="button" id="jb-booking-cancel">Stay here</button>
+  </dialog>
+  <script>
+  (function(){
+    const dialog=document.getElementById('jb-booking-handover');
+    if(!dialog||typeof dialog.showModal!=='function')return;
+    const onward=document.getElementById('jb-booking-continue');
+    let timer,origin,destination;
+    function clear(){clearTimeout(timer);timer=null;}
+    function go(){clear();if(destination)location.assign(destination);}
+    dialog.addEventListener('close',function(){clear();destination=null;if(origin)origin.focus();});
+    document.getElementById('jb-booking-cancel').addEventListener('click',function(){dialog.close();});
+    onward.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();e.stopPropagation();go();});
+    document.addEventListener('click',function(e){
+      if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      const a=e.target.closest&&e.target.closest('a[href]');
+      if(!a||dialog.contains(a)||a.hasAttribute('download'))return;
+      const url=new URL(a.href,location.href);
+      if(url.protocol!=='https:'||!['www.holidaycottages.co.uk','holidaycottages.co.uk'].includes(url.hostname)||!url.pathname.includes('oc-37027-jeffs-bay'))return;
+      e.preventDefault();origin=a;destination=url.href;onward.href=destination;
+      dialog.showModal();timer=setTimeout(go,3000);
+    });
+    window.addEventListener('pagehide',function(){clear();if(dialog.open)dialog.close();});
+  })();
+  </script>
+
   {% endif %}
 </body>
 </html>
