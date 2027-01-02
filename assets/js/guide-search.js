@@ -12,7 +12,7 @@
     { path: "/guide/", label: "Before arrival" },
     { path: "/guide/house/", label: "During your stay" },
     { path: "/guide/explore/", label: "During your stay · Local guide", local: true },
-    { path: "/guide/experiences/", label: "During your stay · Concierge", concierge: true },
+    { path: "/guide/experiences/", label: "Make it your stay", concierge: true },
     { path: "/guide/departure/", label: "Before departure" }
   ];
   var aliases = {
@@ -43,7 +43,7 @@
     transport: "buses bus train taxi rail station",
     "guide-save-home-trigger": "save guide home screen install app shortcut iphone ipad android safari chrome",
     "guide-apple-reminders": "apple reminders reminder app checklist checkout tasks iphone ipad",
-    concierge: "concierge curated personalised experiences activities arrange book",
+    concierge: "make it your stay extras concierge curated personalised experiences activities arrange book",
     "experience-surf": "surf lessons surfing surf school wetsuit board",
     "experience-sauna": "onshore saunas sauna wood fired wood-fired wellbeing wellness sea coastal promenade discount guest offer private session",
     "experience-skern": "skern adventure outdoor high ropes highropes climbing zipline zip line zip wire archery activities combination",
@@ -114,7 +114,7 @@
     if (stage.concierge) {
       main.querySelectorAll(stageSelector(stage)).forEach(function (card) {
         var heading = card.querySelector("h3");
-        if (heading) makeEntry(stage, card, tidy(heading.textContent), card, "Jeffs Bay Concierge");
+        if (heading) makeEntry(stage, card, tidy(heading.textContent), card, "Make it your stay");
       });
       return;
     }
