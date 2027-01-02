@@ -12,7 +12,7 @@ const GUIDE_PAGES = [
   "/guide/house/",
   "/guide/departure/",
   "/guide/explore/",
-  "/guide/experiences/",
+  "/guide/make-it-your-stay/",
   "/guide/packing/",
   "/guide/house-rules/"
 ];
@@ -47,6 +47,7 @@ const PHOTOS = [
   "/assets/images/concierge/chef.jpg",
   "/assets/images/concierge/concierge.jpg",
   "/assets/images/concierge/massage.jpg",
+  "/assets/images/concierge/onshore-saunas-evening.jpg",
   "/assets/images/concierge/surf.jpg",
   "/assets/images/footer-tidal-lines.webp",
   "/assets/images/optimised/abbotsham-cliffs-480.webp",

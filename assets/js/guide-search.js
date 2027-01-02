@@ -12,8 +12,7 @@
     { path: "/guide/", label: "Before arrival" },
     { path: "/guide/house/", label: "During your stay" },
     { path: "/guide/explore/", label: "During your stay · Local guide", local: true },
-    { path: "/guide/experiences/", label: "During your stay · Concierge", concierge: true },
-    { path: "/guide/make-it-your-stay/", label: "Make it your stay" },
+    { path: "/guide/make-it-your-stay/", label: "Make it your stay", concierge: true },
     { path: "/guide/departure/", label: "Before departure" }
   ];
   var aliases = {
@@ -101,7 +100,7 @@
     });
   }
   function stageSelector(stage) {
-    return stage.concierge ? ".guide-concierge-card[id]" : stage.local ? "section[id]" : ".guide-block[id]";
+    return stage.concierge ? ".guide-concierge-card[id], .extras-category[id], .extras-time-panel[id]" : stage.local ? "section[id]" : ".guide-block[id]";
   }
   function canSaveGuide() {
     var ua = navigator.userAgent || "";
@@ -114,8 +113,8 @@
     if (!main) throw new Error("Guide content unavailable");
     if (stage.concierge) {
       main.querySelectorAll(stageSelector(stage)).forEach(function (card) {
-        var heading = card.querySelector("h3");
-        if (heading) makeEntry(stage, card, tidy(heading.textContent), card, "Jeffs Bay Concierge");
+        var heading = card.matches("details") ? card.querySelector("summary strong") : card.querySelector("h3");
+        if (heading) makeEntry(stage, card, tidy(heading.textContent), card, "Make it your stay");
       });
       return;
     }
@@ -274,7 +273,7 @@
           var target = document.getElementById(decodeURIComponent(targetURL.hash.slice(1)));
           if (target) {
             event.preventDefault();
-            if (target.tagName === "DETAILS") target.open = true;
+            var parent = target.closest("details"); if (parent) parent.open = true;
             dialog.close();
             requestAnimationFrame(function () { target.scrollIntoView({ block: "start" }); });
             return;

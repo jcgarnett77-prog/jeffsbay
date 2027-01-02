@@ -3,13 +3,14 @@
   "use strict";
   if(location.origin!=="https://www.jeffsbay.com")return;
   const INTERNAL="jeffsbay_internal", OPT_OUT="jeffsbay_guide_stats_optout", LEGACY="jeffsbay_guide_analytics_v1";
-  const page=location.pathname.match(/^\/guide\/(arrival|house|departure|explore|experiences)\/?$/)?.[1] || (location.pathname==="/guide/"?"arrival":"");
+  const page=location.pathname.match(/^\/guide\/(arrival|house|departure|explore|experiences|make-it-your-stay)\/?$/)?.[1]?.replace("make-it-your-stay","experiences") || (location.pathname==="/guide/"?"arrival":"");
   if(!page)return;
   const main=document.getElementById("guide-main");if(!main)return;
   let storage;try{storage=window.localStorage;}catch(_){return;}
   function excluded(){try{return storage.getItem(INTERNAL)==="1"||storage.getItem(OPT_OUT)==="1"||storage.getItem(LEGACY)==="deny"||navigator.globalPrivacyControl===true||navigator.doNotTrack==="1"||window.doNotTrack==="1";}catch(_){return true;}}
   if(excluded()||navigator.onLine===false)return;
   const TOPICS = {
+  "more-time":"extras_more_time","wellbeing":"extras_wellbeing","adventure":"extras_adventure","dining":"extras_dining","extras-early-arrival":"extras_early_arrival","extras-late-checkout":"extras_late_checkout",
   "guide-save-home-trigger": "guide_save_home_trigger",
   "check-in": "check_in",
   "directions": "directions",
@@ -205,8 +206,9 @@
       event(topic==="extend-stay"?"guide_extend_availability":"guide_agency_click");return;
     }
     if(u.origin===location.origin){
+      if(page==="experiences"&&["extras-early-arrival","extras-late-checkout"].includes(topic)){specific("link",topic);return;}
       if(["/join","/join.html","/join/"].includes(u.pathname)){event("guide_club_click");return;}
-      if(u.pathname==="/guide/experiences/"){event("guide_concierge_visit");return;}
+      if(u.pathname==="/guide/experiences/"||u.pathname==="/guide/make-it-your-stay/"){event("guide_concierge_visit");return;}
       if(u.pathname==="/guide/explore/"){
         const t=u.searchParams.get("topic");
         if(["food","activities","places"].includes(t))event("guide_local_"+t);
