@@ -13,6 +13,7 @@
     { path: "/guide/house/", label: "During your stay" },
     { path: "/guide/explore/", label: "During your stay · Local guide", local: true },
     { path: "/guide/experiences/", label: "During your stay · Concierge", concierge: true },
+    { path: "/guide/make-it-your-stay/", label: "Make it your stay" },
     { path: "/guide/departure/", label: "Before departure" }
   ];
   var aliases = {
