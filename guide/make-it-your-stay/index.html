@@ -8,7 +8,7 @@ guest_guide: true
 guide_section: extras
 ---
 <main class="guide-main guide-concierge-page" id="guide-main">
-<section class="guide-page-intro"><div class="wrap"><h1>Make it your stay</h1><p>A little more time, thoughtful touches and handpicked experiences to make your coastal escape truly yours.</p></div></section>
+<section class="guide-page-intro"><div class="wrap"><a class="guide-extras-back" id="extras-back" href="/guide/">← Back to guest guide</a><h1>Make it your stay</h1><p>A little more time, thoughtful touches and handpicked experiences to make your coastal escape truly yours.</p></div></section>
 <div class="guide-content">
 <section class="guide-block" id="more-time"><h2>A little more time</h2><p class="guide-intro">Make every moment by the sea count.</p><div class="guide-two">
 <article class="guide-panel"><h3>Arrive a little earlier</h3><p>Settle in sooner and enjoy more of your first day. Early arrival is by request, with at least 48 hours’ notice.</p><a href="/guide/#check-in">Explore early arrival →</a></article>
@@ -70,7 +70,9 @@ guide_section: extras
     </section>
 
 <section class="guide-block" id="personal-touches"><h2>Thoughtful little touches</h2><div class="guide-note"><h3>Something special in mind?</h3><p>Celebrating a birthday, anniversary or simply spending time together? Get in touch before your stay and we can discuss what might make it even more memorable.</p><a href="https://wa.me/message/CZRC6M2XGX4YD1" target="_blank" rel="noopener">Message James →</a></div></section>
+<nav class="guide-extras-return" aria-label="Return to guest guide"><a href="/guide/">Before arrival</a><a href="/guide/house/">During your stay</a><a href="/guide/departure/">Before departure</a></nav>
 </div></main>
+<script>(function(){var routes={arrival:["/guide/","Before arrival"],house:["/guide/house/","During your stay"],departure:["/guide/departure/","Before departure"]};var key=new URLSearchParams(location.search).get("from");if(Object.prototype.hasOwnProperty.call(routes,key)){var a=document.getElementById("extras-back");a.href=routes[key][0];a.textContent="← Back to "+routes[key][1].toLowerCase();}}());</script>
 <dialog class="guide-concierge-dialog" id="concierge-dialog" aria-labelledby="concierge-dialog-title">
   <div class="guide-concierge-dialog-heading">
     <h2 id="concierge-dialog-title">Your enquiry</h2>
