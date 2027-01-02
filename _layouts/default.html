@@ -91,7 +91,6 @@
     #jb-booking-handover .jb-progress span{display:block;height:100%;background:#408d93;transform-origin:left;animation:jb-booking-progress 3s linear forwards}
     @keyframes jb-booking-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
     #jb-booking-handover a{display:inline-block;color:#28666b;text-decoration:underline;padding:12px}
-    #jb-booking-handover button{border:0;background:transparent;color:#526466;font:inherit;text-decoration:underline;padding:12px;cursor:pointer}
     @media(prefers-reduced-motion:reduce){#jb-booking-handover .jb-progress span{animation:none}}
   </style>
   <dialog id="jb-booking-handover" aria-labelledby="jb-booking-title" aria-describedby="jb-booking-description">
@@ -101,8 +100,7 @@
     <p><strong>Same beautiful property. Secure booking.</strong></p>
     <div class="jb-progress" aria-hidden="true"><span></span></div>
     <p role="status">Taking you to Holidaycottages.co.uk…</p>
-    <a id="jb-booking-continue" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay">Continue now</a>
-    <button type="button" id="jb-booking-cancel">Stay here</button>
+    <a id="jb-booking-continue" href="https://www.holidaycottages.co.uk/cottage/oc-37027-jeffs-bay">Continue</a>
   </dialog>
   <script>
   (function(){
@@ -113,7 +111,6 @@
     function clear(){clearTimeout(timer);timer=null;}
     function go(){clear();if(destination)location.assign(destination);}
     dialog.addEventListener('close',function(){clear();destination=null;if(origin)origin.focus();});
-    document.getElementById('jb-booking-cancel').addEventListener('click',function(){dialog.close();});
     onward.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();e.stopPropagation();go();});
     document.addEventListener('click',function(e){
       if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
